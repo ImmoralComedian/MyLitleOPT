@@ -1,0 +1,6 @@
+﻿l_english:
+ pop_cat_mlopt122_transition_buffer:0 "AI aggregate population"
+ pop_cat_mlopt122_transition_buffer_desc:0 "MyLitleOPT simplified economy."
+ mlopt122_recovery_title:0 "MyLitleOPT: population recovery"
+ mlopt122_recovery_done:0 "AI population composition has been restored. Simplified economy is disabled for this campaign. Save to a new file, then close Stellaris before uninstalling the components. Older saves with compressed population still require MyLitleOPT."
+ mlopt122_recovery_failed:0 "Recovery is incomplete. Keep the MyLitleOPT components installed. Check that the matching native version is loaded and run recovery again."

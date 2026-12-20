@@ -1,0 +1,36 @@
+# Country scope; only the known synchronous cyberization events call these.
+mlopt132_cyber_begin = {
+ if = { limit = { is_ai = yes }
+  if = { limit = { check_variable = { which = mlopt132_cyber_depth value > 0 } }
+   change_variable = { which = mlopt132_cyber_depth value = 1 }
+  } else = {
+   set_variable = { which = mlopt132_cyber_depth value = 1 }
+   clear_variable = mlopt132_cyber_blocked
+   every_owned_colony = {
+    limit = { check_variable = { which = mlopt122_virtual value = 1 } }
+    set_variable = { which = mlopt132_recapture value = 1 }
+    mlopt122_register = yes
+    mlopt122_restore = yes
+   }
+   if = { limit = { any_owned_colony = { check_variable = { which = mlopt122_virtual value = 1 } } }
+    set_variable = { which = mlopt132_cyber_blocked value = 1 }
+    log = "MyLitleOPT: cyberization deferred because a population template could not be restored."
+   }
+  }
+ }
+}
+mlopt132_cyber_end = {
+ if = { limit = { check_variable = { which = mlopt132_cyber_depth value > 0 } }
+  if = { limit = { check_variable = { which = mlopt132_cyber_depth value > 1 } }
+   subtract_variable = { which = mlopt132_cyber_depth value = 1 }
+  } else = {
+   clear_variable = mlopt132_cyber_depth
+   clear_variable = mlopt132_cyber_blocked
+   every_owned_colony = {
+    limit = { check_variable = { which = mlopt132_recapture value = 1 } }
+    clear_variable = mlopt132_recapture
+    mlopt122_normalize = yes
+   }
+  }
+ }
+}

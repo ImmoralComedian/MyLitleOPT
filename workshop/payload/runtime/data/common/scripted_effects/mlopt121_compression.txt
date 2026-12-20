@@ -1,0 +1,553 @@
+mlopt121_promote_battleship = {
+ if = {
+  limit = { owner = { has_technology = tech_battleships any_owned_design = { is_ship_size = battleship has_ship_owner_type = country } } }
+  save_event_target_as = mlopt121_fleet
+  owner = { random_owned_design = {
+   limit = { is_ship_size = battleship has_ship_owner_type = country }
+   save_event_target_as = mlopt121_design
+  } }
+  set_variable = { which = mlopt121_available value = 0 }
+  set_variable = { which = mlopt121_debt value = 0 }
+  every_owned_ship = {
+ limit = { mlopt121_standard_ship = yes is_damaged = no AND = { is_ship_size = corvette ship_size_multiplier = 5 } }
+ event_target:mlopt121_fleet = { change_variable = { which = mlopt121_available value = 5 } }
+}
+every_owned_ship = {
+ limit = { mlopt121_standard_ship = yes is_damaged = no AND = { is_ship_size = destroyer ship_size_multiplier = 10 } }
+ event_target:mlopt121_fleet = { change_variable = { which = mlopt121_available value = 10 } }
+}
+every_owned_ship = {
+ limit = { mlopt121_standard_ship = yes is_damaged = no AND = { is_ship_size = cruiser ship_size_multiplier = 20 } }
+ event_target:mlopt121_fleet = { change_variable = { which = mlopt121_available value = 20 } }
+}
+  divide_variable = { which = mlopt121_available value = 40 }
+  floor_variable = mlopt121_available
+  # Descending fixed-class passes avoid sorting the fleet for every survivor.
+  every_owned_ship = {
+  limit = { mlopt121_standard_ship = yes is_damaged = no AND = { is_ship_size = cruiser ship_size_multiplier = 20 } }
+  if = {
+   limit = { event_target:mlopt121_fleet = { check_variable = { which = mlopt121_available value > 0 } } }
+   design = { save_event_target_as = mlopt121_original_design }
+   set_ship_design = { design = event_target:mlopt121_design }
+   if = {
+    limit = { is_ship_size = battleship ship_size_multiplier = 40 }
+    set_variable = { which = mlopt127_class_promoted value = 1 }
+    repair_percentage = 1
+    repair_armor_percentage = 1
+    repair_shield_percentage = 1
+    event_target:mlopt121_fleet = {
+     change_variable = { which = mlopt121_debt value = 20 }
+     subtract_variable = { which = mlopt121_available value = 1 }
+    }
+   }
+   else = {
+    set_ship_design = { design = event_target:mlopt121_original_design }
+    event_target:mlopt121_fleet = { set_variable = { which = mlopt121_available value = 0 } }
+   }
+  }
+ }
+every_owned_ship = {
+  limit = { mlopt121_standard_ship = yes is_damaged = no AND = { is_ship_size = destroyer ship_size_multiplier = 10 } }
+  if = {
+   limit = { event_target:mlopt121_fleet = { check_variable = { which = mlopt121_available value > 0 } } }
+   design = { save_event_target_as = mlopt121_original_design }
+   set_ship_design = { design = event_target:mlopt121_design }
+   if = {
+    limit = { is_ship_size = battleship ship_size_multiplier = 40 }
+    set_variable = { which = mlopt127_class_promoted value = 1 }
+    repair_percentage = 1
+    repair_armor_percentage = 1
+    repair_shield_percentage = 1
+    event_target:mlopt121_fleet = {
+     change_variable = { which = mlopt121_debt value = 30 }
+     subtract_variable = { which = mlopt121_available value = 1 }
+    }
+   }
+   else = {
+    set_ship_design = { design = event_target:mlopt121_original_design }
+    event_target:mlopt121_fleet = { set_variable = { which = mlopt121_available value = 0 } }
+   }
+  }
+ }
+every_owned_ship = {
+  limit = { mlopt121_standard_ship = yes is_damaged = no AND = { is_ship_size = corvette ship_size_multiplier = 5 } }
+  if = {
+   limit = { event_target:mlopt121_fleet = { check_variable = { which = mlopt121_available value > 0 } } }
+   design = { save_event_target_as = mlopt121_original_design }
+   set_ship_design = { design = event_target:mlopt121_design }
+   if = {
+    limit = { is_ship_size = battleship ship_size_multiplier = 40 }
+    set_variable = { which = mlopt127_class_promoted value = 1 }
+    repair_percentage = 1
+    repair_armor_percentage = 1
+    repair_shield_percentage = 1
+    event_target:mlopt121_fleet = {
+     change_variable = { which = mlopt121_debt value = 35 }
+     subtract_variable = { which = mlopt121_available value = 1 }
+    }
+   }
+   else = {
+    set_ship_design = { design = event_target:mlopt121_original_design }
+    event_target:mlopt121_fleet = { set_variable = { which = mlopt121_available value = 0 } }
+   }
+  }
+ }
+  every_owned_ship = {
+ limit = { mlopt121_standard_ship = yes is_damaged = no AND = { is_ship_size = cruiser ship_size_multiplier = 20 } }
+ if = {
+  limit = { event_target:mlopt121_fleet = { check_variable = { which = mlopt121_debt value >= 20 } } }
+  event_target:mlopt121_fleet = { subtract_variable = { which = mlopt121_debt value = 20 } }
+  delete_ship = { target = this kill_leader = no }
+ }
+}
+every_owned_ship = {
+ limit = { mlopt121_standard_ship = yes is_damaged = no AND = { is_ship_size = destroyer ship_size_multiplier = 10 } }
+ if = {
+  limit = { event_target:mlopt121_fleet = { check_variable = { which = mlopt121_debt value >= 10 } } }
+  event_target:mlopt121_fleet = { subtract_variable = { which = mlopt121_debt value = 10 } }
+  delete_ship = { target = this kill_leader = no }
+ }
+}
+every_owned_ship = {
+ limit = { mlopt121_standard_ship = yes is_damaged = no AND = { is_ship_size = corvette ship_size_multiplier = 5 } }
+ if = {
+  limit = { event_target:mlopt121_fleet = { check_variable = { which = mlopt121_debt value >= 5 } } }
+  event_target:mlopt121_fleet = { subtract_variable = { which = mlopt121_debt value = 5 } }
+  delete_ship = { target = this kill_leader = no }
+ }
+}
+  if = { limit = { check_variable = { which = mlopt121_debt value > 0 } } log = "MyLitleOPT121: incomplete fleet conversion; unsupported ship mutation." }
+  clear_variable = mlopt121_available
+  clear_variable = mlopt121_debt
+ }
+}
+
+
+mlopt121_promote_cruiser = {
+ if = {
+  limit = { owner = { has_technology = tech_cruisers any_owned_design = { is_ship_size = cruiser has_ship_owner_type = country } } }
+  save_event_target_as = mlopt121_fleet
+  owner = { random_owned_design = {
+   limit = { is_ship_size = cruiser has_ship_owner_type = country }
+   save_event_target_as = mlopt121_design
+  } }
+  set_variable = { which = mlopt121_available value = 0 }
+  set_variable = { which = mlopt121_debt value = 0 }
+  every_owned_ship = {
+ limit = { mlopt121_standard_ship = yes is_damaged = no AND = { is_ship_size = corvette ship_size_multiplier = 5 } }
+ event_target:mlopt121_fleet = { change_variable = { which = mlopt121_available value = 5 } }
+}
+every_owned_ship = {
+ limit = { mlopt121_standard_ship = yes is_damaged = no AND = { is_ship_size = destroyer ship_size_multiplier = 10 } }
+ event_target:mlopt121_fleet = { change_variable = { which = mlopt121_available value = 10 } }
+}
+  divide_variable = { which = mlopt121_available value = 20 }
+  floor_variable = mlopt121_available
+  # Descending fixed-class passes avoid sorting the fleet for every survivor.
+  every_owned_ship = {
+  limit = { mlopt121_standard_ship = yes is_damaged = no AND = { is_ship_size = destroyer ship_size_multiplier = 10 } }
+  if = {
+   limit = { event_target:mlopt121_fleet = { check_variable = { which = mlopt121_available value > 0 } } }
+   design = { save_event_target_as = mlopt121_original_design }
+   set_ship_design = { design = event_target:mlopt121_design }
+   if = {
+    limit = { is_ship_size = cruiser ship_size_multiplier = 20 }
+    set_variable = { which = mlopt127_class_promoted value = 1 }
+    repair_percentage = 1
+    repair_armor_percentage = 1
+    repair_shield_percentage = 1
+    event_target:mlopt121_fleet = {
+     change_variable = { which = mlopt121_debt value = 10 }
+     subtract_variable = { which = mlopt121_available value = 1 }
+    }
+   }
+   else = {
+    set_ship_design = { design = event_target:mlopt121_original_design }
+    event_target:mlopt121_fleet = { set_variable = { which = mlopt121_available value = 0 } }
+   }
+  }
+ }
+every_owned_ship = {
+  limit = { mlopt121_standard_ship = yes is_damaged = no AND = { is_ship_size = corvette ship_size_multiplier = 5 } }
+  if = {
+   limit = { event_target:mlopt121_fleet = { check_variable = { which = mlopt121_available value > 0 } } }
+   design = { save_event_target_as = mlopt121_original_design }
+   set_ship_design = { design = event_target:mlopt121_design }
+   if = {
+    limit = { is_ship_size = cruiser ship_size_multiplier = 20 }
+    set_variable = { which = mlopt127_class_promoted value = 1 }
+    repair_percentage = 1
+    repair_armor_percentage = 1
+    repair_shield_percentage = 1
+    event_target:mlopt121_fleet = {
+     change_variable = { which = mlopt121_debt value = 15 }
+     subtract_variable = { which = mlopt121_available value = 1 }
+    }
+   }
+   else = {
+    set_ship_design = { design = event_target:mlopt121_original_design }
+    event_target:mlopt121_fleet = { set_variable = { which = mlopt121_available value = 0 } }
+   }
+  }
+ }
+  every_owned_ship = {
+ limit = { mlopt121_standard_ship = yes is_damaged = no AND = { is_ship_size = destroyer ship_size_multiplier = 10 } }
+ if = {
+  limit = { event_target:mlopt121_fleet = { check_variable = { which = mlopt121_debt value >= 10 } } }
+  event_target:mlopt121_fleet = { subtract_variable = { which = mlopt121_debt value = 10 } }
+  delete_ship = { target = this kill_leader = no }
+ }
+}
+every_owned_ship = {
+ limit = { mlopt121_standard_ship = yes is_damaged = no AND = { is_ship_size = corvette ship_size_multiplier = 5 } }
+ if = {
+  limit = { event_target:mlopt121_fleet = { check_variable = { which = mlopt121_debt value >= 5 } } }
+  event_target:mlopt121_fleet = { subtract_variable = { which = mlopt121_debt value = 5 } }
+  delete_ship = { target = this kill_leader = no }
+ }
+}
+  if = { limit = { check_variable = { which = mlopt121_debt value > 0 } } log = "MyLitleOPT121: incomplete fleet conversion; unsupported ship mutation." }
+  clear_variable = mlopt121_available
+  clear_variable = mlopt121_debt
+ }
+}
+
+
+mlopt121_promote_destroyer = {
+ if = {
+  limit = { owner = { has_technology = tech_destroyers any_owned_design = { is_ship_size = destroyer has_ship_owner_type = country } } }
+  save_event_target_as = mlopt121_fleet
+  owner = { random_owned_design = {
+   limit = { is_ship_size = destroyer has_ship_owner_type = country }
+   save_event_target_as = mlopt121_design
+  } }
+  set_variable = { which = mlopt121_available value = 0 }
+  set_variable = { which = mlopt121_debt value = 0 }
+  every_owned_ship = {
+ limit = { mlopt121_standard_ship = yes is_damaged = no AND = { is_ship_size = corvette ship_size_multiplier = 5 } }
+ event_target:mlopt121_fleet = { change_variable = { which = mlopt121_available value = 5 } }
+}
+  divide_variable = { which = mlopt121_available value = 10 }
+  floor_variable = mlopt121_available
+  # Descending fixed-class passes avoid sorting the fleet for every survivor.
+  every_owned_ship = {
+  limit = { mlopt121_standard_ship = yes is_damaged = no AND = { is_ship_size = corvette ship_size_multiplier = 5 } }
+  if = {
+   limit = { event_target:mlopt121_fleet = { check_variable = { which = mlopt121_available value > 0 } } }
+   design = { save_event_target_as = mlopt121_original_design }
+   set_ship_design = { design = event_target:mlopt121_design }
+   if = {
+    limit = { is_ship_size = destroyer ship_size_multiplier = 10 }
+    set_variable = { which = mlopt127_class_promoted value = 1 }
+    repair_percentage = 1
+    repair_armor_percentage = 1
+    repair_shield_percentage = 1
+    event_target:mlopt121_fleet = {
+     change_variable = { which = mlopt121_debt value = 5 }
+     subtract_variable = { which = mlopt121_available value = 1 }
+    }
+   }
+   else = {
+    set_ship_design = { design = event_target:mlopt121_original_design }
+    event_target:mlopt121_fleet = { set_variable = { which = mlopt121_available value = 0 } }
+   }
+  }
+ }
+  every_owned_ship = {
+ limit = { mlopt121_standard_ship = yes is_damaged = no AND = { is_ship_size = corvette ship_size_multiplier = 5 } }
+ if = {
+  limit = { event_target:mlopt121_fleet = { check_variable = { which = mlopt121_debt value >= 5 } } }
+  event_target:mlopt121_fleet = { subtract_variable = { which = mlopt121_debt value = 5 } }
+  delete_ship = { target = this kill_leader = no }
+ }
+}
+  if = { limit = { check_variable = { which = mlopt121_debt value > 0 } } log = "MyLitleOPT121: incomplete fleet conversion; unsupported ship mutation." }
+  clear_variable = mlopt121_available
+  clear_variable = mlopt121_debt
+ }
+}
+
+mlopt127_promote_stinger = {
+ if = {
+  limit = { owner = { has_technology = tech_stingers any_owned_design = { is_ship_size = stinger_stage_1 has_ship_owner_type = country } } }
+  save_event_target_as = mlopt121_fleet
+  owner = { random_owned_design = {
+   limit = { is_ship_size = stinger_stage_1 has_ship_owner_type = country }
+   save_event_target_as = mlopt121_design
+  } }
+  set_variable = { which = mlopt121_available value = 0 }
+  set_variable = { which = mlopt121_debt value = 0 }
+  every_owned_ship = {
+ limit = { mlopt121_standard_ship = yes is_damaged = no AND = { OR = { is_ship_size = mauler_stage_1 is_ship_size = mauler_stage_2 is_ship_size = mauler_stage_3 } ship_size_multiplier = 4 } }
+ event_target:mlopt121_fleet = { change_variable = { which = mlopt121_available value = 4 } }
+}
+every_owned_ship = {
+ limit = { mlopt121_standard_ship = yes is_damaged = no AND = { OR = { is_ship_size = weaver_stage_1 is_ship_size = weaver_stage_2 is_ship_size = weaver_stage_3 } ship_size_multiplier = 8 } }
+ event_target:mlopt121_fleet = { change_variable = { which = mlopt121_available value = 8 } }
+}
+every_owned_ship = {
+ limit = { mlopt121_standard_ship = yes is_damaged = no AND = { OR = { is_ship_size = harbinger_stage_1 is_ship_size = harbinger_stage_2 is_ship_size = harbinger_stage_3 } ship_size_multiplier = 16 } }
+ event_target:mlopt121_fleet = { change_variable = { which = mlopt121_available value = 16 } }
+}
+  divide_variable = { which = mlopt121_available value = 32 }
+  floor_variable = mlopt121_available
+  # Descending fixed-class passes avoid sorting the fleet for every survivor.
+  every_owned_ship = {
+  limit = { mlopt121_standard_ship = yes is_damaged = no AND = { OR = { is_ship_size = harbinger_stage_1 is_ship_size = harbinger_stage_2 is_ship_size = harbinger_stage_3 } ship_size_multiplier = 16 } }
+  if = {
+   limit = { event_target:mlopt121_fleet = { check_variable = { which = mlopt121_available value > 0 } } }
+   design = { save_event_target_as = mlopt121_original_design }
+   set_ship_design = { design = event_target:mlopt121_design }
+   if = {
+    limit = { OR = { is_ship_size = stinger_stage_1 is_ship_size = stinger_stage_2 is_ship_size = stinger_stage_3 } ship_size_multiplier = 32 }
+    set_variable = { which = mlopt127_class_promoted value = 1 }
+    repair_percentage = 1
+    repair_armor_percentage = 1
+    repair_shield_percentage = 1
+    event_target:mlopt121_fleet = {
+     change_variable = { which = mlopt121_debt value = 16 }
+     subtract_variable = { which = mlopt121_available value = 1 }
+    }
+   }
+   else = {
+    set_ship_design = { design = event_target:mlopt121_original_design }
+    event_target:mlopt121_fleet = { set_variable = { which = mlopt121_available value = 0 } }
+   }
+  }
+ }
+every_owned_ship = {
+  limit = { mlopt121_standard_ship = yes is_damaged = no AND = { OR = { is_ship_size = weaver_stage_1 is_ship_size = weaver_stage_2 is_ship_size = weaver_stage_3 } ship_size_multiplier = 8 } }
+  if = {
+   limit = { event_target:mlopt121_fleet = { check_variable = { which = mlopt121_available value > 0 } } }
+   design = { save_event_target_as = mlopt121_original_design }
+   set_ship_design = { design = event_target:mlopt121_design }
+   if = {
+    limit = { OR = { is_ship_size = stinger_stage_1 is_ship_size = stinger_stage_2 is_ship_size = stinger_stage_3 } ship_size_multiplier = 32 }
+    set_variable = { which = mlopt127_class_promoted value = 1 }
+    repair_percentage = 1
+    repair_armor_percentage = 1
+    repair_shield_percentage = 1
+    event_target:mlopt121_fleet = {
+     change_variable = { which = mlopt121_debt value = 24 }
+     subtract_variable = { which = mlopt121_available value = 1 }
+    }
+   }
+   else = {
+    set_ship_design = { design = event_target:mlopt121_original_design }
+    event_target:mlopt121_fleet = { set_variable = { which = mlopt121_available value = 0 } }
+   }
+  }
+ }
+every_owned_ship = {
+  limit = { mlopt121_standard_ship = yes is_damaged = no AND = { OR = { is_ship_size = mauler_stage_1 is_ship_size = mauler_stage_2 is_ship_size = mauler_stage_3 } ship_size_multiplier = 4 } }
+  if = {
+   limit = { event_target:mlopt121_fleet = { check_variable = { which = mlopt121_available value > 0 } } }
+   design = { save_event_target_as = mlopt121_original_design }
+   set_ship_design = { design = event_target:mlopt121_design }
+   if = {
+    limit = { OR = { is_ship_size = stinger_stage_1 is_ship_size = stinger_stage_2 is_ship_size = stinger_stage_3 } ship_size_multiplier = 32 }
+    set_variable = { which = mlopt127_class_promoted value = 1 }
+    repair_percentage = 1
+    repair_armor_percentage = 1
+    repair_shield_percentage = 1
+    event_target:mlopt121_fleet = {
+     change_variable = { which = mlopt121_debt value = 28 }
+     subtract_variable = { which = mlopt121_available value = 1 }
+    }
+   }
+   else = {
+    set_ship_design = { design = event_target:mlopt121_original_design }
+    event_target:mlopt121_fleet = { set_variable = { which = mlopt121_available value = 0 } }
+   }
+  }
+ }
+  every_owned_ship = {
+ limit = { mlopt121_standard_ship = yes is_damaged = no AND = { OR = { is_ship_size = harbinger_stage_1 is_ship_size = harbinger_stage_2 is_ship_size = harbinger_stage_3 } ship_size_multiplier = 16 } }
+ if = {
+  limit = { event_target:mlopt121_fleet = { check_variable = { which = mlopt121_debt value >= 16 } } }
+  event_target:mlopt121_fleet = { subtract_variable = { which = mlopt121_debt value = 16 } }
+  delete_ship = { target = this kill_leader = no }
+ }
+}
+every_owned_ship = {
+ limit = { mlopt121_standard_ship = yes is_damaged = no AND = { OR = { is_ship_size = weaver_stage_1 is_ship_size = weaver_stage_2 is_ship_size = weaver_stage_3 } ship_size_multiplier = 8 } }
+ if = {
+  limit = { event_target:mlopt121_fleet = { check_variable = { which = mlopt121_debt value >= 8 } } }
+  event_target:mlopt121_fleet = { subtract_variable = { which = mlopt121_debt value = 8 } }
+  delete_ship = { target = this kill_leader = no }
+ }
+}
+every_owned_ship = {
+ limit = { mlopt121_standard_ship = yes is_damaged = no AND = { OR = { is_ship_size = mauler_stage_1 is_ship_size = mauler_stage_2 is_ship_size = mauler_stage_3 } ship_size_multiplier = 4 } }
+ if = {
+  limit = { event_target:mlopt121_fleet = { check_variable = { which = mlopt121_debt value >= 4 } } }
+  event_target:mlopt121_fleet = { subtract_variable = { which = mlopt121_debt value = 4 } }
+  delete_ship = { target = this kill_leader = no }
+ }
+}
+  if = { limit = { check_variable = { which = mlopt121_debt value > 0 } } log = "MyLitleOPT127 bio: incomplete fleet conversion; unsupported ship mutation." }
+  clear_variable = mlopt121_available
+  clear_variable = mlopt121_debt
+ }
+}
+
+
+mlopt127_promote_harbinger = {
+ if = {
+  limit = { owner = { has_technology = tech_harbingers any_owned_design = { is_ship_size = harbinger_stage_1 has_ship_owner_type = country } } }
+  save_event_target_as = mlopt121_fleet
+  owner = { random_owned_design = {
+   limit = { is_ship_size = harbinger_stage_1 has_ship_owner_type = country }
+   save_event_target_as = mlopt121_design
+  } }
+  set_variable = { which = mlopt121_available value = 0 }
+  set_variable = { which = mlopt121_debt value = 0 }
+  every_owned_ship = {
+ limit = { mlopt121_standard_ship = yes is_damaged = no AND = { OR = { is_ship_size = mauler_stage_1 is_ship_size = mauler_stage_2 is_ship_size = mauler_stage_3 } ship_size_multiplier = 4 } }
+ event_target:mlopt121_fleet = { change_variable = { which = mlopt121_available value = 4 } }
+}
+every_owned_ship = {
+ limit = { mlopt121_standard_ship = yes is_damaged = no AND = { OR = { is_ship_size = weaver_stage_1 is_ship_size = weaver_stage_2 is_ship_size = weaver_stage_3 } ship_size_multiplier = 8 } }
+ event_target:mlopt121_fleet = { change_variable = { which = mlopt121_available value = 8 } }
+}
+  divide_variable = { which = mlopt121_available value = 16 }
+  floor_variable = mlopt121_available
+  # Descending fixed-class passes avoid sorting the fleet for every survivor.
+  every_owned_ship = {
+  limit = { mlopt121_standard_ship = yes is_damaged = no AND = { OR = { is_ship_size = weaver_stage_1 is_ship_size = weaver_stage_2 is_ship_size = weaver_stage_3 } ship_size_multiplier = 8 } }
+  if = {
+   limit = { event_target:mlopt121_fleet = { check_variable = { which = mlopt121_available value > 0 } } }
+   design = { save_event_target_as = mlopt121_original_design }
+   set_ship_design = { design = event_target:mlopt121_design }
+   if = {
+    limit = { OR = { is_ship_size = harbinger_stage_1 is_ship_size = harbinger_stage_2 is_ship_size = harbinger_stage_3 } ship_size_multiplier = 16 }
+    set_variable = { which = mlopt127_class_promoted value = 1 }
+    repair_percentage = 1
+    repair_armor_percentage = 1
+    repair_shield_percentage = 1
+    event_target:mlopt121_fleet = {
+     change_variable = { which = mlopt121_debt value = 8 }
+     subtract_variable = { which = mlopt121_available value = 1 }
+    }
+   }
+   else = {
+    set_ship_design = { design = event_target:mlopt121_original_design }
+    event_target:mlopt121_fleet = { set_variable = { which = mlopt121_available value = 0 } }
+   }
+  }
+ }
+every_owned_ship = {
+  limit = { mlopt121_standard_ship = yes is_damaged = no AND = { OR = { is_ship_size = mauler_stage_1 is_ship_size = mauler_stage_2 is_ship_size = mauler_stage_3 } ship_size_multiplier = 4 } }
+  if = {
+   limit = { event_target:mlopt121_fleet = { check_variable = { which = mlopt121_available value > 0 } } }
+   design = { save_event_target_as = mlopt121_original_design }
+   set_ship_design = { design = event_target:mlopt121_design }
+   if = {
+    limit = { OR = { is_ship_size = harbinger_stage_1 is_ship_size = harbinger_stage_2 is_ship_size = harbinger_stage_3 } ship_size_multiplier = 16 }
+    set_variable = { which = mlopt127_class_promoted value = 1 }
+    repair_percentage = 1
+    repair_armor_percentage = 1
+    repair_shield_percentage = 1
+    event_target:mlopt121_fleet = {
+     change_variable = { which = mlopt121_debt value = 12 }
+     subtract_variable = { which = mlopt121_available value = 1 }
+    }
+   }
+   else = {
+    set_ship_design = { design = event_target:mlopt121_original_design }
+    event_target:mlopt121_fleet = { set_variable = { which = mlopt121_available value = 0 } }
+   }
+  }
+ }
+  every_owned_ship = {
+ limit = { mlopt121_standard_ship = yes is_damaged = no AND = { OR = { is_ship_size = weaver_stage_1 is_ship_size = weaver_stage_2 is_ship_size = weaver_stage_3 } ship_size_multiplier = 8 } }
+ if = {
+  limit = { event_target:mlopt121_fleet = { check_variable = { which = mlopt121_debt value >= 8 } } }
+  event_target:mlopt121_fleet = { subtract_variable = { which = mlopt121_debt value = 8 } }
+  delete_ship = { target = this kill_leader = no }
+ }
+}
+every_owned_ship = {
+ limit = { mlopt121_standard_ship = yes is_damaged = no AND = { OR = { is_ship_size = mauler_stage_1 is_ship_size = mauler_stage_2 is_ship_size = mauler_stage_3 } ship_size_multiplier = 4 } }
+ if = {
+  limit = { event_target:mlopt121_fleet = { check_variable = { which = mlopt121_debt value >= 4 } } }
+  event_target:mlopt121_fleet = { subtract_variable = { which = mlopt121_debt value = 4 } }
+  delete_ship = { target = this kill_leader = no }
+ }
+}
+  if = { limit = { check_variable = { which = mlopt121_debt value > 0 } } log = "MyLitleOPT127 bio: incomplete fleet conversion; unsupported ship mutation." }
+  clear_variable = mlopt121_available
+  clear_variable = mlopt121_debt
+ }
+}
+
+
+mlopt127_promote_weaver = {
+ if = {
+  limit = { owner = { has_technology = tech_weavers any_owned_design = { is_ship_size = weaver_stage_1 has_ship_owner_type = country } } }
+  save_event_target_as = mlopt121_fleet
+  owner = { random_owned_design = {
+   limit = { is_ship_size = weaver_stage_1 has_ship_owner_type = country }
+   save_event_target_as = mlopt121_design
+  } }
+  set_variable = { which = mlopt121_available value = 0 }
+  set_variable = { which = mlopt121_debt value = 0 }
+  every_owned_ship = {
+ limit = { mlopt121_standard_ship = yes is_damaged = no AND = { OR = { is_ship_size = mauler_stage_1 is_ship_size = mauler_stage_2 is_ship_size = mauler_stage_3 } ship_size_multiplier = 4 } }
+ event_target:mlopt121_fleet = { change_variable = { which = mlopt121_available value = 4 } }
+}
+  divide_variable = { which = mlopt121_available value = 8 }
+  floor_variable = mlopt121_available
+  # Descending fixed-class passes avoid sorting the fleet for every survivor.
+  every_owned_ship = {
+  limit = { mlopt121_standard_ship = yes is_damaged = no AND = { OR = { is_ship_size = mauler_stage_1 is_ship_size = mauler_stage_2 is_ship_size = mauler_stage_3 } ship_size_multiplier = 4 } }
+  if = {
+   limit = { event_target:mlopt121_fleet = { check_variable = { which = mlopt121_available value > 0 } } }
+   design = { save_event_target_as = mlopt121_original_design }
+   set_ship_design = { design = event_target:mlopt121_design }
+   if = {
+    limit = { OR = { is_ship_size = weaver_stage_1 is_ship_size = weaver_stage_2 is_ship_size = weaver_stage_3 } ship_size_multiplier = 8 }
+    set_variable = { which = mlopt127_class_promoted value = 1 }
+    repair_percentage = 1
+    repair_armor_percentage = 1
+    repair_shield_percentage = 1
+    event_target:mlopt121_fleet = {
+     change_variable = { which = mlopt121_debt value = 4 }
+     subtract_variable = { which = mlopt121_available value = 1 }
+    }
+   }
+   else = {
+    set_ship_design = { design = event_target:mlopt121_original_design }
+    event_target:mlopt121_fleet = { set_variable = { which = mlopt121_available value = 0 } }
+   }
+  }
+ }
+  every_owned_ship = {
+ limit = { mlopt121_standard_ship = yes is_damaged = no AND = { OR = { is_ship_size = mauler_stage_1 is_ship_size = mauler_stage_2 is_ship_size = mauler_stage_3 } ship_size_multiplier = 4 } }
+ if = {
+  limit = { event_target:mlopt121_fleet = { check_variable = { which = mlopt121_debt value >= 4 } } }
+  event_target:mlopt121_fleet = { subtract_variable = { which = mlopt121_debt value = 4 } }
+  delete_ship = { target = this kill_leader = no }
+ }
+}
+  if = { limit = { check_variable = { which = mlopt121_debt value > 0 } } log = "MyLitleOPT127 bio: incomplete fleet conversion; unsupported ship mutation." }
+  clear_variable = mlopt121_available
+  clear_variable = mlopt121_debt
+ }
+}
+
+mlopt121_compress = {
+ if = {
+  limit = { mlopt121_fleet = yes }
+  if = { limit = { owner = { has_technology = tech_battleships } }
+  mlopt121_promote_battleship = yes
+  mlopt121_promote_cruiser = yes
+  mlopt121_promote_destroyer = yes
+  }
+  if = { limit = { owner = { has_technology = tech_stingers } }
+  mlopt127_promote_stinger = yes
+  mlopt127_promote_harbinger = yes
+  mlopt127_promote_weaver = yes
+  }
+ }
+}

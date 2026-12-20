@@ -1,0 +1,481 @@
+{
+  "world": 53844888,
+  "guards": [
+    {
+      "rva": 3077968,
+      "bytes": {
+        "$bytes": [
+          3074896,
+          4569,
+          "4d0aaf3d9d6a799356c5f69fcdea886e427b3ea401472c74a4821ce5856c6160"
+        ]
+      }
+    },
+    {
+      "rva": 14150384,
+      "bytes": {
+        "$bytes": [
+          14147312,
+          390,
+          "f033b44007cca1b59c0e16bba4b1ab2b17d9b6e1e0075ee40b2177286b7ee769"
+        ]
+      }
+    },
+    {
+      "rva": 15291168,
+      "bytes": {
+        "$bytes": [
+          15288096,
+          2202,
+          "e16515f73ad731f17e676941618e2ba70f5cb336104c69cf029e5cf81876e574"
+        ]
+      }
+    },
+    {
+      "rva": 15293376,
+      "bytes": {
+        "$bytes": [
+          15290304,
+          525,
+          "2ea0f5be38dcb5f190781583124d04ac00ef6d088d93c4e4ebb08650cf99d4f9"
+        ]
+      }
+    },
+    {
+      "rva": 12279984,
+      "bytes": {
+        "$bytes": [
+          12276912,
+          4474,
+          "b7ea4aaabcdfa4c528544d379b199c78c3d24da17055c563f6d166eed2661c35"
+        ]
+      }
+    },
+    {
+      "rva": 3479232,
+      "bytes": {
+        "$bytes": [
+          3476160,
+          312,
+          "d1af2ecf7e00d6ccdde402b44497283004cea5ac7d6bc7a8db910f51782d7038"
+        ]
+      }
+    },
+    {
+      "rva": 3557376,
+      "bytes": {
+        "$bytes": [
+          3554304,
+          789,
+          "dbed4343ce9ab07db6c4084d9ef9cdda3cdb6229af5f18f473de97582cb6ea9d"
+        ]
+      }
+    },
+    {
+      "rva": 3572800,
+      "bytes": {
+        "$bytes": [
+          3569728,
+          876,
+          "2c0ee6b93a5851027ea5abad5b7cfd8a6545322aae451c6a6ec62c6e32d99064"
+        ]
+      }
+    },
+    {
+      "rva": 3520336,
+      "bytes": {
+        "$bytes": [
+          3517264,
+          676,
+          "1ef434a3d4b46f802be8f3f870e7ab443e7d1e01652497fc1384c41c220b284f"
+        ]
+      }
+    },
+    {
+      "rva": 3471264,
+      "bytes": {
+        "$bytes": [
+          3468192,
+          513,
+          "fc078780fdcd2e6a140a4f700de47664b87fe6d4b10883c3bc71b8801b63b54f"
+        ]
+      }
+    },
+    {
+      "rva": 3471792,
+      "bytes": {
+        "$bytes": [
+          3468720,
+          295,
+          "fd504b3362179041d0d9df3bfc3fcc8e663f41b21d9a1d1b4672eba4f1adc558"
+        ]
+      }
+    },
+    {
+      "rva": 3076944,
+      "bytes": {
+        "$bytes": [
+          3073872,
+          252,
+          "e218a737eb361e75e3539f905eed0fca837dd1a68bb2b19aa5fad23b1b1df9d7"
+        ]
+      }
+    },
+    {
+      "rva": 3483248,
+      "bytes": {
+        "$bytes": [
+          3480176,
+          177,
+          "3d2b8cd0a859d89ce8b3115c0ec2c86895802a7805204334acca92b60088190d"
+        ]
+      }
+    },
+    {
+      "rva": 1488336,
+      "bytes": {
+        "$bytes": [
+          1485264,
+          45,
+          "1e88bc97886c0816849ac12b5487d2a8c31f96c39701d8730ac8087714ece538"
+        ]
+      }
+    },
+    {
+      "rva": 36835968,
+      "bytes": {
+        "$bytes": [
+          36832896,
+          12,
+          "99a71a0fd9e18b028593145b175f5218d11917e22c878b2556ceb53b3a54552e"
+        ]
+      }
+    },
+    {
+      "rva": 3442128,
+      "bytes": {
+        "$bytes": [
+          3439056,
+          103,
+          "61c86cf9bed792a2957b4ae95c0276b3203eaca4c7664b43d9d0750042e8c450"
+        ]
+      }
+    },
+    {
+      "rva": 3077200,
+      "bytes": {
+        "$bytes": [
+          3074128,
+          765,
+          "30d2c5a6663e2529abca5131699557aeba250665437dfd950d43f3c47fb941e8"
+        ]
+      }
+    },
+    {
+      "rva": 3792592,
+      "bytes": {
+        "$bytes": [
+          3789520,
+          212,
+          "07bc00c6e2a4eb67717d714d1958d826dec7378395d8b512531a544486d81475"
+        ]
+      }
+    },
+    {
+      "rva": 3800416,
+      "bytes": {
+        "$bytes": [
+          3797344,
+          107,
+          "f6e04bea707833ea9fbf7040c1661b1d9d24abf18e61248750d2c020caf8fa7b"
+        ]
+      }
+    },
+    {
+      "rva": 3075584,
+      "bytes": {
+        "$bytes": [
+          3072512,
+          1360,
+          "00da680563c3f1bd6c154c248a1bd1602dd5c7f4b1cd51fe2c88e371b21b7255"
+        ]
+      }
+    },
+    {
+      "rva": 1487888,
+      "bytes": {
+        "$bytes": [
+          1484816,
+          323,
+          "77c069541175f89ba7a3dd64906ad430ee504c681e86cc21ab7bfed43400409e"
+        ]
+      }
+    },
+    {
+      "rva": 1494560,
+      "bytes": {
+        "$bytes": [
+          1491488,
+          152,
+          "7040ab814f21f7de23247334dfd0c822592231a2b653b00cdfd091d30da8cb25"
+        ]
+      }
+    },
+    {
+      "rva": 3428512,
+      "bytes": {
+        "$bytes": [
+          3425440,
+          397,
+          "85181ffe28c2deaec1dd81256492a158cf9b616074f0e773c55edbd426480946"
+        ]
+      }
+    },
+    {
+      "rva": 3428912,
+      "bytes": {
+        "$bytes": [
+          3425840,
+          409,
+          "04413e9ff2ba1f075d173c44a81caf94ae4920f522ba8f90300a65ee57cd8cf2"
+        ]
+      }
+    },
+    {
+      "rva": 3472096,
+      "bytes": {
+        "$bytes": [
+          3469024,
+          125,
+          "1c1bd47accd66fb04d2cabe9ba83adc7aaa82da7f5f371acb9191a44fb810b4b"
+        ]
+      }
+    },
+    {
+      "rva": 35584096,
+      "bytes": {
+        "$bytes": [
+          35581024,
+          1653,
+          "f4edf2998d02f90ffd242d643e708c51cfc208d29dc168bda67c7f9921f7d3a2"
+        ]
+      }
+    },
+    {
+      "rva": 14404000,
+      "bytes": {
+        "$bytes": [
+          14400928,
+          858,
+          "aa3f55ada8818715e306cb3bfced7270100244e9badc4b62bf1b95145987b24f"
+        ]
+      }
+    },
+    {
+      "rva": 7515984,
+      "bytes": {
+        "$bytes": [
+          7512912,
+          5241,
+          "07acc124aafcc9e6053b618a0a3de6674f8dcbffb08fb18d973b7516cee5044c"
+        ]
+      }
+    },
+    {
+      "rva": 9572640,
+      "bytes": {
+        "$bytes": [
+          9569568,
+          677,
+          "7e7069708acd7e15d436e806fab83bf7e697cafe01bfd1af2cc8824609efd56e"
+        ]
+      }
+    },
+    {
+      "rva": 9354128,
+      "bytes": {
+        "$bytes": [
+          9351056,
+          574,
+          "566a952973ae05e8c8ef42da09976f61ea75c24146fd8f97b79cf86e32d792d9"
+        ]
+      }
+    },
+    {
+      "rva": 9345200,
+      "bytes": {
+        "$bytes": [
+          9342128,
+          3946,
+          "0a57b5bf3a66922c02abc0ec1cd772a4d112d91247b08cdd842e743016d7dd83"
+        ]
+      }
+    },
+    {
+      "rva": 9352704,
+      "bytes": {
+        "$bytes": [
+          9349632,
+          883,
+          "37cdcf14fc4929928d8c7cabd733c297d45b3d825079abadd89fe875987e0306"
+        ]
+      }
+    },
+    {
+      "rva": 12284688,
+      "bytes": {
+        "$bytes": [
+          12281616,
+          226,
+          "fc91c1198b9e8f89edc37da608aa911d037061236a59cdecce181c6d3f81649e"
+        ]
+      }
+    },
+    {
+      "rva": 60743680,
+      "bytes": {
+        "$bytes": [
+          46919680,
+          4,
+          "a2ced2f413035e726a2faaa671e6370db0f9e7a187ebb9d069899bb61bae2ab3"
+        ]
+      }
+    }
+  ],
+  "types": [
+    [
+      38699888,
+      [
+        1459104,
+        1488224,
+        1488336
+      ]
+    ],
+    [
+      39026448,
+      [
+        3845424,
+        3845712,
+        1488336
+      ]
+    ],
+    [
+      39026416,
+      [
+        3016896,
+        3431344,
+        1488336
+      ]
+    ]
+  ],
+  "sites": [
+    {
+      "site": 3079583,
+      "before": {
+        "$bytes": [
+          3076511,
+          5,
+          "8eabeec17596c2a5e71837bbd1a5211dfd62221b8cf1e76069cccfcf1ae01c01"
+        ]
+      },
+      "export": "publish154"
+    }
+  ],
+  "native": {
+    "path": {
+      "$dll": "fleet154_042266f0c3212df7.dll"
+    },
+    "source_sha256": "042266f0c3212df77c7e3817b51e75ceecdddfccda3e498b2d39d2e304b89433",
+    "dll_sha256": "2eb65d9bbd7f3819dc47dae5d5654d558fb5878a549caa1330f7a6681ab3f9e7",
+    "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "exports": {
+      "configure": 4112,
+      "publish154": 4304
+    },
+    "binary": {
+      "exports": {
+        "configure": 4112,
+        "publish154": 4304
+      },
+      "imports": [],
+      "image_size": 24576,
+      "unwind_entries": 3
+    },
+    "source_revision": 154,
+    "fleet154": {
+      "image": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
+      "site": 3079583,
+      "original": 3557376,
+      "table": 57962816,
+      "initial": 57963008,
+      "header": {
+        "rows": 8,
+        "used": 16,
+        "mask": 20,
+        "limit": 24,
+        "load": 28,
+        "stride": 192,
+        "distance": 4,
+        "key": 8,
+        "frame": 16
+      },
+      "frame": {
+        "vectors": 7,
+        "stride": 24,
+        "last_word": 168,
+        "padding": 6
+      },
+      "recursive_excluded": 3558155,
+      "game_state": [
+        53847000,
+        53844888,
+        54113323,
+        53805792,
+        44315123,
+        44315141,
+        44315122
+      ],
+      "app": [
+        384
+      ],
+      "world": [
+        8,
+        160
+      ],
+      "entry": "Exactly one outer publication, only after the fleet update and reserve.",
+      "extent": "Heap only. k=limit-2, 1..24. Require mask+1=2^k before examining final row.",
+      "readers": "Both empty-copy and miss paths. Preserve existing per-ship and per-fleet admission.",
+      "preflight": "Exact image and package, check all footprints first. Keep original adapter order thereafter.",
+      "requires": [
+        "_core",
+        "modifier_numeric"
+      ],
+      "scripts": [],
+      "persistent_state": false,
+      "existing_consumers": [
+        "modifier_numeric",
+        "route_core",
+        "combat_core"
+      ],
+      "fallback": "Stock insert with all five original arguments. Never bypass a present key or unknown frame.",
+      "lifetime": "Image and types configured once before play. Module and relay owned by preparationKeep. No world data retained.",
+      "dependencies": "5d876a007aa8ca00613d438f8ca73cb8b3c191459ec89ce2abbfc1a505a09b3a",
+      "proof": "2980648a7c18d0457f5036d466e78899b2fdb9441c7fbf46e7b7ac9fbdafef0c"
+    }
+  }
+}

@@ -1,0 +1,1000 @@
+{
+  "world": 53844888,
+  "native": {
+    "path": {
+      "$dll": "ai_reusev159_eb4eea1b3988e4fd.dll"
+    },
+    "source_sha256": "eb4eea1b3988e4fd97f02e39c60b9c66b6377e904420b16f3139ce09b271209b",
+    "dll_sha256": "d43649bb1a8f7a3214a9375d594e54b20483aaddeaf01ff4d96d204d98bacbc6",
+    "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "exports": {
+      "campaign128_build": 19488,
+      "campaign128_configure": 15728,
+      "campaign128_day": 15824,
+      "campaign128_destroy": 15792,
+      "civilian129_colonizer": 27248,
+      "civilian129_colony": 23216,
+      "civilian129_configure": 19904,
+      "civilian129_on_action": 26832,
+      "civilian129_service": 25072,
+      "civilian129_station": 20000,
+      "civilian129_station_selection": 27520,
+      "configure": 4112,
+      "military_pass": 5552,
+      "resource_score": 4192,
+      "system_threat": 7008,
+      "target_distances": 7728,
+      "unity_acquire": 10336,
+      "unity_add": 12352,
+      "unity_afford": 13936,
+      "unity_afford_text": 14032,
+      "unity_cap": 14336,
+      "unity_colony_command": 11056,
+      "unity_configure": 9264,
+      "unity_copy_perk": 10624,
+      "unity_copy_trad": 10480,
+      "unity_credit": 12672,
+      "unity_debit": 13840,
+      "unity_deficit": 14512,
+      "unity_economy": 14912,
+      "unity_get": 12016,
+      "unity_ledger": 15120,
+      "unity_missing": 14144,
+      "unity_missing_text": 14240,
+      "unity_plan": 15280,
+      "unity_planning_gate": 10192,
+      "unity_read": 11568,
+      "unity_resource_score": 15536,
+      "unity_set": 12192,
+      "unity_sub": 12512,
+      "unity_tier": 10768,
+      "unity_trad_command": 11376,
+      "unity_weight": 14672,
+      "unity_write": 11792
+    },
+    "telemetry": false,
+    "persistent_object_cache": false,
+    "installed": false,
+    "cleanup": {
+      "remaining_owned_pids": []
+    },
+    "port454": true,
+    "source_revision": 159,
+    "binary": {
+      "exports": {
+        "campaign128_build": 19488,
+        "campaign128_configure": 15728,
+        "campaign128_day": 15824,
+        "campaign128_destroy": 15792,
+        "civilian129_colonizer": 27248,
+        "civilian129_colony": 23216,
+        "civilian129_configure": 19904,
+        "civilian129_on_action": 26832,
+        "civilian129_service": 25072,
+        "civilian129_station": 20000,
+        "civilian129_station_selection": 27520,
+        "configure": 4112,
+        "military_pass": 5552,
+        "resource_score": 4192,
+        "system_threat": 7008,
+        "target_distances": 7728,
+        "unity_acquire": 10336,
+        "unity_add": 12352,
+        "unity_afford": 13936,
+        "unity_afford_text": 14032,
+        "unity_cap": 14336,
+        "unity_colony_command": 11056,
+        "unity_configure": 9264,
+        "unity_copy_perk": 10624,
+        "unity_copy_trad": 10480,
+        "unity_credit": 12672,
+        "unity_debit": 13840,
+        "unity_deficit": 14512,
+        "unity_economy": 14912,
+        "unity_get": 12016,
+        "unity_ledger": 15120,
+        "unity_missing": 14144,
+        "unity_missing_text": 14240,
+        "unity_plan": 15280,
+        "unity_planning_gate": 10192,
+        "unity_read": 11568,
+        "unity_resource_score": 15536,
+        "unity_set": 12192,
+        "unity_sub": 12512,
+        "unity_tier": 10768,
+        "unity_trad_command": 11376,
+        "unity_weight": 14672,
+        "unity_write": 11792
+      },
+      "imports": [],
+      "image_size": 5648384,
+      "unwind_entries": 259
+    },
+    "port460": {
+      "exe_sha256": "6b23d65a93d2a96b1544fed649d1f383a23e84dbe31082ee25897ab4cef0971c",
+      "revision": 82
+    },
+    "port461": {
+      "exe_sha256": "9b78ebc26d2a11e08a9d19bd158cae23e3b01797eb96505c775311f375948c8f",
+      "revision": 117
+    },
+    "ai_unity123": {
+      "enabled": true,
+      "player_unchanged": true,
+      "existing_progress_preserved": true
+    },
+    "campaign128": {
+      "period_days": 360,
+      "default_ai": true,
+      "lifetime_reset": true
+    },
+    "civilian129": {
+      "monthly": false,
+      "default_ai": true,
+      "instant_colonies": true,
+      "instant_resource_stations": true,
+      "period_days": 1800
+    },
+    "port462": {
+      "exe_sha256": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
+      "revision": 159
+    }
+  },
+  "sites": [
+    {
+      "site": 12918023,
+      "target": 12994544,
+      "export": "unity_resource_score",
+      "before": [
+        232,
+        228,
+        42,
+        1,
+        0
+      ]
+    },
+    {
+      "site": 13740846,
+      "target": 13759760,
+      "export": "military_pass",
+      "before": [
+        232,
+        221,
+        73,
+        0,
+        0
+      ]
+    },
+    {
+      "site": 16263189,
+      "target": 13337680,
+      "export": "system_threat",
+      "before": [
+        232,
+        54,
+        92,
+        211,
+        255
+      ]
+    },
+    {
+      "site": 16264501,
+      "target": 13337680,
+      "export": "system_threat",
+      "before": [
+        232,
+        22,
+        87,
+        211,
+        255
+      ]
+    },
+    {
+      "site": 13411836,
+      "target": 8519072,
+      "export": "unity_planning_gate",
+      "before": [
+        232,
+        159,
+        87,
+        181,
+        255
+      ]
+    },
+    {
+      "site": 13740778,
+      "before": [
+        232,
+        129,
+        221,
+        212,
+        255
+      ],
+      "export": "campaign128_day",
+      "prelude": [
+        72,
+        137,
+        242,
+        77,
+        137,
+        240
+      ]
+    },
+    {
+      "site": 13740860,
+      "before": [
+        232,
+        15,
+        87,
+        0,
+        0
+      ],
+      "export": "campaign128_build",
+      "prelude": []
+    }
+  ],
+  "guards": [
+    {
+      "rva": 12994544,
+      "bytes": {
+        "$bytes": [
+          12991472,
+          32,
+          "bae1f1abf8b60569c17e678c50b9e07b01fd353396dd657bfb4ab5ecb5b0ae86"
+        ]
+      }
+    },
+    {
+      "rva": 13759760,
+      "bytes": {
+        "$bytes": [
+          13756688,
+          32,
+          "4e63108807a4ae25a67f1cc84372ec8af7e0cd8b17048a47e5ae9495b31c4f31"
+        ]
+      }
+    },
+    {
+      "rva": 13337680,
+      "bytes": {
+        "$bytes": [
+          13334608,
+          32,
+          "50a9aebe8516b6980aa6c62255a68354275735f8bb3414ca9a8f1dfd2d0ee1fe"
+        ]
+      }
+    },
+    {
+      "rva": 13337680,
+      "bytes": {
+        "$bytes": [
+          13334608,
+          32,
+          "50a9aebe8516b6980aa6c62255a68354275735f8bb3414ca9a8f1dfd2d0ee1fe"
+        ]
+      }
+    },
+    {
+      "rva": 8519072,
+      "bytes": {
+        "$bytes": [
+          8516000,
+          32,
+          "b3d59e8ba19520d965ab150fec58f138a2274f3317d1e50dace751189de2a253"
+        ]
+      }
+    },
+    {
+      "rva": 13370960,
+      "bytes": {
+        "$bytes": [
+          13367888,
+          32,
+          "a836d701f78b3e9ffd70ed419923472997d063d14223ccd9727669d1a5df2d01"
+        ]
+      }
+    },
+    {
+      "rva": 14596192,
+      "bytes": {
+        "$bytes": [
+          14593120,
+          32,
+          "a3cf8c4d7d15c4839a6cf3ec8d8b74549fd277cc9eaad06b5d0583fc667c3a22"
+        ]
+      }
+    },
+    {
+      "rva": 13740758,
+      "bytes": {
+        "$bytes": [
+          13737686,
+          107,
+          "b965d4ed8a1418c3b8a2ff4be920c4d7a7c80fd8f668e16cf67747c2d8e52929"
+        ]
+      }
+    },
+    {
+      "rva": 13738992,
+      "bytes": {
+        "$bytes": [
+          13735920,
+          288,
+          "951fd9e713374217d7b52deead99705b0465644d16ad4eefd3d95200a9cb69ac"
+        ]
+      }
+    },
+    {
+      "rva": 10913904,
+      "bytes": {
+        "$bytes": [
+          10910832,
+          128,
+          "ca4922860ba3d5f255b65bec22950a70d2a65631fad74ff441ff9025e2749660"
+        ]
+      }
+    },
+    {
+      "rva": 13370960,
+      "bytes": {
+        "$bytes": [
+          13367888,
+          128,
+          "87a0192b7a919b0c62f83662b356d620f7367f19c41762cbcd77be8453bda005"
+        ]
+      }
+    },
+    {
+      "rva": 8215072,
+      "bytes": {
+        "$bytes": [
+          8212000,
+          384,
+          "c83ef89d732df6edd674a55df4fb11aa6cba81c826183b8f384c50f942ab3234"
+        ]
+      }
+    },
+    {
+      "rva": 13763152,
+      "bytes": {
+        "$bytes": [
+          13760080,
+          32,
+          "bdb29de980633fdc1ed5c83d03421a95f60129f92dfab61949fdccac3cf204d0"
+        ]
+      }
+    },
+    {
+      "rva": 13825504,
+      "bytes": {
+        "$bytes": [
+          13822432,
+          480,
+          "3490a240ae86c15f17804604a43baab90ba75dcca4ef55f4a314f16049f5918c"
+        ]
+      }
+    },
+    {
+      "rva": 14434912,
+      "bytes": {
+        "$bytes": [
+          14431840,
+          144,
+          "a831c046ef51cb32c477bfb98887bea3fac43b9db913757aea6c778ad9f86f5c"
+        ]
+      }
+    },
+    {
+      "rva": 8260144,
+      "bytes": {
+        "$bytes": [
+          8257072,
+          64,
+          "fe0aaedade856b1fb74135e30faf53ed9d2a9f824a9b8c1c890a47f45f245200"
+        ]
+      }
+    },
+    {
+      "rva": 15973152,
+      "bytes": {
+        "$bytes": [
+          15970080,
+          64,
+          "2ad40d3837d69f921328b472bbc64dc68a9a92687c3ca5ae61acf64e76d7752c"
+        ]
+      }
+    },
+    {
+      "rva": 15268512,
+      "bytes": {
+        "$bytes": [
+          15265440,
+          64,
+          "9a0b872a1a485d8e06f61505b886e233ce47edd9ab98a0adacf9026afde1240f"
+        ]
+      }
+    },
+    {
+      "rva": 15441376,
+      "bytes": {
+        "$bytes": [
+          15438304,
+          64,
+          "ca43c75f8ed1634f5cb1141f360100a7cdb2c61678016608e90ff7f774cb2407"
+        ]
+      }
+    },
+    {
+      "rva": 15902160,
+      "bytes": {
+        "$bytes": [
+          15899088,
+          64,
+          "c201af5b69a5ee1fe3d4522909c727c197bc86536cfe4b27f194b2a69edb72eb"
+        ]
+      }
+    },
+    {
+      "rva": 15949920,
+      "bytes": {
+        "$bytes": [
+          15946848,
+          64,
+          "b1bd97ba2e707b948937c58af2192f1de788829e72061472b0a6c28224133855"
+        ]
+      }
+    },
+    {
+      "rva": 15755584,
+      "bytes": {
+        "$bytes": [
+          15752512,
+          64,
+          "ba9aa0330b11f74c7f951342a94fce93479af0e078a6d175010ee8564cd2716e"
+        ]
+      }
+    },
+    {
+      "rva": 15638256,
+      "bytes": {
+        "$bytes": [
+          15635184,
+          64,
+          "c29e7124b8d52461d68fe8b9ef3385e74ff0e03d237d8bc072c96f4aac5d91b7"
+        ]
+      }
+    },
+    {
+      "rva": 15889920,
+      "bytes": {
+        "$bytes": [
+          15886848,
+          64,
+          "8f44a7db7ab75b41a8fc0325b25fa0ae22b4e12c78cd20d2b5f1d17f772b9304"
+        ]
+      }
+    },
+    {
+      "rva": 14490592,
+      "bytes": {
+        "$bytes": [
+          14487520,
+          64,
+          "50bd0a758507b34ee4b73df6f8529ec69e2d54c959c859c5ac919fadbbdea77b"
+        ]
+      }
+    },
+    {
+      "rva": 5525488,
+      "bytes": {
+        "$bytes": [
+          5522416,
+          48,
+          "ff5e7d9e709287f18f930eefb2c94fe80a80ec09850365ba42d5b1e51b29777a"
+        ]
+      }
+    },
+    {
+      "rva": 13414688,
+      "bytes": {
+        "$bytes": [
+          13411616,
+          64,
+          "3af252867d24ea4ffc585c0812f1c7f2905dbb55b9296135ef39d0022b35c8e4"
+        ]
+      }
+    },
+    {
+      "rva": 13448976,
+      "bytes": {
+        "$bytes": [
+          13445904,
+          64,
+          "d0e2d36de8add17cb23e987dbd5dade4240bdd2c037914c569f86e6d73203ea9"
+        ]
+      }
+    },
+    {
+      "rva": 2715760,
+      "bytes": {
+        "$bytes": [
+          2712688,
+          64,
+          "219339e6eec60d5fce8ccd5fc385ac67243c46e21c317cf28bfbd2f689d7db5e"
+        ]
+      }
+    },
+    {
+      "rva": 14634320,
+      "bytes": {
+        "$bytes": [
+          14631248,
+          64,
+          "a5da136c5a6d14e0e1bd16fe3e0e934af3d239a5a730ac15ef94d51c2feba5a4"
+        ]
+      }
+    },
+    {
+      "rva": 8259328,
+      "bytes": {
+        "$bytes": [
+          8256256,
+          96,
+          "8bc31ab559f7e9d1eca7f209e4c27d25b4351b70f766a528f55ab95c0203f9d4"
+        ]
+      }
+    },
+    {
+      "rva": 8257568,
+      "bytes": {
+        "$bytes": [
+          8254496,
+          64,
+          "d08379544b168d4beaa3a51d4d0af205298cd8c7ed823f8b1cd68736713af4ad"
+        ]
+      }
+    },
+    {
+      "rva": 12709632,
+      "bytes": {
+        "$bytes": [
+          7541792,
+          64,
+          "bbf80151ed7b133262337fe9d92fd3941c15853ca0549b189d8232c6c775b97b"
+        ]
+      }
+    },
+    {
+      "rva": 15444384,
+      "bytes": {
+        "$bytes": [
+          15441312,
+          64,
+          "39f9e7c435a36deb7db27836b3d0176fbcaaba1321bed623848a739acabcc186"
+        ]
+      }
+    },
+    {
+      "rva": 15449888,
+      "bytes": {
+        "$bytes": [
+          15446816,
+          64,
+          "d72347f31dd3832b088ce84cb84e2ecf70f79d17dcf31230ff73266930319eeb"
+        ]
+      }
+    },
+    {
+      "rva": 15447504,
+      "bytes": {
+        "$bytes": [
+          15444432,
+          64,
+          "f0f76a3239eea0d04fe8ff06d109f271977c3f5799a5bd8013e92ad11e30133b"
+        ]
+      }
+    },
+    {
+      "rva": 14686480,
+      "bytes": {
+        "$bytes": [
+          14683408,
+          64,
+          "63b70dcc4269effbb141f19b5190adc6979d79b27ce2626f54646d4115f712b9"
+        ]
+      }
+    },
+    {
+      "rva": 12677344,
+      "bytes": {
+        "$bytes": [
+          12674272,
+          64,
+          "4a1b674ecec60de64e4901d04fcea26694ab1b9fd3ee97bff5dbb10a285740ff"
+        ]
+      }
+    },
+    {
+      "rva": 12702000,
+      "bytes": {
+        "$bytes": [
+          12698928,
+          64,
+          "4a0123403bb551a690e6bcd04095990c029314f2a49fb467b39810f6c8276322"
+        ]
+      }
+    },
+    {
+      "rva": 11706208,
+      "bytes": {
+        "$bytes": [
+          11703136,
+          64,
+          "a9902a81f3065c827c6d785597141afe050d75c6b99caf7b15d0571097de692e"
+        ]
+      }
+    },
+    {
+      "rva": 15902416,
+      "bytes": {
+        "$bytes": [
+          15899344,
+          64,
+          "23a4362513f1deb8df955d1af28eb4508e6b2c97dc6255e8d1bcbca45419110d"
+        ]
+      }
+    },
+    {
+      "rva": 6478064,
+      "bytes": {
+        "$bytes": [
+          6461456,
+          64,
+          "57289c4a42dec29dcedfe797d83a0649ee5b600bdc5a2acb2ee0bf30292c32b4"
+        ]
+      }
+    }
+  ],
+  "unity123": {
+    "entries": [
+      {
+        "rva": 8531088,
+        "export": "unity_acquire",
+        "before": {
+          "$bytes": [
+            8528016,
+            32,
+            "958b49ed2617643fd55583c1a4a9dee387935df662ecb12c15f448b215593cd4"
+          ]
+        }
+      },
+      {
+        "rva": 8255168,
+        "export": "unity_copy_trad",
+        "before": {
+          "$bytes": [
+            8252096,
+            32,
+            "b1665d280ba2785cfaddd4412e11e041fcf236bdd0b42f9c05f446060699dba9"
+          ]
+        }
+      },
+      {
+        "rva": 8292688,
+        "export": "unity_copy_perk",
+        "before": {
+          "$bytes": [
+            8289616,
+            32,
+            "75adedc887cc72ace05b774d0aa636d21a9cb97eab2bb53425a2b158442f02d3"
+          ]
+        }
+      },
+      {
+        "rva": 15730752,
+        "export": "unity_tier",
+        "before": {
+          "$bytes": [
+            15727680,
+            32,
+            "c1baa060672153a959905a5407c448977f4c77feadb5537cfdf52d717e32db00"
+          ]
+        }
+      },
+      {
+        "rva": 7889232,
+        "export": "unity_colony_command",
+        "before": {
+          "$bytes": [
+            7886160,
+            32,
+            "afd86772c46196b6eeb4b221d9656bc802f190ea393b460a0eefb5e1f1971bd3"
+          ]
+        }
+      },
+      {
+        "rva": 7957136,
+        "export": "unity_trad_command",
+        "before": {
+          "$bytes": [
+            7954064,
+            32,
+            "8bf5ff85a54ecc222561ef9364a6c60d1655a81294587651edbc3930948c38a7"
+          ]
+        }
+      },
+      {
+        "rva": 9316256,
+        "export": "unity_read",
+        "before": {
+          "$bytes": [
+            9313184,
+            32,
+            "71ecdcddb8de0e8e0fc20bc0f774fa5ebc61c2ae4359ef9d2cb4f062231603be"
+          ]
+        }
+      },
+      {
+        "rva": 9316416,
+        "export": "unity_write",
+        "before": {
+          "$bytes": [
+            9313344,
+            32,
+            "687187954eec01a461246cff8c5fd2ca44e75e5b8418f8f1c783a250dc8469a6"
+          ]
+        }
+      },
+      {
+        "rva": 9314176,
+        "export": "unity_get",
+        "before": {
+          "$bytes": [
+            9311104,
+            32,
+            "c2a14c7e900a65a7ae455e3a540040082966c5faa3584594b873c6015fea3562"
+          ]
+        }
+      },
+      {
+        "rva": 9315152,
+        "export": "unity_set",
+        "before": {
+          "$bytes": [
+            9312080,
+            32,
+            "56eaa238d6324409f489cf446194281b5d770ecf91516460a3bb413f7cb8bfae"
+          ]
+        }
+      },
+      {
+        "rva": 9314416,
+        "export": "unity_add",
+        "before": {
+          "$bytes": [
+            9311344,
+            32,
+            "1acd5c802023d672455c1c9386de00fc1fd6bf0bc707b418dd1a78ffdae955ba"
+          ]
+        }
+      },
+      {
+        "rva": 9314832,
+        "export": "unity_sub",
+        "before": {
+          "$bytes": [
+            9311344,
+            32,
+            "1acd5c802023d672455c1c9386de00fc1fd6bf0bc707b418dd1a78ffdae955ba"
+          ]
+        }
+      },
+      {
+        "rva": 9313648,
+        "export": "unity_credit",
+        "before": {
+          "$bytes": [
+            9310576,
+            32,
+            "e9d3f172ea22d725da472b8bfb746db872ae1c26abbbd2a5279564070acc9891"
+          ]
+        }
+      },
+      {
+        "rva": 9313024,
+        "export": "unity_debit",
+        "before": {
+          "$bytes": [
+            9309952,
+            32,
+            "33aa174266e8872948461b8c7704e9294e4fc96dfeace42631913edc404517cc"
+          ]
+        }
+      },
+      {
+        "rva": 9316672,
+        "export": "unity_afford",
+        "before": {
+          "$bytes": [
+            9313600,
+            32,
+            "23eb472354e3f53d30057b9849fd1390b22eed634890a81a48a1373cfeb06179"
+          ]
+        }
+      },
+      {
+        "rva": 9316976,
+        "export": "unity_afford_text",
+        "before": {
+          "$bytes": [
+            9313904,
+            32,
+            "6c8295a2552d3c536baa69606f2a78f23ef7049f6e4595aac3abf52da6eeed10"
+          ]
+        }
+      },
+      {
+        "rva": 9317584,
+        "export": "unity_missing",
+        "before": {
+          "$bytes": [
+            9314512,
+            32,
+            "e3cc22c78c418567697263e0729815608c17416f6a0d470bb92396e06676eb53"
+          ]
+        }
+      },
+      {
+        "rva": 9317344,
+        "export": "unity_missing_text",
+        "before": {
+          "$bytes": [
+            9314272,
+            32,
+            "0ddac5def8f50b0861807c05a9a89e787d5849bb818372d0290c17aaa8fa4371"
+          ]
+        }
+      },
+      {
+        "rva": 10184368,
+        "export": "unity_cap",
+        "before": {
+          "$bytes": [
+            10181296,
+            32,
+            "373627285f2091f5479711de436bb7cdee5e9040f9c963ac23b22037affebe2c"
+          ]
+        }
+      },
+      {
+        "rva": 8531776,
+        "export": "unity_deficit",
+        "before": {
+          "$bytes": [
+            8528704,
+            32,
+            "c0cc1bbffea3893f7eda4a85178bf105a27b8b8b7937eedb8fea13b638a032db"
+          ]
+        }
+      },
+      {
+        "rva": 10186544,
+        "export": "unity_weight",
+        "before": {
+          "$bytes": [
+            4860608,
+            32,
+            "a58991045921a034598016a8f437cdba57eabcf34114b9a12bd7073b093aefb3"
+          ]
+        }
+      },
+      {
+        "rva": 8413872,
+        "export": "unity_economy",
+        "before": {
+          "$bytes": [
+            8410800,
+            32,
+            "4be035108bd1a465cead9ab256f19ed415def8f2e954cf9b9928452fd934268f"
+          ]
+        }
+      },
+      {
+        "rva": 6375648,
+        "export": "unity_ledger",
+        "before": {
+          "$bytes": [
+            6372576,
+            32,
+            "dccce0276e20e9048ed1bb2bb2ed75a41b113f5d088d36e6fa607c86edcc887a"
+          ]
+        }
+      },
+      {
+        "rva": 12929872,
+        "export": "unity_plan",
+        "before": {
+          "$bytes": [
+            12926800,
+            32,
+            "5ac4f6211b7da6abc87bca75c4b9e8ec6ef89b2485272091d546d4c0fe4e4e42"
+          ]
+        }
+      }
+    ]
+  },
+  "campaign128": {
+    "period_days": 360,
+    "entries": [
+      {
+        "rva": 13738992,
+        "export": "campaign128_destroy",
+        "before": {
+          "$bytes": [
+            1490608,
+            16,
+            "cc42c0bc351fedeea108f928801f827376f07b4839781d742e1666b043fdbed9"
+          ]
+        }
+      }
+    ],
+    "default_ai_only": true,
+    "lifetime_reset": true
+  },
+  "civilian129": {
+    "entries": [
+      {
+        "rva": 5525488,
+        "export": "civilian129_on_action",
+        "before": {
+          "$bytes": [
+            5522416,
+            16,
+            "86f9459f4b6bb71b6f92614b55eb5a6808422406d25ebfbd41cd3eeb534609bd"
+          ]
+        }
+      },
+      {
+        "rva": 13414688,
+        "export": "civilian129_colonizer",
+        "before": {
+          "$bytes": [
+            1459866,
+            16,
+            "f386f95925e3467ca37d8bb7591a753ec82ef9b065342bb810744b866bf0a4a1"
+          ]
+        }
+      },
+      {
+        "rva": 13448976,
+        "export": "civilian129_station_selection",
+        "before": {
+          "$bytes": [
+            1498624,
+            16,
+            "c7aac4f2213af2f3a9b2c10e768a804d20e24c60637edf2ddb08e679e705a920"
+          ]
+        }
+      }
+    ],
+    "monthly": false,
+    "default_ai_only": true,
+    "no_civilian_ship_required": true,
+    "period_days": 1800
+  }
+}

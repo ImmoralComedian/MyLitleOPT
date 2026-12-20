@@ -1,0 +1,2 @@
+on_yearly_pulse = { events = { mlopt130.1 } }
+on_single_player_save_game_load = { events = { mlopt130.1 } }

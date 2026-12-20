@@ -1,0 +1,172 @@
+{
+  "leaves": [
+    16594640,
+    16594336,
+    1873408,
+    1500336,
+    1500048,
+    31793776
+  ],
+  "native": {
+    "path": {
+      "$dll": "tree_resync_fab6605a016e8681.dll"
+    },
+    "dll_sha256": "38aa5c82fdf103b92e2b24911b3217e6ab43ba83668eb41c74e977aeec7ea8a6",
+    "source_sha256": "fab6605a016e8681abeea79413e549044b7ff55479939ebf89f820d71a608c25",
+    "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+    "binary": {
+      "exports": {
+        "configure": 4112,
+        "tree_configure94": 4224,
+        "walk": 4352
+      },
+      "imports": [],
+      "image_size": 4440064,
+      "unwind_entries": 226
+    },
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "cleanup": {
+      "owned_pids": [
+        19780
+      ],
+      "remaining_owned_pids": []
+    },
+    "telemetry": false,
+    "address_banks": 2,
+    "history_slots": 4,
+    "address_storage_bytes": 4194304,
+    "result_cache": false,
+    "extra_workers": 0,
+    "port460": {
+      "exe_sha256": "6b23d65a93d2a96b1544fed649d1f383a23e84dbe31082ee25897ab4cef0971c",
+      "revision": 82
+    },
+    "exports": {
+      "configure": 4112,
+      "tree_configure94": 4224,
+      "walk": 4352
+    },
+    "scope": "Live ordered traversal with sparse identity recovery for prefetch-only address banks",
+    "port461": {
+      "exe_sha256": "9b78ebc26d2a11e08a9d19bd158cae23e3b01797eb96505c775311f375948c8f",
+      "revision": 117
+    },
+    "source_revision": 131,
+    "anchor_storage_bytes": 65536,
+    "port462": {
+      "exe_sha256": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
+      "revision": 140
+    }
+  },
+  "entry": 31243424,
+  "append": 2718272,
+  "matrix": 53899920,
+  "point": 53899984,
+  "counter": 54113560,
+  "guards": [
+    {
+      "rva": 31243424,
+      "bytes": {
+        "$bytes": [
+          31240352,
+          1053,
+          "88b16df359f2fc4af315a16cbf3e349bd25b2144cf38fbbf3d94b40bbbfc5f5a"
+        ]
+      }
+    },
+    {
+      "rva": 2718272,
+      "bytes": {
+        "$bytes": [
+          2715200,
+          293,
+          "25a512aae570939784249ff8446b6782a13810fb9820b7221d84c86e38458c14"
+        ]
+      }
+    },
+    {
+      "rva": 2645568,
+      "bytes": {
+        "$bytes": [
+          2642496,
+          208,
+          "e049223bb5fff52befce44ccd3b27820a9b2156513d0ce89970cf828efac1810"
+        ]
+      }
+    },
+    {
+      "rva": 16594640,
+      "bytes": [
+        15,
+        182,
+        129,
+        185,
+        0,
+        0,
+        0,
+        195
+      ]
+    },
+    {
+      "rva": 16594336,
+      "bytes": [
+        15,
+        182,
+        129,
+        8,
+        1,
+        0,
+        0,
+        195
+      ]
+    },
+    {
+      "rva": 1873408,
+      "bytes": [
+        176,
+        1,
+        195
+      ]
+    },
+    {
+      "rva": 1500336,
+      "bytes": [
+        50,
+        192,
+        195
+      ]
+    },
+    {
+      "rva": 1500048,
+      "bytes": [
+        51,
+        192,
+        195
+      ]
+    },
+    {
+      "rva": 31793776,
+      "bytes": {
+        "$bytes": [
+          31790704,
+          12,
+          "e26bc870350acf60ba36ef87d2b1ec81a99d3ba1c32e9701f7d2a9b26d6dd80e"
+        ]
+      }
+    }
+  ]
+}

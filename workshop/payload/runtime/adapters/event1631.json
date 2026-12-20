@@ -1,0 +1,166 @@
+{
+  "world": 53844888,
+  "owner": {
+    "$bytes": [
+      3074896,
+      4569,
+      "4d0aaf3d9d6a799356c5f69fcdea886e427b3ea401472c74a4821ce5856c6160"
+    ]
+  },
+  "guards": [
+    {
+      "rva": 3081994,
+      "bytes": {
+        "$bytes": [
+          3078922,
+          166,
+          "94e4a53306b4ed62dedc1239a03960090d0d261df5cd57798b59c1889c2ed00c"
+        ]
+      }
+    },
+    {
+      "rva": 10458832,
+      "bytes": {
+        "$bytes": [
+          10455760,
+          65,
+          "7a4319799248a656b890d666753ca7148584e4f3c6aec57a463081af0f4173ec"
+        ]
+      }
+    },
+    {
+      "rva": 1873408,
+      "bytes": {
+        "$bytes": [
+          1870336,
+          3,
+          "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619"
+        ]
+      }
+    },
+    {
+      "rva": 10478608,
+      "bytes": {
+        "$bytes": [
+          10475536,
+          477,
+          "1574f507dcbda4b1356a550a482ce4604a109bc8283870e278e7e3e4e0b62443"
+        ]
+      }
+    },
+    {
+      "rva": 10459600,
+      "bytes": {
+        "$bytes": [
+          10456528,
+          314,
+          "eb9a11f9923208bd7d7d64815b3cd5b3fc766338205a94caab42011b24adcc5a"
+        ]
+      }
+    },
+    {
+      "rva": 3187600,
+      "bytes": {
+        "$bytes": [
+          3184528,
+          251,
+          "529f9f0e6d5ffcb6eb76ad7587c7b6f255207617722a492c7c6b7f6739c211d2"
+        ]
+      }
+    },
+    {
+      "rva": 3187856,
+      "bytes": {
+        "$bytes": [
+          3184784,
+          381,
+          "81951be3e69f916c78f2457f471c2c67278898235d36659036f0bd452c8591cb"
+        ]
+      }
+    },
+    {
+      "rva": 3189008,
+      "bytes": {
+        "$bytes": [
+          3185936,
+          207,
+          "e26bdaa2417370f62dd0df6b98dcbcee95c90b1097ba04522f67c6ae8285e9bf"
+        ]
+      }
+    },
+    {
+      "rva": 11191936,
+      "bytes": {
+        "$bytes": [
+          11188864,
+          2283,
+          "28a2f5cc9946a8d4591d3a6ba3a76893d1ead661c5f6cdde998f50d5c8607335"
+        ]
+      }
+    },
+    {
+      "rva": 11195680,
+      "bytes": {
+        "$bytes": [
+          11192608,
+          1333,
+          "9cb1f7e31dd2e0a47f5414eff167a0c207bb853b1d9569c1904402e574a6e3a5"
+        ]
+      }
+    }
+  ],
+  "types": [
+    {
+      "slot": 39371120,
+      "target": 1873408
+    }
+  ],
+  "sites": [
+    {
+      "site": 3082053,
+      "before": {
+        "$bytes": [
+          3078981,
+          5,
+          "66914b1f8cb8cc21dcd430d88f6a1eed334b9bf750638dd55971452a0c0901e5"
+        ]
+      },
+      "export": "abort1631"
+    }
+  ],
+  "native": {
+    "path": {
+      "$dll": "event1631_10e3bf71afa70eeb.dll"
+    },
+    "dll_sha256": "a5d48c89dddd8931b5a876d5276fc22403ad327b00886d9927de8c06921cc63d",
+    "source_sha256": "10e3bf71afa70eeb2e161d7018583e388487f4ca3a2512d5cb669ac298be94b3",
+    "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "binary": {
+      "exports": [
+        "abort1631",
+        "configure1631"
+      ],
+      "unwind": [
+        "abort1631"
+      ],
+      "sections": 5,
+      "size": 24576,
+      "imports": []
+    }
+  }
+}

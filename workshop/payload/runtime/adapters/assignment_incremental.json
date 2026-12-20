@@ -1,0 +1,216 @@
+{
+  "world": 53844888,
+  "native": {
+    "path": {
+      "$dll": "assignment_incremental1495_3f0aa93a057855bc.dll"
+    },
+    "source_sha256": "3f0aa93a057855bc6cfb48c2cdb35b86b2f154ab84563099276c8569c1ea0332",
+    "dll_sha256": "631edabe8273ba530c66fe35055dd494688772abb9283cc325b119a7493ebe63",
+    "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "exports": {
+      "assign_group": 4832,
+      "commit_assignment": 8336,
+      "configure": 4112,
+      "scope_country": 4480,
+      "scope_species": 4160
+    },
+    "telemetry": false,
+    "persistent_object_cache": false,
+    "installed": false,
+    "cleanup": {
+      "remaining_owned_pids": []
+    },
+    "binary": {
+      "exports": {
+        "assign_group": 4832,
+        "commit_assignment": 8336,
+        "configure": 4112,
+        "scope_country": 4480,
+        "scope_species": 4160
+      },
+      "imports": [],
+      "image_size": 28672,
+      "unwind_entries": 5
+    },
+    "port460": {
+      "exe_sha256": "6b23d65a93d2a96b1544fed649d1f383a23e84dbe31082ee25897ab4cef0971c",
+      "revision": 82
+    },
+    "port461": {
+      "exe_sha256": "9b78ebc26d2a11e08a9d19bd158cae23e3b01797eb96505c775311f375948c8f",
+      "revision": 117
+    },
+    "port462": {
+      "exe_sha256": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
+      "revision": 149
+    },
+    "source_revision": 149,
+    "safety1495": {
+      "game_sha256": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
+      "format": 1,
+      "shared_abi": "existing x64 object layouts and whole-image admission, no new calls or hooks",
+      "persistent_schema_changed": false,
+      "retained_pointers": false,
+      "shared_library": [
+        "assignment_incremental",
+        "machine_automod"
+      ],
+      "read_only_fallbacks": [
+        53840008,
+        53840048,
+        53844872
+      ],
+      "world": 53844888,
+      "registries": [
+        53846920,
+        53846480,
+        53846504
+      ],
+      "world_active": 160,
+      "colony_field": 424,
+      "group_id": 16,
+      "guards": [
+        9548480,
+        9548784,
+        9552320,
+        7683632,
+        14596192
+      ],
+      "lifetime": "match full IDs and slot identities before assignment and after callbacks, stop stale extra passes after commit",
+      "failure": "reject invalid inputs before mutation, preserve accepted counts after commit, skip unsafe trait writes"
+    }
+  },
+  "sites": [
+    {
+      "site": 12877256,
+      "target": 12880304,
+      "export": "assign_group",
+      "before": [
+        232,
+        227,
+        11,
+        0,
+        0
+      ]
+    },
+    {
+      "site": 29282264,
+      "target": 4372352,
+      "export": "scope_species",
+      "before": [
+        232,
+        163,
+        231,
+        131,
+        254
+      ]
+    },
+    {
+      "site": 29291784,
+      "target": 4372352,
+      "export": "scope_species",
+      "before": [
+        232,
+        115,
+        194,
+        131,
+        254
+      ]
+    },
+    {
+      "site": 29295384,
+      "target": 4372352,
+      "export": "scope_species",
+      "before": [
+        232,
+        99,
+        180,
+        131,
+        254
+      ]
+    },
+    {
+      "site": 29282275,
+      "target": 4370400,
+      "export": "scope_country",
+      "before": [
+        232,
+        248,
+        223,
+        131,
+        254
+      ]
+    },
+    {
+      "site": 29287203,
+      "target": 4370400,
+      "export": "scope_country",
+      "before": [
+        232,
+        184,
+        204,
+        131,
+        254
+      ]
+    },
+    {
+      "site": 29287203,
+      "target": 4370400,
+      "export": "scope_country",
+      "before": [
+        232,
+        184,
+        204,
+        131,
+        254
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "rva": 4370400,
+      "bytes": {
+        "$bytes": [
+          4367328,
+          32,
+          "bf18490b2d949bb7f583962b10443a706c3d52885e60e0c02249f0ed0054d4df"
+        ]
+      }
+    },
+    {
+      "rva": 4372352,
+      "bytes": {
+        "$bytes": [
+          4369280,
+          32,
+          "73b7e5a0d2ee24a1a51b0e8029434227951264dd3a026685f94f654e65792b55"
+        ]
+      }
+    },
+    {
+      "rva": 12880304,
+      "bytes": {
+        "$bytes": [
+          3611712,
+          32,
+          "f8397ea9ff20e98c1e429a339e4fb1e3ff9d048da75fc791e309485049f47b62"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1030 @@
+{
+  "accumulation": {
+    "dll": "accumulation1481_94d35eba5736b8f6.dll",
+    "source": "accumulation.c",
+    "sha256": "94d35eba5736b8f61500caf754a8aba5f1f4a1416a0657fd713ebadf8abcb6dc",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "modifiers": {
+    "dll": "modifiers147_4f97e7ec09365dd4.dll",
+    "source": "modifiers.c",
+    "sha256": "4f97e7ec09365dd4af29587d1b0cd21073949ad5b6c387c6fb9fa28b4d250ee0",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "access": {
+    "dll": "access453_9bdab21e2f732ce7.dll",
+    "source": "access.c",
+    "sha256": "9bdab21e2f732ce7f250149d9ffa1725f76517a8deb94efb58d42d5a745d5025",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "sector": {
+    "dll": "sector460_736791fcd7a1852c.dll",
+    "source": "sector.c",
+    "sha256": "736791fcd7a1852cecac4c58a33e4f1560213620dcb5a6d0ea0f373a73c66f87",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "batch": {
+    "dll": "batch1481_ce0e7a18fe25a8a7.dll",
+    "source": "batch.c",
+    "sha256": "ce0e7a18fe25a8a793b7afd9f0135f20ab2e869f624e2544bae818d1b2959f87",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "route_validation": {
+    "dll": "route_validationv159_cf1a136bfe7bedb3.dll",
+    "source": "route_validation.c",
+    "sha256": "cf1a136bfe7bedb3116d8f5e7cee77f46d09e4c67ff44bc3fee3aff8c39ff88f",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "population_quarter": {
+    "dll": "population_quarter462_863c45a7271abeff.dll",
+    "source": "population_quarter.c",
+    "sha256": "863c45a7271abeff40e738396a73449bdfe547867a8ec79299b84b1aa3799c81",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "population_schedule": {
+    "dll": "population_schedule1495_fa70a105d6050614.dll",
+    "source": "population_schedule.c",
+    "sha256": "fa70a105d6050614cc9154ca8e1f47803d10063cdddd60a9cfd6367a28cf0ca3",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "population_reuse": {
+    "dll": "population_reuse462_8451d96e248baa15.dll",
+    "source": "population_reuse.c",
+    "sha256": "8451d96e248baa1572f034b632ceb4473ba0bd1fb128da55946c6654fc31d2a4",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "population_matrix": {
+    "dll": "population_matrix1481_8964fb73616e2d1d.dll",
+    "source": "population_matrix.c",
+    "sha256": "8964fb73616e2d1da007f25f166221ea632be78b112b52ab9aa5d75f09f63ca7",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "aura_schedule": {
+    "dll": "aura_schedule462_ff35b807f2fe5eaf.dll",
+    "source": "aura_schedule.c",
+    "sha256": "ff35b807f2fe5eaf29a4891b40d1f4bacd54a1b8e014c020202f92a5c2b2e684",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "storm_schedule": {
+    "dll": "storm_schedule462_c4ad706d56bd5918.dll",
+    "source": "storm_schedule.c",
+    "sha256": "c4ad706d56bd5918c056d8034a197b54c18895ffe484a6cc9621f7d2fedbc37c",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "job_competition": {
+    "dll": "job_competition462_b99cebec8a9a9f51.dll",
+    "source": "job_competition.c",
+    "sha256": "b99cebec8a9a9f5173895479bcb3a00930616c370ff8e3ad15ec89dd4914c4de",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "population_prepare": {
+    "dll": "population_prepare1481_83ee39eef7d972cd.dll",
+    "source": "population_prepare.c",
+    "sha256": "83ee39eef7d972cd6aab3fa5d22afcc9654725ca147e96736cdd3fd4e652fa85",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "assignment_incremental": {
+    "dll": "assignment_incremental1495_3f0aa93a057855bc.dll",
+    "source": "assignment_incremental.c",
+    "sha256": "3f0aa93a057855bc6cfb48c2cdb35b86b2f154ab84563099276c8569c1ea0332",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "ai_reuse": {
+    "dll": "ai_reusev159_eb4eea1b3988e4fd.dll",
+    "source": "ai_reuse.c",
+    "sha256": "eb4eea1b3988e4fd97f02e39c60b9c66b6377e904420b16f3139ce09b271209b",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "relay_network": {
+    "dll": "relay_network462_cd4e93382c74f462.dll",
+    "source": "relay_network.c",
+    "sha256": "cd4e93382c74f4628efc4157c8618ed35d4c23b18518c62e65b6ffe9c78e62fd",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "relay_budget": {
+    "dll": "relay_budget462_b11262ef57a73f95.dll",
+    "source": "relay_budget.c",
+    "sha256": "b11262ef57a73f957f0d65132085da3b13224113b333d09646cd131003979921",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "fauna_schedule": {
+    "dll": "fauna_schedule462_32b2d9f7f388c228.dll",
+    "source": "fauna_schedule.c",
+    "sha256": "32b2d9f7f388c2282f15f588822cbcc2bbaf02ecb2b853a174d2a790b7a0870a",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "machine_automod": {
+    "dll": "assignment_incremental1495_3f0aa93a057855bc.dll",
+    "source": "machine_automod.c",
+    "sha256": "3f0aa93a057855bc6cfb48c2cdb35b86b2f154ab84563099276c8569c1ea0332",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "biogenesis_growth": {
+    "dll": "biogenesis_growth462_10b4432906944932.dll",
+    "source": "biogenesis_growth.c",
+    "sha256": "10b4432906944932cd60d4e6e719fe82784c668d12c09a78427001e2db66887b",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "filelist_collection": {
+    "dll": "filelist_collection150_1ab18d4e56043f61.dll",
+    "source": "filelist_collection.c",
+    "sha256": "1ab18d4e56043f61b91c5b379ebdcf116935f301daf34cab35548b9b5fe7ee99",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "ui_tree": {
+    "dll": "tree_resync_fab6605a016e8681.dll",
+    "source": "ui_tree.c",
+    "sha256": "fab6605a016e8681abeea79413e549044b7ff55479939ebf89f820d71a608c25",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "archive_ui": {
+    "dll": "archive60_a7207701a05e8953.dll",
+    "source": "archive_ui.c",
+    "sha256": "a7207701a05e895319ebcea6fdecbeaf7644d558de8f78eb44ebe2760d1c218f",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "psionic_ui": {
+    "dll": "shroud61460_f2ed7b154ffb838c.dll",
+    "source": "psionic_ui.c",
+    "sha256": "f2ed7b154ffb838cf3ce73ce70abf22b725258a71185b4a5b2474dae3aeff708",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "fleet_icon_ui": {
+    "dll": "fleet_icons62_2e5f8747ea026593.dll",
+    "source": "fleet_icon_ui.c",
+    "sha256": "2e5f8747ea026593ae708b659d87385e5054b5bb1061cada37164bb4d9fd2575",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "community_diplomacy": {
+    "dll": "community_diplomacy1611_3115b45f6fbba6ab.dll",
+    "source": "community_diplomacy.c",
+    "sha256": "3115b45f6fbba6ab51d1cbeb03fd5ce766b1b10c058c316bdb2b2c04355b2d81",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "combat_snapshot": {
+    "dll": "combat_snapshot462_2543fe06d6f04942.dll",
+    "source": "combat_snapshot.c",
+    "sha256": "2543fe06d6f049429372b7a3cdd934b40dcc659143af4c915374ea85113e6600",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "planetary_combat": {
+    "dll": "planet65_0202970aa7f1b4d7.dll",
+    "source": "planetary_combat.c",
+    "sha256": "0202970aa7f1b4d7b64633163ba697d29e0e54e86267fff0082ac385a486c688",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "ui_common": {
+    "dll": "common135_e444717b40be30d0.dll",
+    "source": "ui_common.c",
+    "sha256": "e444717b40be30d0292871aa919a4ad6fc6135d788106273552154a5f325909f",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "worker_wait": {
+    "dll": "worker_gate68_cb656a86ea8f538c.dll",
+    "source": "worker_wait.c",
+    "sha256": "cb656a86ea8f538ccb165c76593c830079fa8d091c9b2e74fb6a727db06996ff",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "ui_layout": {
+    "dll": "layout70_84878b1b6c896315.dll",
+    "source": "ui_layout.c",
+    "sha256": "84878b1b6c896315614d0e1e69b36a94de58424ea512c8dde17f99b545370328",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-ffp-contract=off",
+      "-frounding-math",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "exhibit_rule": {
+    "dll": "exhibit_rule462_e6e48c59f7a83ca7.dll",
+    "source": "exhibit_rule.c",
+    "sha256": "e6e48c59f7a83ca75d88f522f229535afae270ec13edbfea9d1b11d969bb21ba",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "map_visibility": {
+    "dll": "map75460_3de1226f3aab164e.dll",
+    "source": "map_visibility.c",
+    "sha256": "3de1226f3aab164e9d896920db3416f15ef70b870a3f78a3ad97a34854782420",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "map_updates": {
+    "dll": "map_updates462_a902ee21e63e2b6f.dll",
+    "source": "map_updates.c",
+    "sha256": "a902ee21e63e2b6fa99cf825c5d836501ec22dd23343ae939e0da4714b9508fe",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-ffp-contract=off",
+      "-frounding-math",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "layout_index": {
+    "dll": "layout_index147_9fd34e64bde02138.dll",
+    "source": "layout_index.c",
+    "sha256": "9fd34e64bde021381942ea6b1ef2dcef6f1f9fd8597d7a61989a1ed7bab3fb5d",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "ui_numeric": {
+    "dll": "ui_numeric147_e7a18e569de041d9.dll",
+    "source": "ui_numeric.c",
+    "sha256": "e7a18e569de041d9e8d9c6e7c3379b9627d68b893b907fd767a8a0afd8f4ae34",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-ffp-contract=off",
+      "-frounding-math",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "hangar_update": {
+    "dll": "hangar150_b4ce8dcefa50e726.dll",
+    "source": "hangar_update.c",
+    "sha256": "b4ce8dcefa50e7266832939c39654e4dac924c6a5f1a48fbdd408d638177dd46",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-ffp-contract=off",
+      "-frounding-math",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "planning153": {
+    "dll": "planning153v159_0860ea0de1118775.dll",
+    "source": "planning153.c",
+    "sha256": "0860ea0de11187752bee6eb8177b410fcdc704163a2fd81e666a8a05574c149a",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "fleet154": {
+    "dll": "fleet154_042266f0c3212df7.dll",
+    "source": "fleet154_checked.c",
+    "sha256": "042266f0c3212df77c7e3817b51e75ceecdddfccda3e498b2d39d2e304b89433",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "projection156": {
+    "dll": "projection156_d8a5fff672838d82.dll",
+    "source": "projection156_checked.c",
+    "sha256": "d8a5fff672838d82ecfeeb5944240ab69c805d8469ae2d1835d7cd909e092746",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "station163": {
+    "dll": "station163_369645e36d5fdc73.dll",
+    "source": "station163.c",
+    "sha256": "369645e36d5fdc735989c24707f0d2586804d465a448da5532ae4b31b34362fc",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "event1631": {
+    "dll": "event1631_10e3bf71afa70eeb.dll",
+    "source": "event1631.c",
+    "sha256": "10e3bf71afa70eeb2e161d7018583e388487f4ca3a2512d5cb669ac298be94b3",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "evade164": {
+    "dll": "evade164_06c3bbdfb99299cc.dll",
+    "source": "evade164.c",
+    "sha256": "06c3bbdfb99299cc6352b29195f1b97a310c624ddc470d0c2390dd7dd9ae3b00",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "atlas164": {
+    "dll": "atlas164_f630c324984a828f.dll",
+    "source": "atlas164.c",
+    "sha256": "f630c324984a828f960f25c000162a4cff54060c803ec41389d8a912a5729077",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "fleet1642": {
+    "dll": "fleet1642_8fdb99841d00a909.dll",
+    "source": "fleet1642.c",
+    "sha256": "8fdb99841d00a9095ec7aebef26289336f6d1de48f8c9c93daa5652997be76f2",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "links165": {
+    "dll": "links165_9e60a1279a93c1ba.dll",
+    "source": "links165.c",
+    "sha256": "9e60a1279a93c1ba7efcf65a161595146b53e698ce06d6c136701f8526339634",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "cooldowns165": {
+    "dll": "cooldowns165_09d6d633cf0faa57.dll",
+    "source": "cooldowns165.c",
+    "sha256": "09d6d633cf0faa577701437be394aa872105b93560226021cf6435615ca27f29",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "arrival165": {
+    "dll": "arrival165_934c45096b5f1a93.dll",
+    "source": "arrival165.c",
+    "sha256": "934c45096b5f1a9307adc5277bdcfcf66ba51094430b22112fc1fe007c6f0f74",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "deadlines1651": {
+    "dll": "deadlines1651_0272c676f9abca02.dll",
+    "source": "deadlines1651.c",
+    "sha256": "0272c676f9abca02c95725c4c7b78a861e57dff2279aba58d05dd85b690eb6aa",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  },
+  "regen1652": {
+    "dll": "regen1652_51ef84d1577062b4.dll",
+    "source": "regen1652.c",
+    "sha256": "51ef84d1577062b4163c4c8d62fb46425db156aad953fcaedd3187941c871931",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ]
+  }
+}

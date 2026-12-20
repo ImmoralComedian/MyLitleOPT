@@ -1,0 +1,210 @@
+{
+  "world": 53844888,
+  "owner": {
+    "$bytes": [
+      14384048,
+      366,
+      "e81b84bccea068f242bbf895ccaaee28e70ab989c56b8a2f1ec8c54915504e18"
+    ]
+  },
+  "extra": [
+    {
+      "$bytes": [
+        3565408,
+        171,
+        "49d4989d97bf80b5517aec7a0d539db71185a4075fc308d8fac534e26c306b4b"
+      ]
+    },
+    {
+      "$bytes": [
+        14496384,
+        1454,
+        "5d324d9070618726565fdaf66318955ae5df063350b70edeab0047cecea6c9d0"
+      ]
+    },
+    {
+      "$bytes": [
+        14393520,
+        4193,
+        "3d1f85888de1cf2040150dee5630d7f73d94d58db2f437485b39a5784a6ef15e"
+      ]
+    },
+    {
+      "$bytes": [
+        14384416,
+        629,
+        "24df15d03757f013a0423f14a404cea58c88cb683d455648b902de3ad9087eaa"
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "rva": 14387120,
+      "bytes": {
+        "$bytes": [
+          14384048,
+          99,
+          "8fd45014871454263b438e9c3a84ff439a619e05bcfb9aad4cb1381e6e4a7864"
+        ]
+      }
+    },
+    {
+      "rva": 14520032,
+      "bytes": {
+        "$bytes": [
+          14516960,
+          384,
+          "0ac26c368daf8ce25eaa4848e99940dc1a2a576757bb2e945e1cee9a713e8ff8"
+        ]
+      }
+    },
+    {
+      "rva": 1873408,
+      "bytes": {
+        "$bytes": [
+          1870336,
+          3,
+          "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619"
+        ]
+      }
+    },
+    {
+      "rva": 1879488,
+      "bytes": {
+        "$bytes": [
+          1876416,
+          8,
+          "e7920b5a095025941fd4922fe8105670c7f05a4b9f9f5f7054a8233717e59d1b"
+        ]
+      }
+    },
+    {
+      "rva": 2753392,
+      "bytes": {
+        "$bytes": [
+          2750320,
+          96,
+          "dcfaf0bafabc26db072068105e559a9db51ef36857ed0ce6bfaec48646e7565f"
+        ]
+      }
+    }
+  ],
+  "types": [
+    {
+      "slot": 39371120,
+      "target": 1873408
+    },
+    {
+      "slot": 39600816,
+      "target": 1873408
+    }
+  ],
+  "resets": [
+    {
+      "rva": 3001456,
+      "name": "world_constructor"
+    },
+    {
+      "rva": 3047920,
+      "name": "world_teardown"
+    },
+    {
+      "rva": 3363856,
+      "name": "country_registry_destructor"
+    },
+    {
+      "rva": 3210800,
+      "name": "single_player_loaded"
+    },
+    {
+      "rva": 3208496,
+      "name": "new_game_started"
+    }
+  ],
+  "lifetime": [
+    {
+      "$bytes": [
+        2998384,
+        9116,
+        "9e4a4df634bae75ae88ad9e51fa219ac1f75415af06f849f8f6d0352cf10d947"
+      ]
+    },
+    {
+      "$bytes": [
+        3044848,
+        414,
+        "f836229083309e716a48fff906b763011f4b8396c33c2dc013853032e81a2aca"
+      ]
+    },
+    {
+      "$bytes": [
+        3360784,
+        302,
+        "13572b2b263adedefe78fdc8a13f3c84b10ab9562ebab5cbc712a7c3e7d522e0"
+      ]
+    },
+    {
+      "$bytes": [
+        3207728,
+        1172,
+        "14c773720d10a734b29f7aeaff9390b6655df317bed536851df530a43c2c62ee"
+      ]
+    },
+    {
+      "$bytes": [
+        3205424,
+        2300,
+        "db12e53ea5f64cb5109410033f8bdb0d2959fc653d3b44b466b398557a69ed3a"
+      ]
+    }
+  ],
+  "sites": [
+    {
+      "site": 14387172,
+      "before": {
+        "$bytes": [
+          14384100,
+          5,
+          "e897c7662c295db32c592f3c5851cbad7043a2afc610b5973b419cb209a9091f"
+        ]
+      },
+      "export": "rates1652"
+    }
+  ],
+  "native": {
+    "path": {
+      "$dll": "regen1652_51ef84d1577062b4.dll"
+    },
+    "dll_sha256": "7cd78afd7a54d08d44f4af3dfc87d9cf6d6caea5f156d5341d147c89434d1754",
+    "source_sha256": "51ef84d1577062b4163c4c8d62fb46425db156aad953fcaedd3187941c871931",
+    "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "binary": {
+      "exports": [
+        "configure165",
+        "rates1652",
+        "reset1652"
+      ],
+      "unwind": [
+        "rates1652"
+      ],
+      "sections": 5,
+      "size": 3694592,
+      "imports": []
+    }
+  }
+}

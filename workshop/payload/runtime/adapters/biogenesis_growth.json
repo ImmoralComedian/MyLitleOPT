@@ -1,0 +1,273 @@
+{
+  "native": {
+    "path": {
+      "$dll": "biogenesis_growth462_10b4432906944932.dll"
+    },
+    "source_sha256": "10b4432906944932cd60d4e6e719fe82784c668d12c09a78427001e2db66887b",
+    "dll_sha256": "877f121a80d393d8034b95f5e15fa2da02016ba3ad147a856478ecfc8503cd20",
+    "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "exports": {
+      "configure": 4112,
+      "fleet_growth": 4160,
+      "growth_command": 5024,
+      "growth_eligible": 4224,
+      "growth_rate": 4592
+    },
+    "telemetry": false,
+    "persistent_object_cache": false,
+    "installed": false,
+    "cleanup": {
+      "remaining_owned_pids": []
+    },
+    "binary": {
+      "exports": {
+        "configure": 4112,
+        "fleet_growth": 4160,
+        "growth_command": 5024,
+        "growth_eligible": 4224,
+        "growth_rate": 4592
+      },
+      "imports": [],
+      "image_size": 24576,
+      "unwind_entries": 4
+    },
+    "port460": {
+      "exe_sha256": "6b23d65a93d2a96b1544fed649d1f383a23e84dbe31082ee25897ab4cef0971c",
+      "revision": 82
+    },
+    "port461": {
+      "exe_sha256": "9b78ebc26d2a11e08a9d19bd158cae23e3b01797eb96505c775311f375948c8f",
+      "revision": 117
+    },
+    "source_revision": 127,
+    "periodic127": {
+      "ai_years": 8,
+      "human_years": 5,
+      "natural_growth": false
+    },
+    "port462": {
+      "exe_sha256": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
+      "revision": 140
+    }
+  },
+  "world": 53844888,
+  "sites": [
+    {
+      "site": 3142576,
+      "target": 14152816,
+      "export": "fleet_growth",
+      "before": [
+        232,
+        187,
+        0,
+        168,
+        0
+      ]
+    },
+    {
+      "site": 14153310,
+      "target": 14439664,
+      "export": "growth_rate",
+      "before": [
+        232,
+        141,
+        94,
+        4,
+        0
+      ]
+    },
+    {
+      "site": 14440096,
+      "target": 15974800,
+      "export": "growth_eligible",
+      "before": [
+        232,
+        235,
+        106,
+        23,
+        0
+      ]
+    },
+    {
+      "site": 26162620,
+      "target": 8987888,
+      "export": "growth_command",
+      "before": [
+        232,
+        47,
+        239,
+        249,
+        254
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "rva": 14152816,
+      "bytes": {
+        "$bytes": [
+          14149744,
+          32,
+          "9a74a51c91c86814b0a82d6efcc8bd0cdee93bbb5ee9b36762f673cd52f42c8e"
+        ]
+      }
+    },
+    {
+      "rva": 14439664,
+      "bytes": {
+        "$bytes": [
+          14436592,
+          32,
+          "e1cb8975001d3793d2c6715695800fa775e1d2651bf9a4acda5a42bbb5f1e675"
+        ]
+      }
+    },
+    {
+      "rva": 15974800,
+      "bytes": {
+        "$bytes": [
+          15971728,
+          141,
+          "c7cfb50ca9d4d0843a0eaeb987b747ac9206ba57cb518919244636beae20f5fb"
+        ]
+      }
+    },
+    {
+      "rva": 15973024,
+      "bytes": {
+        "$bytes": [
+          15969952,
+          128,
+          "dbed0043b56e773405ccd3178a44e7d376e1e98cdf7d495450578713239bd3c0"
+        ]
+      }
+    },
+    {
+      "rva": 15973636,
+      "bytes": {
+        "$bytes": [
+          15970564,
+          154,
+          "be2399e6f90c2cbaad7344a352adf4620ce2af3ff175bbfa29993548e62d2d42"
+        ]
+      }
+    },
+    {
+      "rva": 15268512,
+      "bytes": {
+        "$bytes": [
+          15265440,
+          32,
+          "e4344b1d3ea2c03c0e38a003f4d5702742c65bf22a2e48a40c3a3063178a2682"
+        ]
+      }
+    },
+    {
+      "rva": 14984160,
+      "bytes": {
+        "$bytes": [
+          14981088,
+          32,
+          "2da0a7c64ad29a10c22b78f52aae57b66fa8f238972517aa099bf31c3418a538"
+        ]
+      }
+    },
+    {
+      "rva": 14984736,
+      "bytes": {
+        "$bytes": [
+          4098944,
+          32,
+          "f60fe7fae8579f672d13e89098f4c4276f3b3ce7a2fd9cee99e4e4a49d83a398"
+        ]
+      }
+    },
+    {
+      "rva": 1591924,
+      "bytes": [
+        72,
+        129,
+        13,
+        161,
+        185,
+        28,
+        3,
+        0,
+        0,
+        0,
+        32
+      ]
+    },
+    {
+      "rva": 26162336,
+      "bytes": {
+        "$bytes": [
+          26159264,
+          289,
+          "17e805475172b815b090e709a30dc5f99c23a457cf55f7a51d28c1fe442ea6da"
+        ]
+      }
+    },
+    {
+      "rva": 8987888,
+      "bytes": {
+        "$bytes": [
+          8984816,
+          99,
+          "3c50a1e37b9715276dfab61c1abe0e201d0a757328e0e831522e62b1fa5e682d"
+        ]
+      }
+    },
+    {
+      "rva": 4368496,
+      "bytes": {
+        "$bytes": [
+          4365424,
+          768,
+          "8f52b81d75ae8adb850c917c208a200770f24bf7f2179f00dcc7e62d436eeef5"
+        ]
+      }
+    },
+    {
+      "rva": 4355744,
+      "bytes": {
+        "$bytes": [
+          4352672,
+          240,
+          "755d2f49971631286278df0e756a80a3eb94bf88d724d74ba83bc0d42ea18bd2"
+        ]
+      }
+    },
+    {
+      "rva": 14153310,
+      "bytes": {
+        "$bytes": [
+          14150238,
+          43,
+          "751d2f40d5cbc6323338e1382a69bec375e8d3070d1c8a930a75d7f1c0323344"
+        ]
+      }
+    }
+  ],
+  "periodic127": {
+    "ai_years": 8,
+    "human_years": 5,
+    "natural_growth": false,
+    "birth_date_ignored": true
+  }
+}

@@ -1,0 +1,87 @@
+namespace = mlopt121
+# The first eligible yearly pulse starts a cycle; subsequent cycles are 8 years apart.
+country_event = {
+ id = mlopt121.1 hide_window = yes is_triggered_only = yes
+ trigger = { mlopt127_cycle_country = yes NOT = { has_country_flag = mlopt121_cooldown } }
+ immediate = {
+  set_timed_country_flag = { flag = mlopt121_cooldown days = 2880 }
+  set_variable = { which = mlopt127_refit_command value = 0 }
+  change_variable = { which = mlopt127_refit_command value = 1 }
+  clear_variable = mlopt127_refit_command
+  every_owned_fleet = { every_owned_ship = { clear_variable = mlopt127_class_promoted } }
+  every_owned_fleet = {
+   limit = { mlopt121_fleet = yes }
+   mlopt121_compress = yes
+  }
+  # Native capacity caches refresh after the current event has completed.
+  country_event = { id = mlopt121.2 days = 2 }
+ }
+}
+country_event = {
+ id = mlopt121.2 hide_window = yes is_triggered_only = yes
+ trigger = { mlopt127_cycle_country = yes }
+ immediate = {
+  export_trigger_value_to_variable = { trigger = command_limit variable = mlopt121_capacity }
+  every_owned_fleet = { remove_fleet_flag = mlopt121_pool }
+  every_owned_fleet = { limit = { mlopt121_fleet = yes } set_fleet_flag = mlopt121_pool }
+  while = {
+   limit = { any_owned_fleet = { has_fleet_flag = mlopt121_pool } }
+   ordered_owned_fleet = {
+    limit = { has_fleet_flag = mlopt121_pool }
+    position = 0 order_by = trigger:fleet_size
+    remove_fleet_flag = mlopt121_pool
+    save_event_target_as = mlopt121_destination
+    set_variable = { which = mlopt121_room value = owner.mlopt121_capacity }
+    subtract_variable = { which = mlopt121_room value = trigger:fleet_size }
+    owner = {
+     every_owned_fleet = {
+      limit = { has_fleet_flag = mlopt121_pool }
+      # The iterator snapshots its candidates; recheck the changing budget here.
+      if = {
+       limit = { mlopt121_fleet = yes fleet_size <= event_target:mlopt121_destination.mlopt121_room }
+       save_event_target_as = mlopt121_source
+       export_trigger_value_to_variable = { trigger = fleet_size variable = mlopt121_size }
+       event_target:mlopt121_destination = {
+        subtract_variable = { which = mlopt121_room value = event_target:mlopt121_source.mlopt121_size }
+        set_timed_fleet_flag = { flag = mlopt121_destination_pending days = 35 }
+       }
+       clear_variable = mlopt121_size
+       every_owned_ship = { set_timed_ship_flag = { flag = mlopt121_cycle_member days = 35 } }
+       remove_fleet_flag = mlopt121_pool
+       clear_orders = yes
+       clear_fleet_actions = this
+       # mlopt121_fleet rechecks the owner's peace state immediately above.
+       set_location = event_target:mlopt121_destination
+       queue_actions = { merge_fleet = { target = event_target:mlopt121_destination } }
+      }
+     }
+    }
+    if = {
+     limit = { has_fleet_flag = mlopt121_destination_pending }
+     every_owned_ship = { set_timed_ship_flag = { flag = mlopt121_cycle_member days = 35 } }
+    }
+    clear_variable = mlopt121_room
+   }
+  }
+  clear_variable = mlopt121_capacity
+  country_event = { id = mlopt121.3 days = 3 }
+  # A final settling pass also handles native AI regrouping. No daily walker.
+  country_event = { id = mlopt121.3 days = 30 }
+  # Stage advancement follows the final regrouping/compression pass.
+  country_event = { id = mlopt127.1 days = 31 }
+  country_event = { id = mlopt127.3 days = 32 }
+ }
+}
+country_event = {
+ id = mlopt121.3 hide_window = yes is_triggered_only = yes
+ trigger = { mlopt121_country = yes }
+ immediate = {
+  every_owned_fleet = {
+   limit = {
+    OR = { has_fleet_flag = mlopt121_destination_pending any_owned_ship = { has_ship_flag = mlopt121_cycle_member } }
+    mlopt121_fleet = yes
+   }
+   mlopt121_compress = yes
+  }
+ }
+}

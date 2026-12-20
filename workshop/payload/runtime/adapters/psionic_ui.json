@@ -1,0 +1,182 @@
+{
+  "native": {
+    "path": {
+      "$dll": "shroud61460_f2ed7b154ffb838c.dll"
+    },
+    "source_sha256": "f2ed7b154ffb838cf3ce73ce70abf22b725258a71185b4a5b2474dae3aeff708",
+    "dll_sha256": "118c87d64bfd763af51702c096625a32d394acccd660ef0a35a919ce10b71df1",
+    "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "exports": {
+      "configure": 4112,
+      "icon": 5280,
+      "neutral": 4928,
+      "quadrant": 4240
+    },
+    "telemetry": false,
+    "persistent_object_cache": false,
+    "installed": false,
+    "cleanup": {
+      "owned_pids": [
+        18492
+      ],
+      "remaining_owned_pids": []
+    },
+    "binary": {
+      "exports": {
+        "configure": 4112,
+        "icon": 5280,
+        "neutral": 4928,
+        "quadrant": 4240
+      },
+      "imports": [],
+      "unwind_entries": 3,
+      "image_size": 24576
+    },
+    "port460": {
+      "exe_sha256": "6b23d65a93d2a96b1544fed649d1f383a23e84dbe31082ee25897ab4cef0971c",
+      "revision": 82
+    },
+    "port461": {
+      "exe_sha256": "9b78ebc26d2a11e08a9d19bd158cae23e3b01797eb96505c775311f375948c8f",
+      "revision": 117
+    },
+    "port462": {
+      "exe_sha256": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
+      "revision": 140
+    }
+  },
+  "sites": [
+    {
+      "rva": 22474755,
+      "before": [
+        232,
+        8,
+        208,
+        7,
+        255
+      ],
+      "export": "quadrant"
+    },
+    {
+      "rva": 22508728,
+      "before": [
+        232,
+        83,
+        75,
+        7,
+        255
+      ],
+      "export": "quadrant"
+    },
+    {
+      "rva": 22474678,
+      "before": [
+        232,
+        229,
+        129,
+        0,
+        0
+      ],
+      "export": "neutral"
+    },
+    {
+      "rva": 22508674,
+      "before": [
+        232,
+        25,
+        253,
+        255,
+        255
+      ],
+      "export": "neutral"
+    },
+    {
+      "rva": 24188240,
+      "before": [
+        232,
+        59,
+        167,
+        249,
+        254
+      ],
+      "export": "icon"
+    },
+    {
+      "rva": 24195160,
+      "before": [
+        232,
+        51,
+        140,
+        249,
+        254
+      ],
+      "export": "icon"
+    }
+  ],
+  "guards": [
+    {
+      "rva": 6209552,
+      "bytes": {
+        "$bytes": [
+          6206480,
+          32,
+          "5cf0144580ae93898fff02f626e69199b3be9756d7de360e3b02abf6b587dc6d"
+        ]
+      }
+    },
+    {
+      "rva": 22507936,
+      "bytes": {
+        "$bytes": [
+          3611712,
+          32,
+          "f8397ea9ff20e98c1e429a339e4fb1e3ff9d048da75fc791e309485049f47b62"
+        ]
+      }
+    },
+    {
+      "rva": 6995088,
+      "bytes": {
+        "$bytes": [
+          6992016,
+          32,
+          "784245de8c4faf7c5857201ec9794366233dffa3d0721e5b60b6f4a72b9f97c6"
+        ]
+      }
+    },
+    {
+      "rva": 35573152,
+      "bytes": [
+        64,
+        83,
+        72,
+        131,
+        236,
+        32
+      ]
+    }
+  ],
+  "bindings": [
+    35573152,
+    53846360,
+    53844280,
+    6209552,
+    22507936,
+    6995088
+  ]
+}

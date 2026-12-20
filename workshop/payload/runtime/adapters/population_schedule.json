@@ -1,0 +1,2185 @@
+{
+  "world": 53844888,
+  "sites": [
+    {
+      "site": 16185519,
+      "target": 16189360,
+      "export": "procreate",
+      "before": [
+        232,
+        252,
+        14,
+        0,
+        0
+      ]
+    },
+    {
+      "site": 16197696,
+      "target": 16298608,
+      "export": "prepare_demography",
+      "before": [
+        232,
+        43,
+        138,
+        1,
+        0
+      ]
+    },
+    {
+      "site": 16214682,
+      "target": 16298608,
+      "export": "prepare_demography",
+      "before": [
+        232,
+        209,
+        71,
+        1,
+        0
+      ]
+    },
+    {
+      "site": 16186537,
+      "target": 15606912,
+      "export": "prepare_migration",
+      "before": [
+        232,
+        210,
+        39,
+        247,
+        255
+      ]
+    },
+    {
+      "site": 16213223,
+      "target": 15606912,
+      "export": "prepare_migration",
+      "before": [
+        232,
+        148,
+        191,
+        246,
+        255
+      ]
+    },
+    {
+      "site": 16216515,
+      "target": 15606912,
+      "export": "prepare_migration",
+      "before": [
+        232,
+        184,
+        178,
+        246,
+        255
+      ]
+    },
+    {
+      "site": 15608128,
+      "target": 15604320,
+      "export": "migration_budget",
+      "before": [
+        232,
+        27,
+        241,
+        255,
+        255
+      ]
+    },
+    {
+      "site": 15644993,
+      "target": 15638688,
+      "export": "colonization",
+      "before": [
+        232,
+        90,
+        231,
+        255,
+        255
+      ]
+    },
+    {
+      "site": 15638759,
+      "target": 15616144,
+      "export": "colonization_rate",
+      "before": [
+        232,
+        164,
+        167,
+        255,
+        255
+      ]
+    },
+    {
+      "site": 15639012,
+      "target": 15705712,
+      "export": "colonization_loss",
+      "before": [
+        232,
+        135,
+        4,
+        1,
+        0
+      ]
+    },
+    {
+      "site": 15645012,
+      "target": 15630448,
+      "export": "apply_growth",
+      "before": [
+        232,
+        23,
+        199,
+        255,
+        255
+      ]
+    },
+    {
+      "site": 15645026,
+      "target": 15633088,
+      "export": "apply_assembly",
+      "before": [
+        232,
+        89,
+        209,
+        255,
+        255
+      ]
+    },
+    {
+      "site": 15645039,
+      "target": 15634240,
+      "export": "apply_decline",
+      "before": [
+        232,
+        204,
+        213,
+        255,
+        255
+      ]
+    },
+    {
+      "site": 7587171,
+      "target": 7581856,
+      "export": "membership",
+      "before": [
+        232,
+        56,
+        235,
+        255,
+        255
+      ]
+    },
+    {
+      "site": 16185358,
+      "target": 12811568,
+      "export": "jobs",
+      "before": [
+        232,
+        29,
+        133,
+        204,
+        255
+      ]
+    },
+    {
+      "site": 16185398,
+      "target": 12811568,
+      "export": "jobs",
+      "before": [
+        232,
+        245,
+        132,
+        204,
+        255
+      ]
+    },
+    {
+      "site": 16185913,
+      "target": 12811568,
+      "export": "jobs",
+      "before": [
+        232,
+        242,
+        130,
+        204,
+        255
+      ]
+    },
+    {
+      "site": 16185950,
+      "target": 12811568,
+      "export": "jobs",
+      "before": [
+        232,
+        205,
+        130,
+        204,
+        255
+      ]
+    },
+    {
+      "site": 26600147,
+      "before": [
+        232,
+        40,
+        174,
+        222,
+        254
+      ],
+      "export": "restore_can_change",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 26600278,
+      "before": [
+        233,
+        5,
+        177,
+        222,
+        254
+      ],
+      "export": "restore_ethic",
+      "opcode": 233,
+      "context": []
+    },
+    {
+      "site": 8165994,
+      "before": [
+        232,
+        193,
+        180,
+        215,
+        255
+      ],
+      "export": "aggregate_host_notice",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 16196338,
+      "before": [
+        232,
+        89,
+        224,
+        255,
+        255
+      ],
+      "export": "aggregate_budget",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 16212280,
+      "before": [
+        232,
+        19,
+        162,
+        255,
+        255
+      ],
+      "export": "aggregate_budget",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 15625506,
+      "before": [
+        232,
+        121,
+        11,
+        255,
+        255
+      ],
+      "export": "aggregate_arrive",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 15612508,
+      "before": [
+        232,
+        63,
+        62,
+        255,
+        255
+      ],
+      "export": "aggregate_arrive",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 15520630,
+      "before": [
+        232,
+        37,
+        165,
+        0,
+        0
+      ],
+      "export": "aggregate_arrive",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 32316838,
+      "before": [
+        232,
+        245,
+        90,
+        0,
+        255
+      ],
+      "export": "aggregate_arrive",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 32369512,
+      "before": [
+        232,
+        51,
+        141,
+        255,
+        254
+      ],
+      "export": "aggregate_arrive",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 12812086,
+      "before": [
+        232,
+        245,
+        135,
+        0,
+        0
+      ],
+      "export": "aggregate_collect_jobs",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 16183084,
+      "before": [
+        232,
+        255,
+        23,
+        205,
+        255
+      ],
+      "export": "aggregate_collect_jobs",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 16184165,
+      "before": [
+        232,
+        198,
+        19,
+        205,
+        255
+      ],
+      "export": "aggregate_collect_jobs",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 26588104,
+      "before": [
+        232,
+        99,
+        83,
+        46,
+        255
+      ],
+      "export": "aggregate_collect_jobs",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 5251159,
+      "before": [
+        233,
+        180,
+        131,
+        18,
+        0
+      ],
+      "export": "aggregate_can_modify",
+      "opcode": 233,
+      "context": []
+    },
+    {
+      "site": 10499174,
+      "before": [
+        232,
+        165,
+        111,
+        194,
+        255
+      ],
+      "export": "aggregate_can_modify",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 25800391,
+      "before": [
+        232,
+        100,
+        143,
+        166,
+        254
+      ],
+      "export": "aggregate_script_species",
+      "opcode": 232,
+      "context": [
+        77,
+        137,
+        225
+      ]
+    },
+    {
+      "site": 25588246,
+      "before": [
+        232,
+        21,
+        204,
+        169,
+        254
+      ],
+      "export": "aggregate_script_species",
+      "opcode": 232,
+      "context": [
+        77,
+        137,
+        233
+      ]
+    },
+    {
+      "site": 32355825,
+      "before": [
+        232,
+        58,
+        136,
+        66,
+        254
+      ],
+      "export": "aggregate_action_species",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 32356780,
+      "before": [
+        232,
+        127,
+        132,
+        66,
+        254
+      ],
+      "export": "aggregate_action_species",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 32358081,
+      "before": [
+        232,
+        106,
+        127,
+        66,
+        254
+      ],
+      "export": "aggregate_action_species",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 26009750,
+      "before": [
+        232,
+        37,
+        181,
+        212,
+        254
+      ],
+      "export": "aggregate_set_player",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 12141983,
+      "before": [
+        232,
+        28,
+        80,
+        168,
+        255
+      ],
+      "export": "aggregate_set_player",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 12858069,
+      "before": [
+        232,
+        86,
+        140,
+        176,
+        255
+      ],
+      "export": "aggregate_transfer",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 12879730,
+      "before": [
+        232,
+        185,
+        55,
+        176,
+        255
+      ],
+      "export": "aggregate_transfer",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 12879810,
+      "before": [
+        232,
+        105,
+        55,
+        176,
+        255
+      ],
+      "export": "aggregate_transfer",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 15532193,
+      "before": [
+        232,
+        138,
+        190,
+        135,
+        255
+      ],
+      "export": "aggregate_transfer",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 15597613,
+      "before": [
+        232,
+        254,
+        190,
+        134,
+        255
+      ],
+      "export": "aggregate_transfer",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 15597691,
+      "before": [
+        232,
+        176,
+        190,
+        134,
+        255
+      ],
+      "export": "aggregate_transfer",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 15599773,
+      "before": [
+        232,
+        142,
+        182,
+        134,
+        255
+      ],
+      "export": "aggregate_transfer",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 15599851,
+      "before": [
+        232,
+        64,
+        182,
+        134,
+        255
+      ],
+      "export": "aggregate_transfer",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 15563007,
+      "before": [
+        232,
+        44,
+        70,
+        135,
+        255
+      ],
+      "export": "aggregate_transfer",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 15563085,
+      "before": [
+        232,
+        222,
+        69,
+        135,
+        255
+      ],
+      "export": "aggregate_transfer",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 7636492,
+      "before": [
+        232,
+        31,
+        57,
+        0,
+        0
+      ],
+      "export": "aggregate_transfer",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 16183851,
+      "before": [
+        232,
+        0,
+        205,
+        125,
+        255
+      ],
+      "export": "aggregate_transfer",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 16183916,
+      "before": [
+        232,
+        191,
+        204,
+        125,
+        255
+      ],
+      "export": "aggregate_transfer",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 7614602,
+      "before": [
+        233,
+        161,
+        142,
+        0,
+        0
+      ],
+      "export": "aggregate_transfer",
+      "opcode": 233,
+      "context": []
+    },
+    {
+      "site": 3129691,
+      "before": [
+        232,
+        224,
+        109,
+        68,
+        0
+      ],
+      "export": "aggregate_size_change",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 15624413,
+      "before": [
+        232,
+        94,
+        198,
+        133,
+        255
+      ],
+      "export": "aggregate_size_change",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 15624625,
+      "before": [
+        232,
+        138,
+        197,
+        133,
+        255
+      ],
+      "export": "aggregate_size_change",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 15562806,
+      "before": [
+        232,
+        5,
+        183,
+        134,
+        255
+      ],
+      "export": "aggregate_size_change",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 15562859,
+      "before": [
+        232,
+        208,
+        182,
+        134,
+        255
+      ],
+      "export": "aggregate_size_change",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 15636349,
+      "before": [
+        232,
+        190,
+        151,
+        133,
+        255
+      ],
+      "export": "aggregate_size_change",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 15639395,
+      "before": [
+        232,
+        216,
+        139,
+        133,
+        255
+      ],
+      "export": "aggregate_size_change",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 15638563,
+      "before": [
+        232,
+        24,
+        143,
+        133,
+        255
+      ],
+      "export": "aggregate_size_change",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 15638610,
+      "before": [
+        232,
+        233,
+        142,
+        133,
+        255
+      ],
+      "export": "aggregate_size_change",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 10695783,
+      "before": [
+        232,
+        212,
+        250,
+        208,
+        255
+      ],
+      "export": "aggregate_size_change",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 10695830,
+      "before": [
+        232,
+        165,
+        250,
+        208,
+        255
+      ],
+      "export": "aggregate_size_change",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 16714491,
+      "before": [
+        232,
+        64,
+        36,
+        117,
+        255
+      ],
+      "export": "aggregate_size_change",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 16714543,
+      "before": [
+        232,
+        12,
+        36,
+        117,
+        255
+      ],
+      "export": "aggregate_size_change",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 26575475,
+      "before": [
+        232,
+        200,
+        172,
+        222,
+        254
+      ],
+      "export": "aggregate_size_change",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 26580470,
+      "before": [
+        232,
+        69,
+        153,
+        222,
+        254
+      ],
+      "export": "aggregate_size_change",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 26800118,
+      "before": [
+        232,
+        69,
+        63,
+        219,
+        254
+      ],
+      "export": "aggregate_size_change",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 26800803,
+      "before": [
+        232,
+        152,
+        60,
+        219,
+        254
+      ],
+      "export": "aggregate_size_change",
+      "opcode": 232,
+      "context": []
+    },
+    {
+      "site": 26578941,
+      "before": [
+        233,
+        62,
+        159,
+        222,
+        254
+      ],
+      "export": "aggregate_size_change",
+      "opcode": 233,
+      "context": []
+    },
+    {
+      "site": 26579616,
+      "before": [
+        233,
+        155,
+        156,
+        222,
+        254
+      ],
+      "export": "aggregate_size_change",
+      "opcode": 233,
+      "context": []
+    }
+  ],
+  "native": {
+    "path": {
+      "$dll": "population_schedule1495_fa70a105d6050614.dll"
+    },
+    "source_sha256": "fa70a105d6050614cc9154ca8e1f47803d10063cdddd60a9cfd6367a28cf0ca3",
+    "dll_sha256": "83440c3d61aac04d984d7c1aec765682e0feb9db2a6de669646880baef73c218",
+    "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "exports": {
+      "aggregate_action_species": 41648,
+      "aggregate_arrive": 26592,
+      "aggregate_budget": 9888,
+      "aggregate_can_modify": 40688,
+      "aggregate_collect_jobs": 9088,
+      "aggregate_group_economy_disabled": 11360,
+      "aggregate_host_notice": 42736,
+      "aggregate_script_species": 41024,
+      "aggregate_set_player": 41968,
+      "aggregate_size_change": 33088,
+      "aggregate_transfer": 22816,
+      "apply_assembly": 5888,
+      "apply_decline": 6000,
+      "apply_growth": 5776,
+      "colonization": 5312,
+      "colonization_loss": 5600,
+      "colonization_rate": 5424,
+      "configure": 4096,
+      "configure_transactions": 22592,
+      "jobs": 6816,
+      "ledger_add": 8496,
+      "ledger_annual_growth": 8896,
+      "ledger_due": 9008,
+      "ledger_migration_share": 8768,
+      "ledger_resize": 7680,
+      "ledger_take": 8096,
+      "ledger_total": 7552,
+      "membership": 6112,
+      "migration_budget": 5136,
+      "prepare_demography": 4176,
+      "prepare_migration": 5008,
+      "procreate": 4896,
+      "restore_can_change": 11728,
+      "restore_ethic": 12320
+    },
+    "telemetry": false,
+    "demography_days": 180,
+    "politics_jobs_days": 90,
+    "cleanup": {
+      "remaining_owned_pids": []
+    },
+    "port454": true,
+    "source_revision": 149,
+    "binary": {
+      "exports": {
+        "aggregate_action_species": 41648,
+        "aggregate_arrive": 26592,
+        "aggregate_budget": 9888,
+        "aggregate_can_modify": 40688,
+        "aggregate_collect_jobs": 9088,
+        "aggregate_group_economy_disabled": 11360,
+        "aggregate_host_notice": 42736,
+        "aggregate_script_species": 41024,
+        "aggregate_set_player": 41968,
+        "aggregate_size_change": 33088,
+        "aggregate_transfer": 22816,
+        "apply_assembly": 5888,
+        "apply_decline": 6000,
+        "apply_growth": 5776,
+        "colonization": 5312,
+        "colonization_loss": 5600,
+        "colonization_rate": 5424,
+        "configure": 4096,
+        "configure_transactions": 22592,
+        "jobs": 6816,
+        "ledger_add": 8496,
+        "ledger_annual_growth": 8896,
+        "ledger_due": 9008,
+        "ledger_migration_share": 8768,
+        "ledger_resize": 7680,
+        "ledger_take": 8096,
+        "ledger_total": 7552,
+        "membership": 6112,
+        "migration_budget": 5136,
+        "prepare_demography": 4176,
+        "prepare_migration": 5008,
+        "procreate": 4896,
+        "restore_can_change": 11728,
+        "restore_ethic": 12320
+      },
+      "imports": [],
+      "image_size": 9072640,
+      "unwind_entries": 272
+    },
+    "port460": {
+      "exe_sha256": "6b23d65a93d2a96b1544fed649d1f383a23e84dbe31082ee25897ab4cef0971c",
+      "revision": 82
+    },
+    "scope": "Prior98 retained; faction membership annual360 with lifecycle identity exceptions",
+    "port461": {
+      "exe_sha256": "9b78ebc26d2a11e08a9d19bd158cae23e3b01797eb96505c775311f375948c8f",
+      "revision": 117
+    },
+    "ai_economy122": {
+      "population_days": 360,
+      "budget_days": 720,
+      "growth_percent": 3,
+      "migration_share_percent": 10,
+      "saved_template_schema": 12216
+    },
+    "port462": {
+      "exe_sha256": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
+      "revision": 149
+    },
+    "safety1495": {
+      "game_sha256": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
+      "format": 1,
+      "shared_abi": "existing x64 object layouts and whole-image admission, no new calls or hooks",
+      "persistent_schema_changed": false,
+      "retained_pointers": false,
+      "verified_placeholder": 53838880,
+      "owner_field": 16,
+      "country_module": 12128,
+      "registries": [
+        53846504,
+        53846544,
+        53846928,
+        53846920,
+        53846480
+      ],
+      "world": 53844888,
+      "guards": [
+        7687552,
+        9698656,
+        7655472,
+        7632848,
+        15562592,
+        15562736,
+        15563440,
+        7651120,
+        4809968
+      ],
+      "lifetime": "match country ID, manager owner, world, group, colony and ideology across native callbacks",
+      "failure": "keep restoration active, use native unaffiliated remainder when no local manager, never overwrite a changed group",
+      "recovery": "population_schedule, population_reuse, scripts_population"
+    }
+  },
+  "guards": [
+    {
+      "rva": 7581856,
+      "bytes": {
+        "$bytes": [
+          7578784,
+          32,
+          "fa4c552493f54b538cfd2538bac535844b26998e70cf85de1808d047ea1d2b99"
+        ]
+      }
+    },
+    {
+      "rva": 12811568,
+      "bytes": {
+        "$bytes": [
+          12808496,
+          32,
+          "30b84313e6e2edd60521367c05b5ea92192fce4990714d412666a518b47a3c85"
+        ]
+      }
+    },
+    {
+      "rva": 15604320,
+      "bytes": {
+        "$bytes": [
+          15601248,
+          32,
+          "382df8ddbe6bef9eb85f60e85ae8ee2de2d9d7e932b841b4b00e70eec4c25db1"
+        ]
+      }
+    },
+    {
+      "rva": 15606912,
+      "bytes": {
+        "$bytes": [
+          15603840,
+          32,
+          "c84ccc572846348f0c783d80ae993afe999b268af85e722ce6681fa0fdd4e0ce"
+        ]
+      }
+    },
+    {
+      "rva": 15616144,
+      "bytes": {
+        "$bytes": [
+          15613072,
+          32,
+          "8b7f856f8b37bfd9c17b939ecd8a79d6a0eed8ee975ebd668d24f408eecb00c4"
+        ]
+      }
+    },
+    {
+      "rva": 15630448,
+      "bytes": {
+        "$bytes": [
+          10349392,
+          32,
+          "418e70298cab33e5dd4bd39643c60f15a627e65aaf27f129d95cdf9030ad7b20"
+        ]
+      }
+    },
+    {
+      "rva": 15633088,
+      "bytes": {
+        "$bytes": [
+          15630016,
+          32,
+          "b8c10191898b403605b246f8726f9d5c03b7fc56b6aa72f291a8cf15c60d9a8d"
+        ]
+      }
+    },
+    {
+      "rva": 15634240,
+      "bytes": {
+        "$bytes": [
+          15631168,
+          32,
+          "24c63c5d51e6c7cdabcdd8fc535ac203128b63812d8e6536d810c5f420153a92"
+        ]
+      }
+    },
+    {
+      "rva": 15638688,
+      "bytes": {
+        "$bytes": [
+          15635616,
+          32,
+          "652cb51a2a3317e048cd6f18a092e589d7dc35fa5530b058ee6b6e411ddc97af"
+        ]
+      }
+    },
+    {
+      "rva": 15705712,
+      "bytes": {
+        "$bytes": [
+          5018272,
+          32,
+          "6bc91437b7fa5cea2dadbb592e8e49274e4051b48bf7a5d77b697875b2670bda"
+        ]
+      }
+    },
+    {
+      "rva": 16189360,
+      "bytes": {
+        "$bytes": [
+          9200480,
+          32,
+          "befdedddfc3ebabb9ae35aaeff2b917d352048c54a5d90b9aabe7e5a8b8dfcdf"
+        ]
+      }
+    },
+    {
+      "rva": 16298608,
+      "bytes": {
+        "$bytes": [
+          16295536,
+          32,
+          "82bbff30cdf62ceaa5040c0600601b3d7d457374d71742a9e16331daa88ecd22"
+        ]
+      }
+    },
+    {
+      "rva": 15604320,
+      "bytes": {
+        "$bytes": [
+          15601248,
+          304,
+          "6994e2a800b434c8d18fda23e8c11d2f0b7e3a78032289f9bc84afc7845e0996"
+        ]
+      }
+    },
+    {
+      "rva": 15616144,
+      "bytes": {
+        "$bytes": [
+          15613072,
+          208,
+          "a5de0edd710d43233da15985d0ec736331af33a6b473da96eb88ab1bec507e2e"
+        ]
+      }
+    },
+    {
+      "rva": 15705712,
+      "bytes": {
+        "$bytes": [
+          15702640,
+          432,
+          "1d5034d6a40975470dd38a8f490dab122ceb637e3c0c0e56ed44739f55689b78"
+        ]
+      }
+    },
+    {
+      "rva": 2715760,
+      "bytes": {
+        "$bytes": [
+          2712688,
+          217,
+          "d8d27518c3249162a0ee5bb27e1fec07362df6d165ee0c9d59f0eb55ad44f5be"
+        ]
+      }
+    },
+    {
+      "rva": 2947584,
+      "bytes": {
+        "$bytes": [
+          2944512,
+          14,
+          "e9364cde99f376acf664d93e8e520abc24af8ab8b531b2edfc22ea05d7be0f72"
+        ]
+      }
+    },
+    {
+      "rva": 2949184,
+      "bytes": {
+        "$bytes": [
+          2946112,
+          101,
+          "beb58c7099b2dde378f2338a1fdaa5d26f715e354b3786da781167caca0728fc"
+        ]
+      }
+    },
+    {
+      "rva": 3119808,
+      "bytes": {
+        "$bytes": [
+          3116736,
+          15322,
+          "7bd0b94cb5471ca13398659b8bc9e279f46a4aad04101f9e8a56ce3903d8108d"
+        ]
+      }
+    },
+    {
+      "rva": 3161648,
+      "bytes": {
+        "$bytes": [
+          3158576,
+          805,
+          "0b3f1bde3f2cb2780c3cf54be22201dee92b6db82229cdc8925bc32396943fda"
+        ]
+      }
+    },
+    {
+      "rva": 3194848,
+      "bytes": {
+        "$bytes": [
+          3191776,
+          4794,
+          "c8275b352abfb281ef31a6ca654c9f42cc22704df05c6f4bbf1183d6324dbdeb"
+        ]
+      }
+    },
+    {
+      "rva": 4364144,
+      "bytes": {
+        "$bytes": [
+          4361072,
+          140,
+          "c04b6dc309de7da404a0cc6214c9ab140da5a74e4538d4e516b38c25aa176bfb"
+        ]
+      }
+    },
+    {
+      "rva": 4611728,
+      "bytes": {
+        "$bytes": [
+          4608656,
+          26,
+          "72718cb6d3c40acbc485e293600fc068c50fc8414da45b7a52527d41e85f78bf"
+        ]
+      }
+    },
+    {
+      "rva": 4809968,
+      "bytes": {
+        "$bytes": [
+          4806896,
+          54,
+          "6c56d50318ca69dd1de62841ee1a16b885d6c1584760725fe57ae0d06f247bbc"
+        ]
+      }
+    },
+    {
+      "rva": 5251040,
+      "bytes": {
+        "$bytes": [
+          5247968,
+          124,
+          "780cedc64fab99d09e6902e672ca3273f9ede1242d1b6142df2b00c47416f73b"
+        ]
+      }
+    },
+    {
+      "rva": 5525296,
+      "bytes": {
+        "$bytes": [
+          5522224,
+          177,
+          "ab0c3cf1fe838cf0dc40c294ca0674994dddf79857f988e3cd20ac211bb1c934"
+        ]
+      }
+    },
+    {
+      "rva": 5525488,
+      "bytes": {
+        "$bytes": [
+          5522416,
+          48,
+          "ff5e7d9e709287f18f930eefb2c94fe80a80ec09850365ba42d5b1e51b29777a"
+        ]
+      }
+    },
+    {
+      "rva": 6395328,
+      "bytes": {
+        "$bytes": [
+          6392256,
+          414,
+          "4ce373be23105695f5881672064861c1c41de7c6e0b2712bef87215bc0f99bad"
+        ]
+      }
+    },
+    {
+      "rva": 6464528,
+      "bytes": {
+        "$bytes": [
+          6461456,
+          635,
+          "eaf96f04ee9d32615ab48d0f4c0f319eca616433630513595cbf8d041b100b70"
+        ]
+      }
+    },
+    {
+      "rva": 7586112,
+      "bytes": {
+        "$bytes": [
+          7583040,
+          280,
+          "811feefd9ed8d06de8ab1583a1fb9fd6f4757d7c47b39110fd2f21d8c5c1da25"
+        ]
+      }
+    },
+    {
+      "rva": 7586400,
+      "bytes": {
+        "$bytes": [
+          7583328,
+          965,
+          "28f8fd3388f0d3e366f854b3905f5cc0de10972de3a19ee2a7c97fc3b7a42451"
+        ]
+      }
+    },
+    {
+      "rva": 7614272,
+      "bytes": {
+        "$bytes": [
+          7611200,
+          66,
+          "781f4c940f7ad7acd067a1ecf2ab52aee74214624e32507d8ce1123fe8b527f2"
+        ]
+      }
+    },
+    {
+      "rva": 7614528,
+      "bytes": {
+        "$bytes": [
+          7611456,
+          79,
+          "b74b4775bf83d244f50cbfee0ce322e2a08b1796b42bb5160cb45fb932b69a00"
+        ]
+      }
+    },
+    {
+      "rva": 7636342,
+      "bytes": {
+        "$bytes": [
+          7633270,
+          182,
+          "3018079717ae6d472ad8a62f761c56b838fc8a98a2ecafb31b27d613539bc772"
+        ]
+      }
+    },
+    {
+      "rva": 7639296,
+      "bytes": {
+        "$bytes": [
+          7636224,
+          176,
+          "f9bb1d38d3eccadd50fb6c8097117e7f31ced2a37a6e4f07937582f8fe215ff2"
+        ]
+      }
+    },
+    {
+      "rva": 7640160,
+      "bytes": {
+        "$bytes": [
+          7637088,
+          41,
+          "c0dd3137ea4f101d5ebdcf50449ba87e672c7a7efd30d066b3928bd8856ea56f"
+        ]
+      }
+    },
+    {
+      "rva": 7651120,
+      "bytes": {
+        "$bytes": [
+          7648048,
+          1321,
+          "10158a053a9d9bee41b2a2d4824c99d1966d52d49c3626e2af6dce1a31577e5d"
+        ]
+      }
+    },
+    {
+      "rva": 8164736,
+      "bytes": {
+        "$bytes": [
+          8161664,
+          1717,
+          "1a385d3d8d71992837a828760d38c78ec932bffd739dbadf63a71b47c244c304"
+        ]
+      }
+    },
+    {
+      "rva": 8987568,
+      "bytes": {
+        "$bytes": [
+          8984496,
+          166,
+          "da0bf7660164d51be44bf4af24f80f17c6041df8d8e940fac681ce417ccb8a82"
+        ]
+      }
+    },
+    {
+      "rva": 8987744,
+      "bytes": {
+        "$bytes": [
+          8984672,
+          130,
+          "70f77a97f264c82766a66aa9e419d8d10a47475e4ccf73925b90863ec93206fb"
+        ]
+      }
+    },
+    {
+      "rva": 8988416,
+      "bytes": {
+        "$bytes": [
+          8985344,
+          51,
+          "bacec97ef6d666fe12e8bb2196d930575f988fbedea5018283295492f463781e"
+        ]
+      }
+    },
+    {
+      "rva": 9545424,
+      "bytes": {
+        "$bytes": [
+          9542352,
+          160,
+          "eadd1289f3b06529008fb6dcfa38001b3eef6323d1307a578b3e3b60f8077ee7"
+        ]
+      }
+    },
+    {
+      "rva": 9549008,
+      "bytes": {
+        "$bytes": [
+          9545936,
+          63,
+          "5d21943f36f85eec12a086b6956182589d705e968338bd93472ef6e217b7ac5d"
+        ]
+      }
+    },
+    {
+      "rva": 10499008,
+      "bytes": {
+        "$bytes": [
+          10495936,
+          1199,
+          "236ee8992386e92a81a3ca7982c1aca7a1c94c9b4f41ae37e7eb3cfab9df0dad"
+        ]
+      }
+    },
+    {
+      "rva": 10694912,
+      "bytes": {
+        "$bytes": [
+          10691840,
+          1390,
+          "c576104db4cc5931e00d514adb5fd86521880f1a54b298c432cdf1661c0aab01"
+        ]
+      }
+    },
+    {
+      "rva": 11555360,
+      "bytes": {
+        "$bytes": [
+          11552288,
+          245,
+          "a59be4ee87cc11f7dd1a2081c8268e48e760a65d59f955a52debb516b59ef936"
+        ]
+      }
+    },
+    {
+      "rva": 12141760,
+      "bytes": {
+        "$bytes": [
+          12138688,
+          2023,
+          "ae7b93fed2b6d18133ce48510ddc122e30de3c5f99841ac91af27d16d3c9f1ba"
+        ]
+      }
+    },
+    {
+      "rva": 12846896,
+      "bytes": {
+        "$bytes": [
+          12843824,
+          47,
+          "7250c9e91c605899211eb61d2aa3028160a6f757b4562dfe4fe6077500add42a"
+        ]
+      }
+    },
+    {
+      "rva": 12857536,
+      "bytes": {
+        "$bytes": [
+          12854464,
+          846,
+          "a046baf2480dd0737d687747035d42d3dedd73ef2d5322085c2b6426e43f9b47"
+        ]
+      }
+    },
+    {
+      "rva": 12878336,
+      "bytes": {
+        "$bytes": [
+          12875264,
+          1918,
+          "1a6ca51f2cc3b171bc68e10c35f900bdd8dd85f448f0d4f0881acbb19e7e22de"
+        ]
+      }
+    },
+    {
+      "rva": 14596192,
+      "bytes": {
+        "$bytes": [
+          14593120,
+          194,
+          "93ed766eaae932904bd29e915bbcf78865ba0642dbc296f68bdfa69c67c4e0ef"
+        ]
+      }
+    },
+    {
+      "rva": 15520128,
+      "bytes": {
+        "$bytes": [
+          15517056,
+          1683,
+          "39a7203a34571f5d47c33f547a991424f623fcb6911c3e9fbca6034186ab8a83"
+        ]
+      }
+    },
+    {
+      "rva": 15530512,
+      "bytes": {
+        "$bytes": [
+          15527440,
+          1906,
+          "ea7f370dcd00c5db4126a6e9cd5e6b6adfbc805ed90654ca055bc750cd7518e4"
+        ]
+      }
+    },
+    {
+      "rva": 15562592,
+      "bytes": {
+        "$bytes": [
+          15559520,
+          140,
+          "c878690ef5b4bc5190b4f7357e641235678871c4dff5e10a0ce0b3a1a252604a"
+        ]
+      }
+    },
+    {
+      "rva": 15562736,
+      "bytes": {
+        "$bytes": [
+          15559664,
+          167,
+          "cde6b038c1a198ad870107f929c99b9f01364fb922f4f297aa7083f42b48c1f5"
+        ]
+      }
+    },
+    {
+      "rva": 15562912,
+      "bytes": {
+        "$bytes": [
+          15559840,
+          226,
+          "9ddb010895cf6bbf31662a77d99b39406f0c610b7595863dc31fa079119838bf"
+        ]
+      }
+    },
+    {
+      "rva": 15563440,
+      "bytes": {
+        "$bytes": [
+          15560368,
+          316,
+          "917bed428e41169c2163f74351bd11f7a698066c61cacd8ebd93f4568a3a4736"
+        ]
+      }
+    },
+    {
+      "rva": 15597024,
+      "bytes": {
+        "$bytes": [
+          15593952,
+          2249,
+          "babdf838d66879c0591a7fcf82629e7b0160d0c3b6f04d3f48c6640e1afd136f"
+        ]
+      }
+    },
+    {
+      "rva": 15599280,
+      "bytes": {
+        "$bytes": [
+          15596208,
+          846,
+          "044c8d09e34770a83ea74f55d5a89d19e2919acfbe65a713ba68ebe5cb8814d1"
+        ]
+      }
+    },
+    {
+      "rva": 15612128,
+      "bytes": {
+        "$bytes": [
+          15609056,
+          488,
+          "3c1a7fdc0e2ba133fac571657addde677289251a2c4e1a5a1bc9571e707bfa4c"
+        ]
+      }
+    },
+    {
+      "rva": 15624144,
+      "bytes": {
+        "$bytes": [
+          15621072,
+          570,
+          "0eba4c0c4662e8ef6f5f6d5d80e7695d27e2c6c576748cfbc9db050da9be5a15"
+        ]
+      }
+    },
+    {
+      "rva": 15624720,
+      "bytes": {
+        "$bytes": [
+          15621648,
+          1194,
+          "2f29921dd25a0089a79cb0b80a08e3f3484bf23de04506c238ae83bf71cba1af"
+        ]
+      }
+    },
+    {
+      "rva": 15638256,
+      "bytes": {
+        "$bytes": [
+          15635184,
+          421,
+          "f3a9f086dc0c3e6474e14974be01a4d5d2f8c513cc2a1c002006a94e6e56b8cc"
+        ]
+      }
+    },
+    {
+      "rva": 15644736,
+      "bytes": {
+        "$bytes": [
+          15641664,
+          592,
+          "75f6e71552101ba38ff2dc3f59a7c0b64adf6cd58ac690f0c38f3df9b301497f"
+        ]
+      }
+    },
+    {
+      "rva": 15744896,
+      "bytes": {
+        "$bytes": [
+          15741824,
+          55,
+          "9e0c740f879e9d5428a3afb6786316365b119960292446ec212b0e008b2b147e"
+        ]
+      }
+    },
+    {
+      "rva": 16183008,
+      "bytes": {
+        "$bytes": [
+          16179936,
+          1263,
+          "84f387b944bb49b3c0140e5c4a8c78d282d970cc9c1f46b1f0839c33f9390c9c"
+        ]
+      }
+    },
+    {
+      "rva": 16185296,
+      "bytes": {
+        "$bytes": [
+          16182224,
+          123,
+          "cc6bf4b9e595a8e6132b88ba83fcf5e0b7dc75b05d99d2b901d42900a111c422"
+        ]
+      }
+    },
+    {
+      "rva": 16185424,
+      "bytes": {
+        "$bytes": [
+          16182352,
+          713,
+          "45d87a2cb87f37a447aeaac8e3159775ea4311fbba99d9116358fcd28710b8d3"
+        ]
+      }
+    },
+    {
+      "rva": 16186416,
+      "bytes": {
+        "$bytes": [
+          16183344,
+          137,
+          "4b228a0f82c0755edac60285dd8f90d4be855e9bd89b723c9556ac5116d3102c"
+        ]
+      }
+    },
+    {
+      "rva": 16188240,
+      "bytes": {
+        "$bytes": [
+          16185168,
+          109,
+          "24b6dd5e7671deb4e1af726639fe9c7fd7e2d9d480768accfb8c21a13bb4bfe3"
+        ]
+      }
+    },
+    {
+      "rva": 16195616,
+      "bytes": {
+        "$bytes": [
+          16192544,
+          761,
+          "91bceb08587bcb91d5473db70d9439e87592745317c540c1536b90b70e0ca120"
+        ]
+      }
+    },
+    {
+      "rva": 16197520,
+      "bytes": {
+        "$bytes": [
+          16194448,
+          196,
+          "afa0f775ad4f11ce37a8f8a281a4327beb9e668220353ca1c27e86ee5dfc3755"
+        ]
+      }
+    },
+    {
+      "rva": 16212157,
+      "bytes": {
+        "$bytes": [
+          16209085,
+          183,
+          "219063d745de005ea9eeda1f49febcf2464230d20b754123185f39aa04dc4f02"
+        ]
+      }
+    },
+    {
+      "rva": 16212963,
+      "bytes": {
+        "$bytes": [
+          16209891,
+          393,
+          "b1cfc375fffc51e79799968c1c34c66625616bc712ea9688c0b68889ccc60287"
+        ]
+      }
+    },
+    {
+      "rva": 16214384,
+      "bytes": {
+        "$bytes": [
+          16211312,
+          383,
+          "96c9eb7084f9cdee4606ca2c8c8d46fd78df784b5106ff46b75b81c20596faf3"
+        ]
+      }
+    },
+    {
+      "rva": 16216292,
+      "bytes": {
+        "$bytes": [
+          16213220,
+          305,
+          "d353963182584195c7188c812ddaf98fa1b76e54b5fe9369b29c3b7dc1355bb7"
+        ]
+      }
+    },
+    {
+      "rva": 16713936,
+      "bytes": {
+        "$bytes": [
+          16710864,
+          1420,
+          "e8805cb35375a75db9df869a68cf18544158e314a0b6537c5c21ddec05ab6479"
+        ]
+      }
+    },
+    {
+      "rva": 25583024,
+      "bytes": {
+        "$bytes": [
+          25579952,
+          5929,
+          "1a4c360efcf53ba34ab0005c8f068bbc0e786fd5e2a41bf5cfae5ff670de3552"
+        ]
+      }
+    },
+    {
+      "rva": 25798208,
+      "bytes": {
+        "$bytes": [
+          25795136,
+          5477,
+          "8054f094f9cee3affbde57a386fe24caa22b0f8f51a406c915676b06c515e9bf"
+        ]
+      }
+    },
+    {
+      "rva": 26008800,
+      "bytes": {
+        "$bytes": [
+          26005728,
+          1619,
+          "27a2508fe43df2c98447a4ab130c4061def276e4e4c6193530c3e1dafef90e69"
+        ]
+      }
+    },
+    {
+      "rva": 26575424,
+      "bytes": {
+        "$bytes": [
+          26572352,
+          119,
+          "7731da76a9c42cb91a4dbb8da41d8617a8cb5be735bb6a8d34065101aed52a9e"
+        ]
+      }
+    },
+    {
+      "rva": 26578688,
+      "bytes": {
+        "$bytes": [
+          26575616,
+          258,
+          "e05bfcf654fa7ec39bd23f32f02e5ad97e74111aa738907c7a6439d5980b4a0c"
+        ]
+      }
+    },
+    {
+      "rva": 26579360,
+      "bytes": {
+        "$bytes": [
+          26576288,
+          261,
+          "1fe9c595d15ca8550538d997d4f7500ea3c2e9164bc013080dd9d25a4e57ea55"
+        ]
+      }
+    },
+    {
+      "rva": 26580064,
+      "bytes": {
+        "$bytes": [
+          26576992,
+          448,
+          "828d758212e5214f95fc347e2c78f817b7c6a365e2dd370c401c7b030b946351"
+        ]
+      }
+    },
+    {
+      "rva": 26585568,
+      "bytes": {
+        "$bytes": [
+          26582496,
+          3533,
+          "bbdaf8fcf7b70c356a4ff68f9f0c95f8dd655d6fb6ea90d31c471c1764caa576"
+        ]
+      }
+    },
+    {
+      "rva": 26600112,
+      "bytes": {
+        "$bytes": [
+          26597040,
+          246,
+          "18d56cbfcfc17fbefce0a31d1752428f31a32396b2bbb1a47c93a7263b6ab49e"
+        ]
+      }
+    },
+    {
+      "rva": 26799216,
+      "bytes": {
+        "$bytes": [
+          26796144,
+          2583,
+          "1ee15686b99dff93da79a49bdc31edc8b23900cedd165709ab6d13b458b3fe3c"
+        ]
+      }
+    },
+    {
+      "rva": 29623776,
+      "bytes": {
+        "$bytes": [
+          29620704,
+          83,
+          "c21a539bba9ea4acb4f5aae92df535127f407a0c03a02c29f95eb3d77ef66805"
+        ]
+      }
+    },
+    {
+      "rva": 32316224,
+      "bytes": {
+        "$bytes": [
+          32313152,
+          2349,
+          "386b4ed316583c317644b708d80ea27f60a57d46f3fd6b24cdee36fc7e410b84"
+        ]
+      }
+    },
+    {
+      "rva": 32355744,
+      "bytes": {
+        "$bytes": [
+          32352672,
+          378,
+          "97f64f7e1569110e619bcf01be58984863ef0625bc5b56405b3b27c327707a95"
+        ]
+      }
+    },
+    {
+      "rva": 32356704,
+      "bytes": {
+        "$bytes": [
+          32353632,
+          366,
+          "6c0fa7498a800a1766f19854a165c9b671da1c7a7d3c5aa3fb8e8a343416af82"
+        ]
+      }
+    },
+    {
+      "rva": 32358000,
+      "bytes": {
+        "$bytes": [
+          32354928,
+          293,
+          "dd437bd14a5f9f9b8216506ff110735dce4f6d66c482cd79379bc167b636d5dc"
+        ]
+      }
+    },
+    {
+      "rva": 32368032,
+      "bytes": {
+        "$bytes": [
+          32364960,
+          1966,
+          "35d4ab2ba83b079ef9b138b151c7fd796e5db3929ffb55157b8e1fdc7e14220c"
+        ]
+      }
+    },
+    {
+      "rva": 9698656,
+      "bytes": {
+        "$bytes": [
+          9695584,
+          230,
+          "6f234cade7eca2a71da7c5728a62d3637242d1f94d8edd87e1b21886cbdf96aa"
+        ]
+      }
+    },
+    {
+      "rva": 7687552,
+      "bytes": {
+        "$bytes": [
+          7684480,
+          64,
+          "2a2d64b30ec7c75459f79287a30b81d22af4796afc83628adb1693f43c71a997"
+        ]
+      }
+    },
+    {
+      "rva": 7655472,
+      "bytes": {
+        "$bytes": [
+          7652400,
+          100,
+          "0c82f4fd0686c712cf9749040963d74e72323444c4c83922bb18c3694cedb033"
+        ]
+      }
+    },
+    {
+      "rva": 7632848,
+      "bytes": {
+        "$bytes": [
+          7629776,
+          160,
+          "5a28a55434363626bdd4570f999f718c2ffa7ee158cc59dfa5551f4a626ebf3d"
+        ]
+      }
+    },
+    {
+      "rva": 7643536,
+      "bytes": {
+        "$bytes": [
+          7640464,
+          256,
+          "b82c4171806c4b434d848758157d93e38bda8e2d6856bfc2125b3561b3ce9bb3"
+        ]
+      }
+    },
+    {
+      "rva": 9704224,
+      "bytes": {
+        "$bytes": [
+          9701152,
+          100,
+          "721cfde10edd9dacf61febdb074bf22a282760f8a42d14709910c0ec5b09a11b"
+        ]
+      }
+    },
+    {
+      "rva": 14596192,
+      "bytes": {
+        "$bytes": [
+          14593120,
+          64,
+          "aee4505c95c0b65c419264e81c7951dfdfa8f3e0dca95d73bf0d227ba2a1ddff"
+        ]
+      }
+    },
+    {
+      "rva": 8987568,
+      "bytes": {
+        "$bytes": [
+          8984496,
+          64,
+          "07275a0be8522e45f145f853a22b8be950323e08431be6beffa59c8c7579de91"
+        ]
+      }
+    },
+    {
+      "rva": 8988416,
+      "bytes": {
+        "$bytes": [
+          8985344,
+          64,
+          "7aac2fdfa6c845fd9efd744d6b75a7c95359e2f8a3bbce0609afec6d1bd73a55"
+        ]
+      }
+    },
+    {
+      "rva": 15744896,
+      "bytes": {
+        "$bytes": [
+          15741824,
+          64,
+          "8f5511e840edd269927c40d4b03e7b90afade904b05805c9565a1644058302f5"
+        ]
+      }
+    },
+    {
+      "rva": 9549008,
+      "bytes": {
+        "$bytes": [
+          9545936,
+          64,
+          "6807f7a8a5e1187aeb5a3aadf26aac6ba6fbda20a5785b6a85f207deb7a8b046"
+        ]
+      }
+    },
+    {
+      "rva": 7684080,
+      "bytes": {
+        "$bytes": [
+          7681008,
+          120,
+          "971e610d7eb556b7d3bf47d4f6ccad57346f8bd07a428eac4666c6a46587dfeb"
+        ]
+      }
+    },
+    {
+      "rva": 7565424,
+      "bytes": {
+        "$bytes": [
+          7562352,
+          90,
+          "617ae7c2efce54a3e868437eb931201be40ad85f7d48d2bc43331c181ea7324a"
+        ]
+      }
+    }
+  ],
+  "ai_economy122": {
+    "population_days": 360,
+    "budget_days": 720,
+    "growth_percent": 3,
+    "migration_share_percent": 10
+  }
+}

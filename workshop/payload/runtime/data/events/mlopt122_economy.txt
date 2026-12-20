@@ -1,0 +1,84 @@
+namespace = mlopt122_economy
+country_event = {
+ id = mlopt122_economy.1 hide_window = yes is_triggered_only = yes
+ immediate = { every_owned_colony = { mlopt122_normalize = yes } }
+}
+colony_event = {
+ id = mlopt122_economy.2 hide_window = yes is_triggered_only = yes
+ immediate = {
+  if = { limit = { NOT = { has_global_flag = mlopt122_economy_disabled } check_variable = { which = mlopt122_virtual value = 1 } exists = owner owner = { is_ai = yes } }
+   random_owned_pop_group = {
+    set_variable = { which = mlopt122_restore_mode value = 5 }
+    pop_change_ethic = { ethic = ethic_authoritarian amount = 0 }
+   }
+   if = { limit = { check_variable = { which = mlopt122_virtual value = 1 } }
+   random_owned_pop_group = { limit = { check_variable = { which = mlopt122_proxy value = 1 } }
+    save_event_target_as = mlopt122_recipient
+    set_variable = { which = mlopt122_restore_mode value = 7 }
+    pop_change_ethic = { ethic = ethic_authoritarian amount = 0 }
+    clear_variable = mlopt122_restore_mode
+   }
+   owner = { save_event_target_as = mlopt122_recipient_owner }
+   random_country = {
+    limit = { NOT = { is_same_value = event_target:mlopt122_recipient_owner }
+     has_migration_access = event_target:mlopt122_recipient_owner
+     any_owned_colony = { any_owned_pop_group = { pop_group_size > 0 } }
+    }
+    random_owned_colony = { limit = { any_owned_pop_group = { pop_group_size > 0 } }
+     random_owned_pop_group = { limit = { pop_group_size > 0 }
+      set_variable = { which = mlopt122_restore_mode value = 6 }
+      pop_change_ethic = { ethic = ethic_authoritarian amount = 0 }
+      clear_variable = mlopt122_restore_mode
+     }
+    }
+   }
+   event_target:mlopt122_recipient = {
+    set_variable = { which = mlopt122_restore_mode value = 10 }
+    pop_change_ethic = { ethic = ethic_authoritarian amount = 0 }
+    clear_variable = mlopt122_restore_mode clear_variable = mlopt122_growth
+   }
+   }
+  }
+  # Keep the one saved timer through human ownership. A later AI takeover
+  # reuses this event. Native deadlines prevent duplicate credits.
+  if = { limit = { NOT = { has_global_flag = mlopt122_economy_disabled } }
+   colony_event = { id = mlopt122_economy.2 days = 360 }
+  } else = { clear_variable = mlopt122_annual_queued }
+ }
+}
+carrier_event = {
+ id = mlopt122_economy.3 hide_window = yes is_triggered_only = yes
+ immediate = { colony = { mlopt122_normalize = yes } }
+}
+event = {
+ id = mlopt122_economy.4 hide_window = yes is_triggered_only = yes
+ immediate = {
+  random_country = { limit = { any_owned_colony = { any_owned_pop_group = { always = yes } } }
+   random_owned_colony = { limit = { any_owned_pop_group = { always = yes } }
+    random_owned_pop_group = {
+     set_variable = { which = mlopt122_restore_mode value = 20 }
+     pop_change_ethic = { ethic = ethic_authoritarian amount = 0 }
+    }
+    mlopt122_register = yes
+   }
+  }
+  every_country = { country_event = { id = mlopt122_economy.1 } }
+ }
+}
+country_event = {
+ id = mlopt122_economy.5 hide_window = yes is_triggered_only = yes
+ immediate = { country_event = { id = mlopt122_economy.1 days = 2 } }
+}
+
+# Split only the scheduled normalization. Load, transfer and human changes
+# keep their immediate paths. No change to the colony growth timer here.
+country_event = {
+ id = mlopt122_economy.6 hide_window = yes is_triggered_only = yes
+ trigger = { is_ai = no }
+ immediate = { every_owned_colony = { mlopt122_normalize = yes } }
+}
+country_event = {
+ id = mlopt122_economy.7 hide_window = yes is_triggered_only = yes
+ trigger = { is_ai = yes }
+ immediate = { every_owned_colony = { mlopt122_normalize = yes } }
+}

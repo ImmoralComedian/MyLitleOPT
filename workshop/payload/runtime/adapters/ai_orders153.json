@@ -1,0 +1,247 @@
+{
+  "world": 53844888,
+  "guards": [
+    {
+      "rva": 13408992,
+      "bytes": {
+        "$bytes": [
+          13405920,
+          870,
+          "15804c448e05c443c35429f9e86d6654df31790f9deeb58298c497a082d4655c"
+        ]
+      }
+    },
+    {
+      "rva": 13422288,
+      "bytes": {
+        "$bytes": [
+          13419216,
+          4665,
+          "aa8a6dd61812734a1860185f1e4f8d6b371327cd48260abe87698dbac3a81d5d"
+        ]
+      }
+    },
+    {
+      "rva": 30152016,
+      "bytes": {
+        "$bytes": [
+          30148944,
+          801,
+          "1cde303e2ff83ac54cd0a38ece7e191df27be4bf3f291cf8f2349af976da01dc"
+        ]
+      }
+    },
+    {
+      "rva": 13370960,
+      "bytes": {
+        "$bytes": [
+          13367888,
+          87,
+          "aa53a1d0580f5b323028aa2f8c5db7a2cf28a4b8271c2de26daccb675c5f147d"
+        ]
+      }
+    },
+    {
+      "rva": 13114112,
+      "bytes": {
+        "$bytes": [
+          13111040,
+          267,
+          "dc90cfb1a2642d2508b87ea4de8836e35648c7774a5d49d1954efb84eb6c164e"
+        ]
+      }
+    },
+    {
+      "rva": 30150896,
+      "bytes": {
+        "$bytes": [
+          30147824,
+          1105,
+          "348366c48ea38c9b6e57efe31e1b91d29c837fbb5a67596c6446c344257528b2"
+        ]
+      }
+    },
+    {
+      "rva": 8519072,
+      "bytes": {
+        "$bytes": [
+          8516000,
+          191,
+          "0099341cc635a072e492f9cc3e3d318f345fcb8c2e5ad6f03710b77b37974563"
+        ]
+      }
+    },
+    {
+      "rva": 1517760,
+      "bytes": {
+        "$bytes": [
+          1514688,
+          4,
+          "cbc18d5e3d66ae414162c4a417b073a375f2804b50567d073ef1c62e50d8d523"
+        ]
+      }
+    },
+    {
+      "rva": 10913904,
+      "bytes": {
+        "$bytes": [
+          10910832,
+          118,
+          "217c7d58f034c8ee499ed0e6496b80af433dfad3e864590a6eaa6b882f677ede"
+        ]
+      }
+    },
+    {
+      "rva": 28515728,
+      "bytes": {
+        "$bytes": [
+          28512656,
+          54,
+          "89d5960c3c379c78228af8b6df15b22110eea8b66f3a5ecd12649324d207ce9a"
+        ]
+      }
+    },
+    {
+      "rva": 13114384,
+      "bytes": {
+        "$bytes": [
+          13111312,
+          1176,
+          "98298292cfc88d6271fe00742918cee0b06001b46f6a7226514d79daa1e24b69"
+        ]
+      }
+    }
+  ],
+  "sites": [
+    {
+      "site": 13409750,
+      "before": {
+        "$bytes": [
+          13406678,
+          5,
+          "ad98ac01dfd1aa5fd519060a1108380d1a12f74196983cac65d881c9b9ddfe86"
+        ]
+      },
+      "export": "orders153"
+    }
+  ],
+  "native": {
+    "path": {
+      "$dll": "planning153v159_0860ea0de1118775.dll"
+    },
+    "source_sha256": "0860ea0de11187752bee6eb8177b410fcdc704163a2fd81e666a8a05574c149a",
+    "dll_sha256": "2a2f90b83b5bee0d7391e8ecb8dbc36ac8f00f17670a5caa291501ebbe37ce5e",
+    "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "exports": {
+      "configure": 4112,
+      "decisions153": 4832,
+      "orders153": 4160
+    },
+    "binary": {
+      "exports": {
+        "configure": 4112,
+        "decisions153": 4832,
+        "orders153": 4160
+      },
+      "imports": [],
+      "image_size": 548864,
+      "unwind_entries": 4
+    },
+    "source_revision": 159,
+    "planning153": {
+      "image": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
+      "consumer": "ai_orders153",
+      "outer": 13408992,
+      "original": 13422288,
+      "fields": {
+        "app": [
+          384
+        ],
+        "world": [
+          160,
+          192
+        ],
+        "minister": [
+          0,
+          8
+        ],
+        "ai": [
+          0,
+          888,
+          889,
+          928
+        ],
+        "registry": [
+          24,
+          32,
+          16,
+          8
+        ],
+        "country": [
+          0,
+          24,
+          32,
+          6304,
+          12072,
+          12412,
+          13852
+        ],
+        "country_type": [
+          32,
+          48,
+          56,
+          196
+        ]
+      },
+      "roots": [
+        53847000,
+        53844888,
+        54113323,
+        53805792,
+        44315123,
+        44315141,
+        44315122,
+        53846504,
+        53838104
+      ],
+      "tables": [
+        39587168,
+        39580432,
+        39371144,
+        39371112
+      ],
+      "methods": {
+        "0x25c0d90": 13408992,
+        "0x25c0d98": 13409872,
+        "0x25bf340": 1517760,
+        "0x258c1c0": 1517760,
+        "0x25bf350": 13114112,
+        "0x25bf358": 13114384,
+        "0x25bf360": 13115568
+      },
+      "cadence": "360 elapsed days, first eligible visit thereafter, including war",
+      "lifetime": "Module and relay rooted by preparationKeep. Scalar day, world, owner and minister tokens. No saved pointers are dereferenced.",
+      "scripts": [],
+      "state": "No save schema, no recovery changes. Exact one-mod opt-in only.",
+      "fallback": "Unchanged original called once for unknown identities, unsupported modes, multiplayer, loading, player, contention and due visits.",
+      "gameplay": "Fewer evaluations, missed short opportunities and changed RNG possible. This is not a cache.",
+      "initial": "ID spread over days 0 through 345. Separate order and decision stamps.",
+      "evidence": "6f928d1fba9893d58c7328bfd7799624ce5797f93f47c0c7b36d9bf48c666e63"
+    }
+  }
+}

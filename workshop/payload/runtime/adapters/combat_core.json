@@ -1,0 +1,562 @@
+{
+  "world": 53844888,
+  "phases": [
+    "combat_snapshot",
+    "planetary_combat"
+  ],
+  "natives": {
+    "combat_snapshot": {
+      "path": {
+        "$dll": "combat_snapshot462_2543fe06d6f04942.dll"
+      },
+      "source_sha256": "2543fe06d6f049429372b7a3cdd934b40dcc659143af4c915374ea85113e6600",
+      "dll_sha256": "929c7998d72820da610335cec7cdace133e69e5af79ca89a5bab16190e4270cf",
+      "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+      "flags": [
+        "cc",
+        "-target",
+        "x86_64-windows-gnu",
+        "-std=c11",
+        "-O2",
+        "-fomit-frame-pointer",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-strict-aliasing",
+        "-fno-stack-protector",
+        "-nostdlib",
+        "-shared",
+        "-Wl,--entry,native_entry"
+      ],
+      "exports": {
+        "battle125_configure": 18048,
+        "battle125_fire": 9424,
+        "battle125_ground": 12160,
+        "battle125_parallel": 4832,
+        "battle125_range": 8768,
+        "battle125_side": 9616,
+        "configure": 4112,
+        "damage_snapshot": 4224
+      },
+      "telemetry": false,
+      "persistent_object_cache": false,
+      "installed": false,
+      "cleanup": {
+        "remaining_owned_pids": []
+      },
+      "binary": {
+        "exports": {
+          "battle125_configure": 18048,
+          "battle125_fire": 9424,
+          "battle125_ground": 12160,
+          "battle125_parallel": 4832,
+          "battle125_range": 8768,
+          "battle125_side": 9616,
+          "configure": 4112,
+          "damage_snapshot": 4224
+        },
+        "imports": [],
+        "image_size": 10547200,
+        "unwind_entries": 233
+      },
+      "port460": {
+        "exe_sha256": "6b23d65a93d2a96b1544fed649d1f383a23e84dbe31082ee25897ab4cef0971c",
+        "revision": 82
+      },
+      "port461": {
+        "exe_sha256": "9b78ebc26d2a11e08a9d19bd158cae23e3b01797eb96505c775311f375948c8f",
+        "revision": 117
+      },
+      "source_revision": 126,
+      "statistical125": {
+        "ai_space": true,
+        "ai_ground": true,
+        "human_native": true
+      },
+      "instant126": {
+        "ai_space": true,
+        "ai_ground": true,
+        "human_native": true,
+        "odd_graph_daily125": true,
+        "pending_damage": false
+      },
+      "port462": {
+        "exe_sha256": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
+        "revision": 140
+      }
+    },
+    "planetary_combat": {
+      "path": {
+        "$dll": "planet65_0202970aa7f1b4d7.dll"
+      },
+      "source_sha256": "0202970aa7f1b4d7b64633163ba697d29e0e54e86267fff0082ac385a486c688",
+      "dll_sha256": "9211fdb4d4a46e4b581ffa0fe047f351c181d2d32ae3f933c30f60c56f9506c7",
+      "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+      "flags": [
+        "cc",
+        "-target",
+        "x86_64-windows-gnu",
+        "-std=c11",
+        "-O2",
+        "-fomit-frame-pointer",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-strict-aliasing",
+        "-fno-stack-protector",
+        "-nostdlib",
+        "-shared",
+        "-Wl,--entry,native_entry"
+      ],
+      "exports": {
+        "bombard_efficiency": 4224,
+        "configure": 4112,
+        "target_health": 4544
+      },
+      "telemetry": false,
+      "persistent_object_cache": false,
+      "installed": false,
+      "cleanup": {
+        "owned_pids": [
+          18624
+        ],
+        "remaining_owned_pids": []
+      },
+      "scalar_cache_bytes": 2048,
+      "binary": {
+        "exports": {
+          "bombard_efficiency": 4224,
+          "configure": 4112,
+          "target_health": 4544
+        },
+        "imports": [],
+        "unwind_entries": 2,
+        "image_size": 24576
+      },
+      "port460": {
+        "exe_sha256": "6b23d65a93d2a96b1544fed649d1f383a23e84dbe31082ee25897ab4cef0971c",
+        "revision": 82
+      },
+      "port461": {
+        "exe_sha256": "9b78ebc26d2a11e08a9d19bd158cae23e3b01797eb96505c775311f375948c8f",
+        "revision": 117
+      },
+      "port462": {
+        "exe_sha256": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
+        "revision": 140
+      }
+    }
+  },
+  "bindings": {
+    "combat_snapshot": [
+      14990960,
+      44313936,
+      44322412,
+      44322472
+    ],
+    "planetary_combat": [
+      15921680,
+      53848860,
+      54097248,
+      9372816,
+      54099744
+    ]
+  },
+  "guards": [
+    {
+      "rva": 12279536,
+      "bytes": {
+        "$bytes": [
+          12276464,
+          42,
+          "b7a58971fe6dd9977446d056ee4de88a1e37c59e9b520e888885f490aca4c684"
+        ]
+      }
+    },
+    {
+      "rva": 14452528,
+      "bytes": {
+        "$bytes": [
+          14449456,
+          5059,
+          "2b95455563f4ca972d75c074602b743edb30595bb4b9dd651d89cb3b8a37803e"
+        ]
+      }
+    },
+    {
+      "rva": 14436000,
+      "bytes": {
+        "$bytes": [
+          14432928,
+          489,
+          "c275871684f66a2c446c9f0b1509e46e80c7dd7d5ceb8c77d0a038d56115b61a"
+        ]
+      }
+    },
+    {
+      "rva": 14990960,
+      "bytes": {
+        "$bytes": [
+          14987888,
+          192,
+          "9bd4d72ba22c01483167893dbdccbe40396cf97fa41563209f6970703c036028"
+        ]
+      }
+    },
+    {
+      "rva": 15918704,
+      "bytes": {
+        "$bytes": [
+          15915632,
+          1094,
+          "fd9b9fbd85bee86045d39bad70154db45a9c755741cdf65260e6801717d695f6"
+        ]
+      }
+    },
+    {
+      "rva": 15921680,
+      "bytes": {
+        "$bytes": [
+          15918608,
+          54,
+          "534b011b507ed09efb56a61ad4380fcd83b327d2f794f48049718be9d38e7a07"
+        ]
+      }
+    },
+    {
+      "rva": 7386512,
+      "bytes": {
+        "$bytes": [
+          7383440,
+          1188,
+          "2cb028281bfeed4ebd0cdb419ab2689b2c809a3e34341d0a5913f3ba725b1a79"
+        ]
+      }
+    },
+    {
+      "rva": 9372816,
+      "bytes": {
+        "$bytes": [
+          9369744,
+          32,
+          "1c9efdd64000742b1c6350c6198574ebb26be8f689c0b8e7e728f590b0ad0de8"
+        ]
+      }
+    }
+  ],
+  "sites": [
+    {
+      "rva": 12279573,
+      "before": [
+        232,
+        134,
+        231,
+        32,
+        0
+      ],
+      "export": "damage_snapshot",
+      "phase": "combat_snapshot"
+    },
+    {
+      "rva": 14453019,
+      "before": [
+        232,
+        128,
+        189,
+        255,
+        255
+      ],
+      "export": "damage_snapshot",
+      "phase": "combat_snapshot"
+    },
+    {
+      "rva": 15919272,
+      "before": [
+        232,
+        99,
+        9,
+        0,
+        0
+      ],
+      "export": "bombard_efficiency",
+      "phase": "planetary_combat"
+    },
+    {
+      "rva": 7387231,
+      "before": [
+        232,
+        44,
+        76,
+        30,
+        0
+      ],
+      "export": "target_health",
+      "phase": "planetary_combat"
+    }
+  ],
+  "statistical125": {
+    "entries": [
+      {
+        "rva": 3077200,
+        "export": "battle125_parallel",
+        "before": {
+          "$bytes": [
+            3074128,
+            32,
+            "b6c65c499ec0bf5823d71d146fb569a6f6c7d63db68eecda89ac7d7dede56a73"
+          ]
+        }
+      },
+      {
+        "rva": 3075584,
+        "export": "battle125_range",
+        "before": {
+          "$bytes": [
+            3072512,
+            32,
+            "00d15315d9168a3cfb6cc9efb9f9ed3e4b09f926fbfccc1c5bdd05a3265f2a11"
+          ]
+        }
+      },
+      {
+        "rva": 14404864,
+        "export": "battle125_fire",
+        "before": {
+          "$bytes": [
+            14401792,
+            32,
+            "545b07fac2b1f07423381c0107e827bdd89212766c4ff3fb7c048c69ee724eba"
+          ]
+        }
+      },
+      {
+        "rva": 7389728,
+        "export": "battle125_ground",
+        "before": {
+          "$bytes": [
+            7386656,
+            32,
+            "1edb2d3dd5e3cb746bde34054b10a225a5afa8c4c67007207e14ebd6dbd09ab7"
+          ]
+        }
+      },
+      {
+        "rva": 7387712,
+        "export": "battle125_side",
+        "before": {
+          "$bytes": [
+            7384640,
+            32,
+            "fdce9fd20ed0a100dc07554c7ca42fca194c3f98ce3ecb8eb9ae4b7f98c9d070"
+          ]
+        }
+      }
+    ],
+    "guards": [
+      {
+        "rva": 14435888,
+        "bytes": {
+          "$bytes": [
+            14432816,
+            32,
+            "21a4b840adbfdf6d7418c6737f4418f634c3a8f61e0050f13bf953118930f010"
+          ]
+        }
+      },
+      {
+        "rva": 14452528,
+        "bytes": {
+          "$bytes": [
+            14449456,
+            32,
+            "0a59f29c43f737cdb9e224f4154025731935490f4c38c21482db33c34154ee4d"
+          ]
+        }
+      },
+      {
+        "rva": 9362784,
+        "bytes": {
+          "$bytes": [
+            9359712,
+            32,
+            "6286fb1f90315e83c092b57f97b64ff3124a5981b677d964132ab03dd3d3af87"
+          ]
+        }
+      },
+      {
+        "rva": 9374144,
+        "bytes": {
+          "$bytes": [
+            9371072,
+            32,
+            "386013c26f6029f2fe10f2ecdda0c24b6ae6731818f1b09e4eb627e0deeaed10"
+          ]
+        }
+      },
+      {
+        "rva": 9373088,
+        "bytes": {
+          "$bytes": [
+            9370016,
+            32,
+            "fb7a3f280ee114e5a1b4997010dbffc2d24d4c6d615b65a6386e8fcbe4f0dc21"
+          ]
+        }
+      },
+      {
+        "rva": 9371680,
+        "bytes": {
+          "$bytes": [
+            2928800,
+            32,
+            "e75abe97e905206f3edb95f5b11f3ff15737f9b60adf45689637b62a1f26ee60"
+          ]
+        }
+      },
+      {
+        "rva": 7383360,
+        "bytes": {
+          "$bytes": [
+            7380288,
+            32,
+            "2dfcbbaa43cbef885d550daf3891a6ffa3f744ba73f5c1c68c321b03d417404f"
+          ]
+        }
+      },
+      {
+        "rva": 9394352,
+        "bytes": {
+          "$bytes": [
+            9391280,
+            32,
+            "8ecb485ec477d06b5be9bac1dea93056fa323a88cecd035ad055c9bb8e98f3c9"
+          ]
+        }
+      },
+      {
+        "rva": 2754544,
+        "bytes": {
+          "$bytes": [
+            2673792,
+            32,
+            "3d1616bf6998046fa89a34f76a17fd73b1780901ce0fe0ace733876878dd53d8"
+          ]
+        }
+      },
+      {
+        "rva": 14596192,
+        "bytes": {
+          "$bytes": [
+            14593120,
+            32,
+            "a3cf8c4d7d15c4839a6cf3ec8d8b74549fd277cc9eaad06b5d0583fc667c3a22"
+          ]
+        }
+      },
+      {
+        "rva": 15693424,
+        "bytes": {
+          "$bytes": [
+            15690352,
+            32,
+            "28d70d1f0d635d54d06e2542eda314f5d33e3a6fc86a78ad8b60aab7197a980c"
+          ]
+        }
+      },
+      {
+        "rva": 4622352,
+        "bytes": {
+          "$bytes": [
+            4619280,
+            32,
+            "c996ee41c59b9d91b92f1e6966d4e2af70b557a42809a07653e55c0639efe641"
+          ]
+        }
+      },
+      {
+        "rva": 4622928,
+        "bytes": {
+          "$bytes": [
+            4619280,
+            32,
+            "c996ee41c59b9d91b92f1e6966d4e2af70b557a42809a07653e55c0639efe641"
+          ]
+        }
+      },
+      {
+        "rva": 4625648,
+        "bytes": {
+          "$bytes": [
+            4622576,
+            32,
+            "f09a447e28fbed874205a719f4bbe4a98f115092a4b90f1b2ad5939dd214b1e3"
+          ]
+        }
+      },
+      {
+        "rva": 4625904,
+        "bytes": {
+          "$bytes": [
+            4622576,
+            32,
+            "f09a447e28fbed874205a719f4bbe4a98f115092a4b90f1b2ad5939dd214b1e3"
+          ]
+        }
+      },
+      {
+        "rva": 1873408,
+        "bytes": {
+          "$bytes": [
+            1870336,
+            32,
+            "0ac6d6924c8f0856f8d28166f341da871eab32b7982f46cd35e32247ec52730f"
+          ]
+        }
+      },
+      {
+        "rva": 2968512,
+        "bytes": {
+          "$bytes": [
+            2965440,
+            32,
+            "2d79c74ec71bc3f6fd80be0a8f8729033f05cc4173d0f9161ee7a3edc610d241"
+          ]
+        }
+      },
+      {
+        "rva": 2959072,
+        "bytes": {
+          "$bytes": [
+            2956000,
+            32,
+            "af0d262f31ee80cf6a09058c199ba0234ed58c369fc3fd4cb8762fbedb48f062"
+          ]
+        }
+      },
+      {
+        "rva": 9393776,
+        "bytes": {
+          "$bytes": [
+            9390704,
+            32,
+            "ad588df47c632c62e5f4280021218fa5d0c2de367ca39e2a9b8dd7b4bafa7808"
+          ]
+        }
+      },
+      {
+        "rva": 6556032,
+        "bytes": {
+          "$bytes": [
+            6459040,
+            32,
+            "c1c06ce1f60b28061bdd246907be6c2f7cac637b9db69025e01578ab17a3c5f2"
+          ]
+        }
+      }
+    ]
+  },
+  "instant126": {
+    "ai_space": true,
+    "ai_ground": true,
+    "odd_contact_graph": "daily125",
+    "pending_damage": false
+  }
+}

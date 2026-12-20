@@ -1,0 +1,23 @@
+mlopt121_country = { is_ai = yes is_country_type = default is_at_war = no
+ OR = {
+  AND = { country_uses_bio_ships = no has_technology = tech_battleships }
+  AND = { has_biogenesis_dlc = yes country_uses_bio_ships = yes }
+ } }
+mlopt121_standard_ship = {
+ is_designable = yes has_ship_owner_type = country
+ OR = { AND = { is_ship_size = corvette ship_size_multiplier = 5 } AND = { is_ship_size = destroyer ship_size_multiplier = 10 } AND = { is_ship_size = cruiser ship_size_multiplier = 20 } AND = { is_ship_size = battleship ship_size_multiplier = 40 } AND = { is_ship_size = mauler_stage_1 ship_size_multiplier = 4 } AND = { is_ship_size = mauler_stage_2 ship_size_multiplier = 4 } AND = { is_ship_size = mauler_stage_3 ship_size_multiplier = 4 } AND = { is_ship_size = weaver_stage_1 ship_size_multiplier = 8 } AND = { is_ship_size = weaver_stage_2 ship_size_multiplier = 8 } AND = { is_ship_size = weaver_stage_3 ship_size_multiplier = 8 } AND = { is_ship_size = harbinger_stage_1 ship_size_multiplier = 16 } AND = { is_ship_size = harbinger_stage_2 ship_size_multiplier = 16 } AND = { is_ship_size = harbinger_stage_3 ship_size_multiplier = 16 } AND = { is_ship_size = stinger_stage_1 ship_size_multiplier = 32 } AND = { is_ship_size = stinger_stage_2 ship_size_multiplier = 32 } AND = { is_ship_size = stinger_stage_3 ship_size_multiplier = 32 } }
+}
+mlopt121_fleet = {
+ is_ship_class = shipclass_military is_mobile = yes is_leased = no
+ is_in_combat = no is_system_locked = no exists = solar_system
+ owner = { mlopt121_country = yes }
+ controller = { is_same_value = prev.owner }
+ num_ships > 0
+ NOT = { any_owned_ship = { NOT = { mlopt121_standard_ship = yes } } }
+ NOT = { has_fleet_order = merge_fleet_order }
+ NOT = { has_fleet_order = jumpdrive_order }
+ NOT = { has_fleet_order = jumpdrive_windup }
+}
+
+# Refit is available before battleships; compression retains its technology gates.
+mlopt127_cycle_country = { is_ai = yes is_country_type = default is_at_war = no }

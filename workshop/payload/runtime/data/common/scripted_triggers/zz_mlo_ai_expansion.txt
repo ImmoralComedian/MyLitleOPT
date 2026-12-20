@@ -1,0 +1,15 @@
+# Country scope. Only checked when considering a new central complex/restoration.
+mlo_ai_habitat_start_allowed = {
+    if = {
+        limit = { is_ai = yes }
+        NOR = {
+            any_planet_within_border = { is_planet_class = pc_habitat }
+            has_megastructure = habitat_central_complex
+            has_megastructure = habitat_central_complex_restored
+            any_owned_megastructure = {
+                is_megastructure_type = habitat_central_complex_ruined
+                is_upgrading = yes
+            }
+        }
+    }
+}

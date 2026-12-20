@@ -1,0 +1,146 @@
+{
+  "world": 53844888,
+  "sites": [
+    {
+      "site": 16014023,
+      "target": 16017072,
+      "export": "daily_prepare",
+      "before": [
+        232,
+        228,
+        11,
+        0,
+        0
+      ]
+    },
+    {
+      "site": 16014275,
+      "target": 9815424,
+      "export": "daily_apply",
+      "before": [
+        232,
+        184,
+        105,
+        161,
+        255
+      ]
+    },
+    {
+      "site": 3142292,
+      "target": 16014448,
+      "export": "monthly_update",
+      "before": [
+        232,
+        215,
+        105,
+        196,
+        0
+      ]
+    },
+    {
+      "site": 16015154,
+      "target": 9815424,
+      "export": "monthly_apply",
+      "before": [
+        232,
+        73,
+        102,
+        161,
+        255
+      ]
+    }
+  ],
+  "native": {
+    "path": {
+      "$dll": "aura_schedule462_ff35b807f2fe5eaf.dll"
+    },
+    "source_sha256": "ff35b807f2fe5eaf29a4891b40d1f4bacd54a1b8e014c020202f92a5c2b2e684",
+    "dll_sha256": "973b3b1811fe9a05b3b2932a410b4d99f4d7a61126d05fdcc940e089b1d8dd77",
+    "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "exports": {
+      "configure": 4096,
+      "daily_apply": 4320,
+      "daily_prepare": 4144,
+      "monthly_apply": 4512,
+      "monthly_update": 4240
+    },
+    "telemetry": false,
+    "image_size": 24576,
+    "cleanup": {
+      "remaining_owned_pids": []
+    },
+    "port454": true,
+    "source_revision": 47,
+    "binary": {
+      "exports": {
+        "configure": 4096,
+        "daily_apply": 4320,
+        "daily_prepare": 4144,
+        "monthly_apply": 4512,
+        "monthly_update": 4240
+      },
+      "imports": [],
+      "image_size": 24576,
+      "unwind_entries": 2
+    },
+    "port460": {
+      "exe_sha256": "6b23d65a93d2a96b1544fed649d1f383a23e84dbe31082ee25897ab4cef0971c",
+      "revision": 82
+    },
+    "port461": {
+      "exe_sha256": "9b78ebc26d2a11e08a9d19bd158cae23e3b01797eb96505c775311f375948c8f",
+      "revision": 117
+    },
+    "port462": {
+      "exe_sha256": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
+      "revision": 140
+    }
+  },
+  "guards": [
+    {
+      "rva": 16017072,
+      "bytes": {
+        "$bytes": [
+          3507920,
+          32,
+          "25a77d9dc2fa36532f069e82cc4af631ab50868108d004e6c2319ce0c67a52c3"
+        ]
+      }
+    },
+    {
+      "rva": 16014448,
+      "bytes": {
+        "$bytes": [
+          16011376,
+          32,
+          "995142142335c18095de73a7264bef3b3599954a301a81e9af1b3d82bccf49d9"
+        ]
+      }
+    },
+    {
+      "rva": 9815424,
+      "bytes": {
+        "$bytes": [
+          9812352,
+          288,
+          "f58bc59eea2b5bb05e326d6ff414918d80149f7bcf3cd1c3734bbc67f6312073"
+        ]
+      }
+    }
+  ]
+}

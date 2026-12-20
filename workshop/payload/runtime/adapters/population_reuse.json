@@ -1,0 +1,351 @@
+{
+  "world": 53844888,
+  "sites": [
+    {
+      "site": 12882459,
+      "target": 12870512,
+      "export": "job_range",
+      "before": [
+        232,
+        80,
+        209,
+        255,
+        255
+      ]
+    },
+    {
+      "site": 12892443,
+      "target": 12870512,
+      "export": "job_range",
+      "before": [
+        232,
+        80,
+        170,
+        255,
+        255
+      ]
+    },
+    {
+      "site": 4554648,
+      "target": 11658560,
+      "export": "common_rights",
+      "before": [
+        232,
+        163,
+        101,
+        108,
+        0
+      ]
+    },
+    {
+      "site": 12871538,
+      "target": 9545584,
+      "export": "job_weight",
+      "before": [
+        232,
+        249,
+        63,
+        205,
+        255
+      ]
+    },
+    {
+      "site": 15766558,
+      "target": 4572096,
+      "export": "job_production",
+      "before": [
+        232,
+        157,
+        47,
+        85,
+        255
+      ]
+    },
+    {
+      "site": 15767694,
+      "target": 4575968,
+      "export": "job_upkeep",
+      "before": [
+        232,
+        77,
+        58,
+        85,
+        255
+      ]
+    },
+    {
+      "site": 15766821,
+      "target": 11635344,
+      "export": "group_production",
+      "before": [
+        232,
+        102,
+        245,
+        192,
+        255
+      ]
+    },
+    {
+      "site": 15767957,
+      "target": 11639136,
+      "export": "group_upkeep",
+      "before": [
+        232,
+        198,
+        255,
+        192,
+        255
+      ]
+    },
+    {
+      "site": 4574820,
+      "target": 25500256,
+      "export": "recipe_resources",
+      "before": [
+        232,
+        247,
+        75,
+        63,
+        1
+      ]
+    },
+    {
+      "site": 4578692,
+      "target": 25500256,
+      "export": "recipe_resources",
+      "before": [
+        232,
+        215,
+        60,
+        63,
+        1
+      ]
+    },
+    {
+      "site": 11638004,
+      "target": 25500256,
+      "export": "recipe_resources",
+      "before": [
+        232,
+        103,
+        133,
+        211,
+        0
+      ]
+    },
+    {
+      "site": 11641796,
+      "target": 25500256,
+      "export": "recipe_resources",
+      "before": [
+        232,
+        151,
+        118,
+        211,
+        0
+      ]
+    },
+    {
+      "site": 12881959,
+      "target": 12878336,
+      "export": "promote_groups",
+      "before": [
+        233,
+        212,
+        241,
+        255,
+        255
+      ]
+    }
+  ],
+  "native": {
+    "path": {
+      "$dll": "population_reuse462_8451d96e248baa15.dll"
+    },
+    "dll_sha256": "060ac6c1b2a64fc186baedf54693665a63345c6a5a2a952b9bf2c477db3be020",
+    "source_sha256": "8451d96e248baa1572f034b632ceb4473ba0bd1fb128da55946c6654fc31d2a4",
+    "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "binary": {
+      "exports": {
+        "common_rights": 5216,
+        "configure": 4096,
+        "configure_ai_economy": 10864,
+        "group_production": 10688,
+        "group_upkeep": 10768,
+        "job_production": 9616,
+        "job_range": 4512,
+        "job_upkeep": 10656,
+        "job_weight": 7520,
+        "promote_groups": 4144,
+        "recipe_resources": 5504
+      },
+      "imports": [],
+      "image_size": 12587008,
+      "unwind_entries": 17
+    },
+    "cleanup": {
+      "remaining_owned_pids": []
+    },
+    "telemetry": false,
+    "persistent_object_cache": false,
+    "exports": {
+      "common_rights": 5216,
+      "configure": 4096,
+      "configure_ai_economy": 10864,
+      "group_production": 10688,
+      "group_upkeep": 10768,
+      "job_production": 9616,
+      "job_range": 4512,
+      "job_upkeep": 10656,
+      "job_weight": 7520,
+      "promote_groups": 4144,
+      "recipe_resources": 5504
+    },
+    "image_size": 12587008,
+    "previous_source_sha256": "593061033b455ebcea503c65c6ed3f1a9c484c3f17b796ebbf9c2bd006d06f9d",
+    "source_scope": "Recipe helper, emmintrin include and computing the pure factor only after a nonempty current output; other C text unchanged",
+    "source_revision": 122,
+    "port460": {
+      "exe_sha256": "6b23d65a93d2a96b1544fed649d1f383a23e84dbe31082ee25897ab4cef0971c",
+      "revision": 82
+    },
+    "port461": {
+      "exe_sha256": "9b78ebc26d2a11e08a9d19bd158cae23e3b01797eb96505c775311f375948c8f",
+      "revision": 117
+    },
+    "ai_economy122": {
+      "population_days": 360,
+      "budget_days": 720,
+      "growth_percent": 3,
+      "migration_share_percent": 10,
+      "saved_template_schema": 12216
+    },
+    "port462": {
+      "exe_sha256": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
+      "revision": 140
+    }
+  },
+  "habitability": {
+    "site": 11706364,
+    "end": 11706755,
+    "before": {
+      "$bytes": [
+        11703292,
+        391,
+        "438fb3486c043afc993880cdacab13bb6fb760f378db1a8ed5c10627a7860d8b"
+      ]
+    }
+  },
+  "guards": [
+    {
+      "rva": 4572096,
+      "bytes": {
+        "$bytes": [
+          4561424,
+          32,
+          "d1ade17678781bf71de23e7a1a08337d3fce4ddebb4a0dcfb0ac9b0bb948fce2"
+        ]
+      }
+    },
+    {
+      "rva": 4575968,
+      "bytes": {
+        "$bytes": [
+          4561424,
+          32,
+          "d1ade17678781bf71de23e7a1a08337d3fce4ddebb4a0dcfb0ac9b0bb948fce2"
+        ]
+      }
+    },
+    {
+      "rva": 9545584,
+      "bytes": {
+        "$bytes": [
+          9542512,
+          32,
+          "6fe1ee72bae1e25c09300e004f2e4cca072530e8e66e6dcb5baa0e835ab1ea1b"
+        ]
+      }
+    },
+    {
+      "rva": 11635344,
+      "bytes": {
+        "$bytes": [
+          7541792,
+          32,
+          "cef06ff4791f54bf4461047b3ae7938b639c464d052853d8e2356f674b2c79ed"
+        ]
+      }
+    },
+    {
+      "rva": 11639136,
+      "bytes": {
+        "$bytes": [
+          7541792,
+          32,
+          "cef06ff4791f54bf4461047b3ae7938b639c464d052853d8e2356f674b2c79ed"
+        ]
+      }
+    },
+    {
+      "rva": 11658560,
+      "bytes": {
+        "$bytes": [
+          11655488,
+          32,
+          "2e131cc9a065b43baaf782c3ff36f0c5ae343fb53846c5e93952e872ab1fceb5"
+        ]
+      }
+    },
+    {
+      "rva": 12870512,
+      "bytes": {
+        "$bytes": [
+          12867440,
+          32,
+          "475e6421dab5e7956259e609f8e694b4230d8fcbf879a7edfeeb59227c02cb72"
+        ]
+      }
+    },
+    {
+      "rva": 12878336,
+      "bytes": {
+        "$bytes": [
+          12875264,
+          32,
+          "45c05dbfb46fdd3d398d187aadb9d525411a59a2ae9a65f23564dc8e3d44c1a3"
+        ]
+      }
+    },
+    {
+      "rva": 25500256,
+      "bytes": {
+        "$bytes": [
+          25497184,
+          32,
+          "30d3a96307fe8cb7260190cfad79f90a09afafdf145a4e08281b5f2db4be109e"
+        ]
+      }
+    }
+  ],
+  "ai_economy": {
+    "path": {
+      "$dll": "population_schedule1495_fa70a105d6050614.dll"
+    }
+  }
+}

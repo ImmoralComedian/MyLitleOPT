@@ -1,0 +1,8 @@
+﻿l_english:
+ FRONT_START: "Start · Install.cmd"
+ mlopt_setup_title: "Set up MyLitleOPT"
+ mlopt_setup_heading: "§HSet up MyLitleOPT§!"
+ mlopt_setup_bulletin: "1. Exit Stellaris. In the launcher, open the MyLitleOPT mod menu and choose §YShow in folder§!.\n\n2. Close the launcher and run §YInstall.cmd§!. §YRun it once to upgrade from 90.1§!. Later updates install automatically when starting the game.\n\n3. Once setup says Ready, launch Stellaris through Steam. Look for §G(+MLOPT)§! next to the version."
+ mlopt_setup_workshop_page: "§HOpen MyLitleOPT in the Workshop§!"
+ mlopt_setup_body: "$mlopt_setup_bulletin$"
+ mlopt_setup_ok: "Got it"

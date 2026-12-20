@@ -1,0 +1,33 @@
+namespace = mlopt122_recovery
+country_event = {
+ id = mlopt122_recovery.1 hide_window = yes is_triggered_only = yes
+ immediate = {
+  set_global_flag = mlopt122_economy_disabled
+  remove_global_flag = mlopt122_recovery_complete
+  every_country = { every_owned_colony = {
+   limit = { check_variable = { which = mlopt122_virtual value = 1 } }
+   mlopt122_register = yes
+   mlopt122_normalize = yes
+  } }
+  if = { limit = { NOT = { any_country = { any_owned_colony = { check_variable = { which = mlopt122_virtual value = 1 } } } } }
+   set_global_flag = mlopt122_recovery_complete
+   log = "MyLitleOPT: AI population recovery completed. Save before uninstalling."
+   every_country = { limit = { is_ai = no } country_event = { id = mlopt122_recovery.2 } }
+  } else = {
+   log = "MyLitleOPT: AI population recovery incomplete. Keep the native components installed."
+   every_country = { limit = { is_ai = no } country_event = { id = mlopt122_recovery.3 } }
+  }
+ }
+}
+country_event = {
+ id = mlopt122_recovery.2 title = mlopt122_recovery_title desc = mlopt122_recovery_done
+ picture = GFX_evt_colony_settlement
+ is_triggered_only = yes
+ option = { name = OK }
+}
+country_event = {
+ id = mlopt122_recovery.3 title = mlopt122_recovery_title desc = mlopt122_recovery_failed
+ picture = GFX_evt_colony_settlement
+ is_triggered_only = yes
+ option = { name = OK }
+}

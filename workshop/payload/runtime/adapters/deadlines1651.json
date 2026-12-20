@@ -1,0 +1,152 @@
+{
+  "world": 53844888,
+  "owner": {
+    "$bytes": [
+      8131696,
+      4123,
+      "7e27e40b12fd625d2e9ea3fcf0dd0116c01deca24e7e3d79bd9c71fa3dae963c"
+    ]
+  },
+  "extra": [
+    {
+      "$bytes": [
+        3116736,
+        15322,
+        "7bd0b94cb5471ca13398659b8bc9e279f46a4aad04101f9e8a56ce3903d8108d"
+      ]
+    },
+    {
+      "$bytes": [
+        8466304,
+        3253,
+        "926012ec13b704bbb7acc52a64ec66ea2d8460d8ea54d06f3aa811e8e95ad76e"
+      ]
+    },
+    {
+      "$bytes": [
+        8191648,
+        1220,
+        "14396d2220372811e0ad1911239a837ce31514eb4780db0369711b1836e0b042"
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "rva": 8137505,
+      "bytes": {
+        "$bytes": [
+          8134433,
+          22,
+          "2774b3d5a879b9a637b261eae6fc64eefb710a394f8e719063359203c1893f5b"
+        ]
+      }
+    },
+    {
+      "rva": 8144656,
+      "bytes": {
+        "$bytes": [
+          8141584,
+          2289,
+          "9ca5caa405dec8c3fdfc4ce8eb7dfb7ecb104736cc314a72e15158e539a2e35b"
+        ]
+      }
+    },
+    {
+      "rva": 8146960,
+      "bytes": {
+        "$bytes": [
+          8143888,
+          497,
+          "0953d87660de2a7a28b452f02c616c39823a265ee5436a375e0303979e127100"
+        ]
+      }
+    },
+    {
+      "rva": 3128111,
+      "bytes": {
+        "$bytes": [
+          3125039,
+          15,
+          "704b0890000e3a8652419690d9fa434fc9480dcbc61238990156fc3f18253c33"
+        ]
+      }
+    },
+    {
+      "rva": 1873408,
+      "bytes": {
+        "$bytes": [
+          1870336,
+          3,
+          "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619"
+        ]
+      }
+    }
+  ],
+  "types": [
+    {
+      "slot": 39371120,
+      "target": 1873408
+    }
+  ],
+  "sites": [
+    {
+      "site": 8137511,
+      "before": {
+        "$bytes": [
+          8134439,
+          5,
+          "e9f53f106adc88bc55aed8bf54868f0fb702065c6b01a14bbbba81b72f74f174"
+        ]
+      },
+      "export": "proposals1651"
+    },
+    {
+      "site": 8137522,
+      "before": {
+        "$bytes": [
+          8134450,
+          5,
+          "d392144584b5c84a88d688300d122368d95d0febdc53c7d06041b1ce8848cbc1"
+        ]
+      },
+      "export": "votes1651"
+    }
+  ],
+  "native": {
+    "path": {
+      "$dll": "deadlines1651_0272c676f9abca02.dll"
+    },
+    "dll_sha256": "376139ec94264850f2782be7cc89d4df4ed7d75251306fbf6e9311c9fe35bef9",
+    "source_sha256": "0272c676f9abca02c95725c4c7b78a861e57dff2279aba58d05dd85b690eb6aa",
+    "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "binary": {
+      "exports": [
+        "configure165",
+        "proposals1651",
+        "votes1651"
+      ],
+      "unwind": [
+        "proposals1651",
+        "votes1651"
+      ],
+      "sections": 5,
+      "size": 24576,
+      "imports": []
+    }
+  }
+}

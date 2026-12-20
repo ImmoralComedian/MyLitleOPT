@@ -1,0 +1,8 @@
+﻿l_russian:
+ FRONT_START: "Старт · Install.cmd"
+ mlopt_setup_title: "Установите MyLitleOPT"
+ mlopt_setup_heading: "§HУстановите MyLitleOPT§!"
+ mlopt_setup_bulletin: "1. Закройте игру. В лаунчере откройте меню мода MyLitleOPT и выберите §Y«Показать в папке»§!.\n\n2. Закройте лаунчер и запустите §YInstall.cmd§!. §YДля перехода с 90.1 достаточно одного запуска§!. Следующие обновления установятся при запуске игры.\n\n3. После сообщения «Готово» запустите Stellaris через Steam. Рядом с версией появится §G(+MLOPT)§!."
+ mlopt_setup_workshop_page: "§HОткрыть MyLitleOPT в Workshop§!"
+ mlopt_setup_body: "$mlopt_setup_bulletin$"
+ mlopt_setup_ok: "Понятно"

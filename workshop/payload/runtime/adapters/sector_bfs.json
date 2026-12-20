@@ -1,0 +1,97 @@
+{
+  "sites": [
+    {
+      "rva": 10849163,
+      "target": 10859712,
+      "kind": "strict",
+      "prefix": {
+        "$bytes": [
+          10846091,
+          24,
+          "4623fd81cfaf5f2cc9b88cc3476850b5bdc2acc4aad9f5e1a94643ecb14e0cac"
+        ]
+      }
+    },
+    {
+      "rva": 10850142,
+      "target": 10862176,
+      "kind": "loose",
+      "prefix": {
+        "$bytes": [
+          10847070,
+          24,
+          "7ca62d7c1ba5f685eade8f665ada9c5b24c938f02d5b6ed21b2087a179fd80fe"
+        ]
+      }
+    }
+  ],
+  "enabled": true,
+  "main_tid": 1,
+  "smoke": false,
+  "native": {
+    "path": {
+      "$dll": "sector460_736791fcd7a1852c.dll"
+    },
+    "dll_sha256": "164e7c2c2ab95e566feb1c668922516960bf17b202afec6ec8ef1cb24c195e86",
+    "source_sha256": "736791fcd7a1852cecac4c58a33e4f1560213620dcb5a6d0ea0f373a73c66f87",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "binary": {
+      "exports": {
+        "configure": 4240,
+        "loose": 5424,
+        "metric": 5472,
+        "native_bind": 4112,
+        "solve": 4288,
+        "state_size": 4224,
+        "strict": 5120
+      },
+      "imports": [],
+      "unwind_entries": 4,
+      "image_size": 24576
+    },
+    "compiler_version": "0.15.2",
+    "cleanup": {
+      "owned_pids": [
+        18584
+      ],
+      "remaining_owned_pids": []
+    },
+    "telemetry": false,
+    "sampled_audits": false,
+    "symbols": [
+      "state",
+      "game_state_slot",
+      "system_db_slot",
+      "strict_original",
+      "loose_original",
+      "GetCurrentThreadId"
+    ],
+    "port460": {
+      "exe_sha256": "6b23d65a93d2a96b1544fed649d1f383a23e84dbe31082ee25897ab4cef0971c",
+      "revision": 82
+    },
+    "port461": {
+      "exe_sha256": "9b78ebc26d2a11e08a9d19bd158cae23e3b01797eb96505c775311f375948c8f",
+      "revision": 117
+    },
+    "port462": {
+      "exe_sha256": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
+      "revision": 140
+    }
+  },
+  "source": "/* Independent bounded BFS over the live sector graph. No copied game code.\n   Only two audited synchronous main-thread callsites use this replacement.\n   Scratch is reused, answers and graph pointers are never cached between calls. */\ntypedef unsigned int U32;\ntypedef unsigned short U16;\ntypedef unsigned long long U64;\ntypedef U16 (*DistanceFn)(void *,void *,U16 *,U32 *,void **,U16 *);\n#define N 4096\nextern void *game_state_slot;\nextern void *system_db_slot;\nextern void *strict_original;\nextern void *loose_original;\nextern U32 GetCurrentThreadId(void);\ntypedef struct {\n U32 marks[N]; U16 distances[N],queue[N]; U32 epoch;\n U32 main_tid,enabled,disabled,busy,warmup,stride;\n U64 calls,eligible,fast,compared,mismatches,unsupported,disabled_calls;\n U64 visited,edges,reachable,unreachable,compared_reachable,compared_unreachable;\n U32 first_expected,first_actual,first_source,first_target;\n} State;\nextern State state;\nstatic U32 u32(void *p,U32 o){return *(U32 *)((char *)p+o);}\nstatic void *ptr(void *p,U32 o){return *(void **)((char *)p+o);}\nU32 state_size(void){return sizeof(State);}\nvoid configure(U32 tid,U32 enabled,U32 warmup,U32 stride){state.main_tid=tid;state.enabled=enabled;state.warmup=warmup;state.stride=stride;}\n\n/* -1 means unsupported input: caller must execute the unchanged original. */\nint solve(void *source,void *target,U16 *out,U32 *owner,void **sector,U16 *maximum,U32 allow_empty){\n void *game=game_state_slot,*db=system_db_slot;\n if(!game||!db||!source||!target||!out||!owner||!sector||!maximum)return -1;\n U32 n=(u32(db,0x24)+1u),capacity=u32(db,0x20);\n if(n<1||n>N||capacity<n)return -1;\n void *entries=ptr(db,0x18);if(!entries)return -1;\n U32 start=u32(source,8),goal=u32(target,8);\n /* Generation-bearing IDs and default/sentinel objects stay on original code. */\n if(start>=n||goal>=n||ptr(entries,start*16+8)!=source||ptr(entries,goal*16+8)!=target)return -1;\n U32 wanted_owner=*owner,wanted_sector=*sector?u32(*sector,8):0xffffffffu,limit=*maximum;\n U32 stamp=++state.epoch;\n if(!stamp){for(U32 i=0;i<N;i++)state.marks[i]=0;stamp=++state.epoch;}\n U32 head=0,tail=1;state.queue[0]=(U16)start;state.marks[start]=stamp;state.distances[start]=0;\n while(head<tail){\n  U32 at=state.queue[head++],distance=state.distances[at];state.visited++;\n  if(at==goal)return (int)distance;\n  /* Preserve observed boundary: current depth is checked before expansion. */\n  if(distance>limit)continue;\n  void *node=ptr(entries,at*16+8);\n  if(!node||u32(node,8)!=at)return -1;\n  U32 count=u32(node,0x65c);void *links=ptr(node,0x650);\n  if(count>256||(count&&!links))return -1;\n  for(U32 k=0;k<count;k++){\n   U32 ref=u32(links,k*0x20+8);state.edges++;\n   /* The original indexes its temporary nodes by signed low 16 bits. */\n   int small=(short)(ref&65535u);if(small<0||(U32)small>=n)continue;\n   if(ref>=n)return -1;\n   if(state.marks[ref]==stamp)continue;\n   void *next=ptr(entries,ref*16+8);\n   if(!next||u32(next,8)!=ref)return -1;\n   state.marks[ref]=stamp;\n   if(u32(next,0x1598)!=wanted_owner)continue;\n   U32 membership=u32(next,0x644);\n   if(membership!=wanted_sector&&!(allow_empty&&membership==0xffffffffu))continue;\n   if(tail>=N)return -1;\n   state.distances[ref]=(U16)(distance+1);state.queue[tail++]=(U16)ref;\n  }\n }\n return 65535;\n}\n\nstatic U16 run(U32 allow,void *source,void *target,U16 *out,U32 *owner,void **sector,U16 *maximum){\n DistanceFn original=(DistanceFn)(allow?loose_original:strict_original);\n if(GetCurrentThreadId()!=state.main_tid||state.busy)return original(source,target,out,owner,sector,maximum);\n state.calls++;\n if(!state.enabled||state.disabled){state.disabled_calls++;return original(source,target,out,owner,sector,maximum);}\n state.busy=1;int value=solve(source,target,out,owner,sector,maximum,allow);state.busy=0;\n if(value<0){state.unsupported++;return original(source,target,out,owner,sector,maximum);}\n state.eligible++;\n if(value==65535)state.unreachable++;else state.reachable++;\n if(state.compared<state.warmup||(state.stride&&state.eligible%state.stride==0)){\n  U16 before=*out,result=original(source,target,out,owner,sector,maximum);state.compared++;\n  if(result==65535)state.compared_unreachable++;else state.compared_reachable++;\n  if(result!=(U16)value||(result==65535?*out!=65535:*out!=before)){\n   if(!state.mismatches){state.first_expected=result;state.first_actual=(U32)value;state.first_source=u32(source,8);state.first_target=u32(target,8);}\n   state.mismatches++;state.disabled=1;\n  }\n  return result;\n }\n state.fast++;\n if(value==65535)*out=65535;\n return (U16)value;\n}\nU16 strict(void *a,void *b,U16 *o,U32 *c,void **s,U16 *m){return run(0,a,b,o,c,s,m);}\nU16 loose(void *a,void *b,U16 *o,U32 *c,void **s,U16 *m){return run(1,a,b,o,c,s,m);}\ndouble metric(U32 i){\n /* TCC's unsigned-64 to double helper is not linked by CModule. Counts are bounded well below 2^63. */\n switch(i){case 0:return (double)(long long)state.calls;case 1:return (double)(long long)state.eligible;case 2:return (double)(long long)state.fast;\n case 3:return (double)(long long)state.compared;case 4:return (double)(long long)state.mismatches;case 5:return (double)(long long)state.unsupported;\n case 6:return (double)(long long)state.disabled_calls;case 7:return (double)(long long)state.visited;case 8:return (double)(long long)state.edges;\n case 9:return (double)(long long)state.reachable;case 10:return (double)(long long)state.unreachable;case 11:return (double)(long long)state.compared_reachable;\n case 12:return (double)(long long)state.compared_unreachable;case 13:return state.disabled;case 14:return state.first_expected;\n case 15:return state.first_actual;case 16:return state.first_source;case 17:return state.first_target;}\n return 0;\n}\n"
+}

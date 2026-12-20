@@ -1,0 +1,217 @@
+{
+  "deadline": {
+    "gate": {
+      "kind": "edict_deadline",
+      "site": 8135721,
+      "before": [
+        65,
+        139,
+        246,
+        68,
+        139,
+        175,
+        196,
+        44,
+        0,
+        0
+      ],
+      "continuation": 8135731,
+      "skip": 8136776,
+      "primary": [
+        8134768,
+        8138891,
+        42224604
+      ],
+      "frame": {
+        "$bytes": [
+          42218460,
+          28,
+          "6527e48a928f12ce81f3035cf7c495f08adc0c9c47161c37059b10878d65e8e6"
+        ]
+      }
+    },
+    "guards": [
+      {
+        "rva": 8135680,
+        "bytes": {
+          "$bytes": [
+            8132608,
+            584,
+            "a75e48e7dca198615601977bd6cf069f99835237ce5beab050e41b1ba2561a58"
+          ]
+        }
+      },
+      {
+        "rva": 8136301,
+        "bytes": {
+          "$bytes": [
+            8133229,
+            544,
+            "ceea246bbf233a50892d333c4342e3e24812d296598170827094c1d1b080320c"
+          ]
+        }
+      },
+      {
+        "rva": 42224604,
+        "bytes": {
+          "$bytes": [
+            42218460,
+            28,
+            "6527e48a928f12ce81f3035cf7c495f08adc0c9c47161c37059b10878d65e8e6"
+          ]
+        }
+      }
+    ]
+  },
+  "world": 53844888,
+  "enabled": true,
+  "phases": [
+    "monthly_policy",
+    "monthly_edicts"
+  ],
+  "guards": [
+    {
+      "rva": 8131965,
+      "bytes": {
+        "$bytes": [
+          8128893,
+          32,
+          "32ce330d3b36e9420c397507f6f8525d34bdeb53d51d2c2736c19c2582e529a3"
+        ]
+      }
+    },
+    {
+      "rva": 8421728,
+      "bytes": {
+        "$bytes": [
+          8418656,
+          32,
+          "0ac76c3fcd430d2d7fcce160cc4870ec071cc30b4c032c7148f9a9b125a902da"
+        ]
+      }
+    },
+    {
+      "rva": 8422464,
+      "bytes": {
+        "$bytes": [
+          8419392,
+          32,
+          "fed6ce567c5079b164944c86839d3e30e854739f4438abc17bcee823e14addae"
+        ]
+      }
+    },
+    {
+      "rva": 8135699,
+      "bytes": {
+        "$bytes": [
+          6582254,
+          22,
+          "da12c9c5980a1c00e21b1a30270e46da7962eb126eae40b1a863747badb05c27"
+        ]
+      }
+    },
+    {
+      "rva": 8135769,
+      "bytes": {
+        "$bytes": [
+          8132697,
+          32,
+          "78d6fb2f04b233a8806e444bc710df883c7093ba6bc2ec46f0d557cb5abf67e3"
+        ]
+      }
+    },
+    {
+      "rva": 5127120,
+      "bytes": {
+        "$bytes": [
+          1567568,
+          32,
+          "3e5c5fd68876cf7b36dd99a62713250629ba9e1b8b5a448bd0e24d2cb34900f9"
+        ]
+      }
+    },
+    {
+      "rva": 5126704,
+      "bytes": {
+        "$bytes": [
+          4754176,
+          32,
+          "c7aba1c6850e5265e367cc0b7a4c9725c2acc16d9311ab22c62c233e156b2484"
+        ]
+      }
+    },
+    {
+      "rva": 5127616,
+      "bytes": {
+        "$bytes": [
+          5124544,
+          32,
+          "d2a7b2df942522499b37edc645dee08632e96390ecd36f9fb3945b225884282d"
+        ]
+      }
+    },
+    {
+      "rva": 16532224,
+      "bytes": {
+        "$bytes": [
+          16529152,
+          173,
+          "2e91c882eb8edc5cc7221003b176b42ad38aa798bd050eb4758f549eaab38a79"
+        ]
+      }
+    }
+  ],
+  "sites": [
+    {
+      "site": 8131974,
+      "target": 8421728,
+      "kind": "policy",
+      "before": [
+        232,
+        213,
+        107,
+        4,
+        0
+      ]
+    },
+    {
+      "site": 8136264,
+      "target": 5127120,
+      "kind": "edict",
+      "before": [
+        232,
+        131,
+        21,
+        210,
+        255
+      ],
+      "daily_disabled": false
+    },
+    {
+      "site": 8136280,
+      "target": 5126704,
+      "kind": "edict",
+      "before": [
+        232,
+        211,
+        19,
+        210,
+        255
+      ],
+      "daily_disabled": true
+    },
+    {
+      "site": 8136296,
+      "target": 5127616,
+      "kind": "edict",
+      "before": [
+        232,
+        83,
+        23,
+        210,
+        255
+      ],
+      "daily_disabled": false
+    }
+  ]
+}

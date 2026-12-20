@@ -1,0 +1,180 @@
+{
+  "native": {
+    "path": {
+      "$dll": "population_quarter462_863c45a7271abeff.dll"
+    },
+    "source_sha256": "863c45a7271abeff40e738396a73449bdfe547867a8ec79299b84b1aa3799c81",
+    "dll_sha256": "0edbeb236d9a202386a6c260deec24d3f8dfff4f29e649c2108693f09d61f4c3",
+    "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "exports": {
+      "configure": 4096,
+      "job_bonus": 4512,
+      "reuse_population": 4144
+    },
+    "telemetry": false,
+    "result_cache": false,
+    "cleanup": {
+      "remaining_owned_pids": []
+    },
+    "port454": true,
+    "source_revision": 47,
+    "binary": {
+      "exports": {
+        "configure": 4096,
+        "job_bonus": 4512,
+        "reuse_population": 4144
+      },
+      "imports": [],
+      "image_size": 3170304,
+      "unwind_entries": 2
+    },
+    "port460": {
+      "exe_sha256": "6b23d65a93d2a96b1544fed649d1f383a23e84dbe31082ee25897ab4cef0971c",
+      "revision": 82
+    },
+    "port461": {
+      "exe_sha256": "9b78ebc26d2a11e08a9d19bd158cae23e3b01797eb96505c775311f375948c8f",
+      "revision": 117
+    },
+    "port462": {
+      "exe_sha256": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
+      "revision": 140
+    }
+  },
+  "world": 53844888,
+  "sites": [
+    {
+      "site": 7586392,
+      "before": [
+        15,
+        87,
+        192,
+        15,
+        17,
+        68,
+        36,
+        88
+      ],
+      "kind": "quarter"
+    },
+    {
+      "site": 9546042,
+      "before": {
+        "$bytes": [
+          9542970,
+          26,
+          "85c155b773fec5c20d1d857aaad42b6bcdaf24e746c9bd9e5cb0ed0727b528b5"
+        ]
+      },
+      "kind": "weight"
+    },
+    {
+      "site": 7583341,
+      "before": {
+        "$bytes": [
+          7580269,
+          14,
+          "2ea8c2b5244bb155ceb9e15e180923112a66d4ecae947c485555f8113507693e"
+        ]
+      },
+      "kind": "faction"
+    }
+  ],
+  "unwind": [
+    1,
+    0,
+    11,
+    0,
+    0,
+    52,
+    43,
+    0,
+    0,
+    1,
+    34,
+    0,
+    0,
+    240,
+    0,
+    224,
+    0,
+    208,
+    0,
+    192,
+    0,
+    112,
+    0,
+    96,
+    0,
+    80,
+    0,
+    0
+  ],
+  "guards": [
+    {
+      "rva": 7586112,
+      "bytes": {
+        "$bytes": [
+          7583040,
+          1253,
+          "430dd46c9cb282d8030881404af1c4c1eca6162453a7bf95968da0ba3370a549"
+        ]
+      }
+    },
+    {
+      "rva": 9545584,
+      "bytes": {
+        "$bytes": [
+          9542512,
+          1087,
+          "6dd23fab75b29262466194b0afa445ff79a5187137dc2f6840961f700e1a936b"
+        ]
+      }
+    },
+    {
+      "rva": 9546944,
+      "bytes": {
+        "$bytes": [
+          9543872,
+          1524,
+          "bda3d055ce2b9284a03ba785c3bf4ffd2d35310de06dabf970c207de597f0622"
+        ]
+      }
+    },
+    {
+      "rva": 9548480,
+      "bytes": {
+        "$bytes": [
+          9545408,
+          293,
+          "11f0a5bfc12d240d16f26c3011a017cac675f25a15b196120e16e8ac5b21e621"
+        ]
+      }
+    },
+    {
+      "rva": 7583319,
+      "bytes": {
+        "$bytes": [
+          7580247,
+          58,
+          "431dc1146068ce09f3372e0096e73dbc4c7e098302d027bed43ed1fef597e64e"
+        ]
+      }
+    }
+  ]
+}

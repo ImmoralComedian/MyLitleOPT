@@ -1,0 +1,143 @@
+{
+  "world": 53844888,
+  "owner": {
+    "$bytes": [
+      14159024,
+      1566,
+      "29d8822726f90bf47ffa390acb4537c4033fb27ec8098ca2ae0348236da54d34"
+    ]
+  },
+  "extra": [
+    {
+      "$bytes": [
+        14148944,
+        790,
+        "7b910a922e97b8435f5cd26e8f4420d9fd016a236d07b3f068be814a89e9b403"
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "rva": 14152441,
+      "bytes": {
+        "$bytes": [
+          14149369,
+          11,
+          "a1c05f2134636d2961cc81969a1ef025a78c6024c609faf2a5da1b74c14d9d47"
+        ]
+      }
+    },
+    {
+      "rva": 14162096,
+      "bytes": {
+        "$bytes": [
+          14159024,
+          1566,
+          "29d8822726f90bf47ffa390acb4537c4033fb27ec8098ca2ae0348236da54d34"
+        ]
+      }
+    },
+    {
+      "rva": 14163664,
+      "bytes": {
+        "$bytes": [
+          14160592,
+          2911,
+          "bf66befec7d5929111687fc8c9cedc5d56e5aab42f185098f95c57f362b3e186"
+        ]
+      }
+    },
+    {
+      "rva": 14205904,
+      "bytes": {
+        "$bytes": [
+          14202832,
+          47,
+          "ac15b4134a615eb7a95d926227a95c3eb308fb458f4915c1029cb1a1dcb99492"
+        ]
+      }
+    },
+    {
+      "rva": 1873408,
+      "bytes": {
+        "$bytes": [
+          1870336,
+          3,
+          "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619"
+        ]
+      }
+    },
+    {
+      "rva": 14265552,
+      "bytes": {
+        "$bytes": [
+          14262480,
+          8,
+          "61351b72a99f4a106a0075ee5c293e174e102142cc169de5412f8433dd1f593a"
+        ]
+      }
+    }
+  ],
+  "types": [
+    {
+      "slot": 39371120,
+      "target": 1873408
+    },
+    {
+      "slot": 39600816,
+      "target": 1873408
+    },
+    {
+      "slot": 39600848,
+      "target": 14265552
+    }
+  ],
+  "sites": [
+    {
+      "site": 14162411,
+      "before": {
+        "$bytes": [
+          14159339,
+          5,
+          "d2e787f718cecc9fdf81b96a73d99dc5c4348e19d929fb151a41b9f8ed2f44cc"
+        ]
+      },
+      "export": "arrival165"
+    }
+  ],
+  "native": {
+    "path": {
+      "$dll": "arrival165_934c45096b5f1a93.dll"
+    },
+    "dll_sha256": "349cc8a589f7860174a80c797fa79df1587ae631c68c24642c9479a7848e4946",
+    "source_sha256": "934c45096b5f1a9307adc5277bdcfcf66ba51094430b22112fc1fe007c6f0f74",
+    "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "binary": {
+      "exports": [
+        "arrival165",
+        "configure165"
+      ],
+      "unwind": [
+        "arrival165"
+      ],
+      "sections": 5,
+      "size": 24576,
+      "imports": []
+    }
+  }
+}

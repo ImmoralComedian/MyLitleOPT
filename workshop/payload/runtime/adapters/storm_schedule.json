@@ -1,0 +1,447 @@
+{
+  "world": 53844888,
+  "sites": [
+    {
+      "site": 3134898,
+      "target": 16142448,
+      "export": "influence_manager",
+      "before": [
+        232,
+        185,
+        122,
+        198,
+        0
+      ],
+      "opcode": 232
+    },
+    {
+      "site": 3134917,
+      "target": 16002224,
+      "export": "daily_manager",
+      "before": [
+        232,
+        230,
+        86,
+        196,
+        0
+      ],
+      "opcode": 232
+    },
+    {
+      "site": 16002722,
+      "target": 16003088,
+      "export": "overlap_update",
+      "before": [
+        232,
+        105,
+        1,
+        0,
+        0
+      ],
+      "opcode": 232
+    },
+    {
+      "site": 15510582,
+      "target": 7767632,
+      "export": "radius_query",
+      "before": [
+        232,
+        21,
+        218,
+        137,
+        255
+      ],
+      "opcode": 232
+    },
+    {
+      "site": 16249247,
+      "target": 16249632,
+      "export": "path_next",
+      "before": [
+        232,
+        124,
+        1,
+        0,
+        0
+      ],
+      "opcode": 232
+    },
+    {
+      "site": 16249326,
+      "target": 16249632,
+      "export": "path_next",
+      "before": [
+        232,
+        45,
+        1,
+        0,
+        0
+      ],
+      "opcode": 232
+    },
+    {
+      "site": 15502366,
+      "target": 12302528,
+      "export": "warning_distance",
+      "before": [
+        232,
+        157,
+        44,
+        207,
+        255
+      ],
+      "opcode": 232
+    },
+    {
+      "site": 15504130,
+      "target": 15506272,
+      "export": "forecast",
+      "before": [
+        232,
+        89,
+        8,
+        0,
+        0
+      ],
+      "opcode": 232
+    },
+    {
+      "site": 16002705,
+      "target": 15501200,
+      "export": "storm_day",
+      "before": [
+        232,
+        250,
+        88,
+        248,
+        255
+      ],
+      "opcode": 232
+    },
+    {
+      "site": 15490033,
+      "target": 15495824,
+      "export": "step_duration",
+      "before": [
+        232,
+        154,
+        22,
+        0,
+        0
+      ],
+      "opcode": 232
+    },
+    {
+      "site": 15499941,
+      "target": 15495824,
+      "export": "step_duration",
+      "before": [
+        232,
+        230,
+        239,
+        255,
+        255
+      ],
+      "opcode": 232
+    },
+    {
+      "site": 15490962,
+      "target": 15495824,
+      "export": "step_duration",
+      "before": [
+        233,
+        249,
+        18,
+        0,
+        0
+      ],
+      "opcode": 233
+    },
+    {
+      "site": 15492604,
+      "target": 15495824,
+      "export": "step_duration",
+      "before": [
+        233,
+        143,
+        12,
+        0,
+        0
+      ],
+      "opcode": 233
+    },
+    {
+      "site": 15505700,
+      "target": 15492624,
+      "export": "route_duration",
+      "before": [
+        232,
+        231,
+        204,
+        255,
+        255
+      ],
+      "opcode": 232
+    },
+    {
+      "site": 15491933,
+      "target": 15492624,
+      "export": "route_duration",
+      "before": [
+        232,
+        174,
+        2,
+        0,
+        0
+      ],
+      "opcode": 232
+    }
+  ],
+  "native": {
+    "path": {
+      "$dll": "storm_schedule462_c4ad706d56bd5918.dll"
+    },
+    "source_sha256": "c4ad706d56bd5918c056d8034a197b54c18895ffe484a6cc9621f7d2fedbc37c",
+    "dll_sha256": "66c0d9956ab251949f6d51cb233d50fa9cc487085ae1ba96f750c975957520b3",
+    "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "exports": {
+      "configure": 4096,
+      "daily_manager": 6608,
+      "forecast": 9104,
+      "influence_manager": 4288,
+      "overlap_update": 7184,
+      "path_next": 9152,
+      "radius_query": 7600,
+      "route_duration": 4224,
+      "step_duration": 4144,
+      "storm_day": 4656,
+      "warning_distance": 8608
+    },
+    "telemetry": false,
+    "image_size": 77824,
+    "cleanup": {
+      "remaining_owned_pids": []
+    },
+    "port454": true,
+    "source_revision": 114,
+    "binary": {
+      "exports": {
+        "configure": 4096,
+        "daily_manager": 6608,
+        "forecast": 9104,
+        "influence_manager": 4288,
+        "overlap_update": 7184,
+        "path_next": 9152,
+        "radius_query": 7600,
+        "route_duration": 4224,
+        "step_duration": 4144,
+        "storm_day": 4656,
+        "warning_distance": 8608
+      },
+      "imports": [],
+      "image_size": 77824,
+      "unwind_entries": 10
+    },
+    "port460": {
+      "exe_sha256": "6b23d65a93d2a96b1544fed649d1f383a23e84dbe31082ee25897ab4cef0971c",
+      "revision": 82
+    },
+    "storm_interval_days": 360,
+    "daily_motion": true,
+    "port461": {
+      "exe_sha256": "9b78ebc26d2a11e08a9d19bd158cae23e3b01797eb96505c775311f375948c8f",
+      "revision": 117
+    },
+    "port462": {
+      "exe_sha256": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
+      "revision": 140
+    }
+  },
+  "guards": [
+    {
+      "rva": 16142448,
+      "bytes": {
+        "$bytes": [
+          16139376,
+          24,
+          "e958e7d7c84326222520375166f561ca776041a34f39d7ed9781017ac1c9150f"
+        ]
+      }
+    },
+    {
+      "rva": 16002224,
+      "bytes": {
+        "$bytes": [
+          15999152,
+          24,
+          "535264fd2204f57ef61aeea297afcb4042b37db4fdc6bc4142f760a4c53f5b88"
+        ]
+      }
+    },
+    {
+      "rva": 16003088,
+      "bytes": {
+        "$bytes": [
+          16000016,
+          24,
+          "c5532004e76e06d56461f266192fe372f7b66cd74fbd936cbebf25af618bc241"
+        ]
+      }
+    },
+    {
+      "rva": 7767632,
+      "bytes": {
+        "$bytes": [
+          7764560,
+          24,
+          "2bb72257d69cd8f5c2bae475e5a8ad9e60595462370578e4c4fc5af8930d98f2"
+        ]
+      }
+    },
+    {
+      "rva": 16249632,
+      "bytes": {
+        "$bytes": [
+          16246560,
+          24,
+          "4180e1477616b8925ab4cc751c67736c2fa52f8a97fac55dbb2bc54f9031cbe1"
+        ]
+      }
+    },
+    {
+      "rva": 12302528,
+      "bytes": {
+        "$bytes": [
+          12299456,
+          24,
+          "6ff25caddcc8bd203f9c299d8ca37d935537c023bf03342b8da2e6b49cb4b9f7"
+        ]
+      }
+    },
+    {
+      "rva": 15506272,
+      "bytes": {
+        "$bytes": [
+          15503200,
+          24,
+          "150eca930f116000ee6bf6a7e63ee2bfdabb0d30a59d3f9f422898c9c405464c"
+        ]
+      }
+    },
+    {
+      "rva": 15490752,
+      "bytes": {
+        "$bytes": [
+          15487680,
+          24,
+          "1ae978e0a70da61c8f4f9da6671af0e94751daf4e011b2b39ce2359656b1a7ba"
+        ]
+      }
+    },
+    {
+      "rva": 15496560,
+      "bytes": {
+        "$bytes": [
+          15493488,
+          24,
+          "a5d81ddff7f532cb986241b80b3c8be2a54724c5f9d2f64e1bbd0c09730a6ad4"
+        ]
+      }
+    },
+    {
+      "rva": 15495824,
+      "bytes": {
+        "$bytes": [
+          15492752,
+          24,
+          "b7c5af9df65b459c275a40598b60fd672d94b2b76205a5e6aa9bd7718463365c"
+        ]
+      }
+    },
+    {
+      "rva": 15492624,
+      "bytes": {
+        "$bytes": [
+          15489552,
+          24,
+          "b84216b8924548f0b0046b2d7dc3845185779489ce6ad54b84fb55f034003892"
+        ]
+      }
+    },
+    {
+      "rva": 15501200,
+      "bytes": {
+        "$bytes": [
+          15498128,
+          24,
+          "90b38378e73775684786208d398f69b76d426eade10f3c3a5191f2900949a4fa"
+        ]
+      }
+    },
+    {
+      "rva": 3395856,
+      "bytes": {
+        "$bytes": [
+          2715200,
+          24,
+          "841638bbaede59c13a4d77a4958c67afc31fd37eca6d3274e2290390ba7300f8"
+        ]
+      }
+    },
+    {
+      "rva": 7769696,
+      "bytes": {
+        "$bytes": [
+          1873472,
+          24,
+          "a85378b0ddd1c3806b965d1c37e1a50cd5d4da17f5df968143485ca2de0e7997"
+        ]
+      }
+    },
+    {
+      "rva": 7766320,
+      "bytes": {
+        "$bytes": [
+          7763248,
+          24,
+          "ed0832554bd801e32b80c53d9396b8fc51f48b784e72cfa2429598cc27a35405"
+        ]
+      }
+    },
+    {
+      "rva": 7768448,
+      "bytes": {
+        "$bytes": [
+          2941024,
+          24,
+          "6df2496f3061c1a550d222ff1364ecb253f81a0ff903924bf9ac86d9b7d7c37a"
+        ]
+      }
+    },
+    {
+      "rva": 11860992,
+      "bytes": {
+        "$bytes": [
+          11857920,
+          24,
+          "067f6e7d60394c6f9a72bdc030017f5bedf6a0470d0915223a69b8bddf1b5937"
+        ]
+      }
+    }
+  ]
+}

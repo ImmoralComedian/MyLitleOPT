@@ -1,0 +1,324 @@
+{
+  "sites": [
+    {
+      "site": 8538549,
+      "target": 8551456,
+      "export": "cached_branch",
+      "before": [
+        232,
+        102,
+        50,
+        0,
+        0
+      ],
+      "guard_rva": 8538546,
+      "guard": {
+        "$bytes": [
+          8535474,
+          16,
+          "61dc8d7170ad95f1961ef9a7f3f8773e73cac1d8138ca96f7cc5bbf4bf37b0dd"
+        ]
+      }
+    },
+    {
+      "site": 8132004,
+      "target": 8537920,
+      "export": "periodic_country",
+      "before": [
+        232,
+        151,
+        49,
+        6,
+        0
+      ],
+      "guard_rva": 8132001,
+      "guard": {
+        "$bytes": [
+          8128929,
+          16,
+          "c6ae23c6f5c236024fb29cddc88738f0a8e41804a7f1f029d4d4f40490c03fab"
+        ]
+      }
+    },
+    {
+      "site": 8561221,
+      "target": 8777632,
+      "export": "static_selector",
+      "before": [
+        232,
+        86,
+        77,
+        3,
+        0
+      ],
+      "guard_rva": 8561218,
+      "guard": {
+        "$bytes": [
+          8558146,
+          16,
+          "acc1fe70c6d44c67d788f53361a61aa2c97a543b0bc2c5c663bc5ed9a99d706b"
+        ]
+      }
+    },
+    {
+      "site": 8561279,
+      "target": 8777632,
+      "export": "static_selector",
+      "before": [
+        232,
+        28,
+        77,
+        3,
+        0
+      ],
+      "guard_rva": 8561276,
+      "guard": {
+        "$bytes": [
+          8558204,
+          16,
+          "a12d93f6d9f4b173a2f8b390b6af9b81269fc1c22624fb8d19fd74dc5dc203c3"
+        ]
+      }
+    },
+    {
+      "site": 8561313,
+      "target": 8777632,
+      "export": "static_selector",
+      "before": [
+        232,
+        250,
+        76,
+        3,
+        0
+      ],
+      "guard_rva": 8561310,
+      "guard": {
+        "$bytes": [
+          8558238,
+          16,
+          "c1b7a067d43df66b1798d3119f6fe0506d95306bbcb9257b570f97c9edaed8a1"
+        ]
+      }
+    },
+    {
+      "site": 8531730,
+      "target": 5335760,
+      "export": "static_tradition",
+      "before": [
+        232,
+        185,
+        59,
+        207,
+        255
+      ],
+      "guard_rva": 8531727,
+      "guard": {
+        "$bytes": [
+          8528655,
+          16,
+          "24b175887ea754828f22f44c444cd67f361a7f73b2294459e56695add141e337"
+        ]
+      }
+    }
+  ],
+  "native": {
+    "path": {
+      "$dll": "modifiers147_4f97e7ec09365dd4.dll"
+    },
+    "dll_sha256": "152a798555f5527a8e4f7196525120d927c2ec78f8b8a3b36550303c52b8bf19",
+    "source_sha256": "4f97e7ec09365dd4af29587d1b0cd21073949ad5b6c387c6fb9fa28b4d250ee0",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "binary": {
+      "exports": {
+        "cached_branch": 4112,
+        "configure": 5088,
+        "configure_selector": 5472,
+        "configure_tradition": 5904,
+        "is_disabled": 5568,
+        "metric": 5552,
+        "periodic_country": 4976,
+        "selector_is_disabled": 5536,
+        "state_bytes": 5584,
+        "static_selector": 5360,
+        "static_tradition": 5744,
+        "tradition_apply_probe": 5600,
+        "tradition_conditions_probe": 5664,
+        "tradition_is_disabled": 6016
+      },
+      "imports": [],
+      "image_size": 2129920,
+      "unwind_entries": 8
+    },
+    "compiler_version": "0.15.2",
+    "cleanup": {
+      "remaining_owned_pids": []
+    },
+    "telemetry": false,
+    "sampled_audits": false,
+    "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+    "port454": true,
+    "source_revision": 147,
+    "port460": {
+      "exe_sha256": "6b23d65a93d2a96b1544fed649d1f383a23e84dbe31082ee25897ab4cef0971c",
+      "revision": 82
+    },
+    "exports": {
+      "cached_branch": 4112,
+      "configure": 5088,
+      "configure_selector": 5472,
+      "configure_tradition": 5904,
+      "is_disabled": 5568,
+      "metric": 5552,
+      "periodic_country": 4976,
+      "selector_is_disabled": 5536,
+      "state_bytes": 5584,
+      "static_selector": 5360,
+      "static_tradition": 5744,
+      "tradition_apply_probe": 5600,
+      "tradition_conditions_probe": 5664,
+      "tradition_is_disabled": 6016
+    },
+    "port461": {
+      "exe_sha256": "9b78ebc26d2a11e08a9d19bd158cae23e3b01797eb96505c775311f375948c8f",
+      "revision": 117
+    },
+    "port462": {
+      "exe_sha256": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
+      "revision": 147
+    }
+  },
+  "audit_stride": 257,
+  "periodic_leaf": {
+    "rva": 4976,
+    "bytes": [
+      72,
+      139,
+      5,
+      201,
+      44,
+      0,
+      0,
+      72,
+      139,
+      0,
+      131,
+      61,
+      131,
+      44,
+      0,
+      0,
+      0,
+      15,
+      148,
+      194,
+      72,
+      133,
+      192,
+      65,
+      15,
+      148,
+      192,
+      65,
+      8,
+      208,
+      117,
+      37,
+      128,
+      184,
+      160,
+      0,
+      0,
+      0,
+      1,
+      117,
+      28,
+      72,
+      139,
+      21,
+      224,
+      76,
+      32,
+      0,
+      139,
+      18,
+      131,
+      250,
+      90,
+      116,
+      5,
+      131,
+      250,
+      5,
+      117,
+      9,
+      128,
+      185,
+      232,
+      22,
+      0,
+      0,
+      0,
+      116,
+      7,
+      72,
+      255,
+      37,
+      204,
+      76,
+      32,
+      0,
+      139,
+      81,
+      32,
+      3,
+      144,
+      196,
+      0,
+      0,
+      0,
+      105,
+      194,
+      165,
+      79,
+      250,
+      164,
+      209,
+      200,
+      61,
+      130,
+      45,
+      216,
+      2,
+      118,
+      225,
+      49,
+      192,
+      195,
+      102,
+      15,
+      31,
+      132,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "verified": true
+  },
+  "mode": "all"
+}

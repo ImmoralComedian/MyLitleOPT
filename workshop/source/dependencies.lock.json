@@ -1,0 +1,20 @@
+[
+  {
+    "name": "CPython",
+    "version": "3.14.5",
+    "url": "https://www.python.org/ftp/python/3.14.5/python-3.14.5-embed-amd64.zip",
+    "sha256": "ba6bd811c4eedb19195cf275770ef127e893d63701e24152606e2cb76f6d876a"
+  },
+  {
+    "name": "frida",
+    "version": "17.24.3",
+    "url": "https://files.pythonhosted.org/packages/25/27/c7a6174982ccb0416d319374eacbc3a4ee9ed1f8864af97863199744a409/frida-17.24.3-cp37-abi3-win_amd64.whl",
+    "sha256": "61f5a53b146e0e7755d6c2bfa5405e14fe2373818ae5d98105c4eeca3face7d1"
+  },
+  {
+    "name": "pefile",
+    "version": "2024.8.26",
+    "url": "https://files.pythonhosted.org/packages/54/16/12b82f791c7f50ddec566873d5bdd245baa1491bac11d15ffb98aecc8f8b/pefile-2024.8.26-py3-none-any.whl",
+    "sha256": "76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f"
+  }
+]

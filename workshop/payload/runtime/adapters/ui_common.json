@@ -1,0 +1,665 @@
+{
+  "input_leaves": [
+    1517216,
+    1500336,
+    31314768
+  ],
+  "visual": {
+    "entries": [
+      {
+        "rva": 3996560,
+        "export": "visual_frame"
+      }
+    ],
+    "sites": [
+      {
+        "rva": 18419056,
+        "before": [
+          232,
+          219,
+          157,
+          94,
+          0
+        ],
+        "export": "visual_map",
+        "kind": "visual_map"
+      }
+    ],
+    "guards": [
+      {
+        "rva": 3996560,
+        "bytes": {
+          "$bytes": [
+            3993488,
+            4717,
+            "6e41afcba72526e7f8ba652730582690fb14322b72204e88d2c8b269b5b9284d"
+          ]
+        }
+      },
+      {
+        "rva": 10727744,
+        "bytes": {
+          "$bytes": [
+            10724672,
+            1390,
+            "85376407dcb72e026062716be089fd6cf78e313b7c9c42df598a5cfb9ce8a62b"
+          ]
+        }
+      },
+      {
+        "rva": 10729139,
+        "bytes": [
+          72,
+          141,
+          142,
+          152,
+          5,
+          0,
+          0
+        ]
+      },
+      {
+        "rva": 10729151,
+        "bytes": {
+          "$bytes": [
+            10726079,
+            323,
+            "a2eb866417e35289f12dbf16d9f330795ca43b1aabd96cb41bfc15ab35db27ef"
+          ]
+        }
+      },
+      {
+        "rva": 18419040,
+        "bytes": {
+          "$bytes": [
+            18415968,
+            128,
+            "6d16dc40915091305d729ecdceb009c4a33c12f9b293264d0681ef58109fe41b"
+          ]
+        }
+      },
+      {
+        "rva": 4001280,
+        "bytes": {
+          "$bytes": [
+            3998208,
+            338,
+            "aaed8284dd357764eb3cda397eb048c6c7d3c42f8930e526e1cb9dad16c2b9ae"
+          ]
+        }
+      },
+      {
+        "rva": 10766704,
+        "bytes": {
+          "$bytes": [
+            10763632,
+            138,
+            "bbcd01924ae8ef01f5200c638b07a2aaacfe5fe28825e0340c8e86986739b6c1"
+          ]
+        }
+      }
+    ],
+    "compatible": [
+      {
+        "rva": 10729134,
+        "original": [
+          232,
+          221,
+          58,
+          208,
+          0
+        ],
+        "patched": [
+          144,
+          144,
+          144,
+          144,
+          144
+        ]
+      },
+      {
+        "rva": 10729146,
+        "original": [
+          232,
+          65,
+          49,
+          124,
+          0
+        ],
+        "patched": [
+          144,
+          144,
+          144,
+          144,
+          144
+        ]
+      }
+    ],
+    "manager": 59025408,
+    "world": 53844888,
+    "globals": [
+      53847000,
+      53846992,
+      53844888,
+      54112064
+    ],
+    "map": 24619856,
+    "render": 10727744,
+    "due": 10766704,
+    "hz": 30,
+    "map_enabled": 1
+  },
+  "native": {
+    "path": {
+      "$dll": "common135_e444717b40be30d0.dll"
+    },
+    "source_sha256": "e444717b40be30d0292871aa919a4ad6fc6135d788106273552154a5f325909f",
+    "dll_sha256": "a28242de4a19f1bf5bdd8958bfdd004354540ffb6db17f856ffc54e241af18a8",
+    "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "exports": {
+      "configure": 4112,
+      "draw_list": 4224,
+      "hit_list": 4816,
+      "input_configure135": 10992,
+      "input_configure94": 5024,
+      "input_handlers": 5120,
+      "input_mode135": 11152,
+      "input_stats135": 20912,
+      "overlay_configure120": 10208,
+      "overlay_fleets120": 10816,
+      "overlay_prepare120": 10400,
+      "overlay_resources120": 10512,
+      "visual_configure": 7616,
+      "visual_frame": 7984,
+      "visual_map": 9088,
+      "visual_render": 10192,
+      "visual_service_due": 9072
+    },
+    "telemetry": "local admission counters only; no IO",
+    "persistent_object_cache": false,
+    "installed": false,
+    "cleanup": {
+      "owned_pids": [
+        21876
+      ],
+      "remaining_owned_pids": []
+    },
+    "binary": {
+      "exports": {
+        "configure": 4112,
+        "draw_list": 4224,
+        "hit_list": 4816,
+        "input_configure135": 10992,
+        "input_configure94": 5024,
+        "input_handlers": 5120,
+        "input_mode135": 11152,
+        "input_stats135": 20912,
+        "overlay_configure120": 10208,
+        "overlay_fleets120": 10816,
+        "overlay_prepare120": 10400,
+        "overlay_resources120": 10512,
+        "visual_configure": 7616,
+        "visual_frame": 7984,
+        "visual_map": 9088,
+        "visual_render": 10192,
+        "visual_service_due": 9072
+      },
+      "imports": [],
+      "image_size": 28672,
+      "unwind_entries": 9
+    },
+    "port460": {
+      "exe_sha256": "6b23d65a93d2a96b1544fed649d1f383a23e84dbe31082ee25897ab4cef0971c",
+      "revision": 82
+    },
+    "scope": "Ordered sequential sparse scan with packed live flags; no retained handler state",
+    "source_revision": 135,
+    "port461": {
+      "exe_sha256": "9b78ebc26d2a11e08a9d19bd158cae23e3b01797eb96505c775311f375948c8f",
+      "revision": 117
+    },
+    "overlay120": {
+      "exe_sha256": "9b78ebc26d2a11e08a9d19bd158cae23e3b01797eb96505c775311f375948c8f",
+      "fastest_unpaused_galaxy": true,
+      "hover_exception": true,
+      "input_grace_ms": 2000,
+      "retained_object_pointers": false
+    },
+    "port462": {
+      "exe_sha256": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
+      "revision": 140
+    }
+  },
+  "sites": [
+    {
+      "rva": 31244480,
+      "before": {
+        "$bytes": [
+          31241408,
+          14,
+          "5479d81778db8f85a3e95ef6a1fa117766a7fddd44b278af99a56101416ffa61"
+        ]
+      },
+      "export": "draw_list",
+      "kind": "entry"
+    },
+    {
+      "rva": 31245840,
+      "before": {
+        "$bytes": [
+          31242768,
+          14,
+          "8458b19c5552cd0a4e9e955fb56856e485b51abc8407801f9407bb59a1009845"
+        ]
+      },
+      "export": "hit_list",
+      "kind": "entry"
+    },
+    {
+      "rva": 31258996,
+      "before": {
+        "$bytes": [
+          31255924,
+          197,
+          "c1aa5dd60fad7b0e7fa29a1300aed8f340fd9e301a063674e896633b24bfc400"
+        ]
+      },
+      "export": "input_handlers",
+      "kind": "input"
+    },
+    {
+      "rva": 18419056,
+      "before": [
+        232,
+        219,
+        157,
+        94,
+        0
+      ],
+      "export": "visual_map",
+      "kind": "visual_map"
+    },
+    {
+      "rva": 24738592,
+      "before": [
+        232,
+        11,
+        216,
+        255,
+        255
+      ],
+      "export": "overlay_prepare120",
+      "kind": "overlay120",
+      "relay_offset": 64
+    },
+    {
+      "rva": 24738826,
+      "before": [
+        232,
+        177,
+        222,
+        255,
+        255
+      ],
+      "export": "overlay_resources120",
+      "kind": "overlay120",
+      "relay_offset": 80
+    },
+    {
+      "rva": 24738837,
+      "before": [
+        232,
+        86,
+        47,
+        0,
+        0
+      ],
+      "export": "overlay_fleets120",
+      "kind": "overlay120",
+      "relay_offset": 96
+    }
+  ],
+  "guards": [
+    {
+      "rva": 31244480,
+      "bytes": {
+        "$bytes": [
+          31241408,
+          617,
+          "d8f78d92b8450931486fc09964d2acf78fb0c01a424f78623bd242bc8976fdaf"
+        ]
+      }
+    },
+    {
+      "rva": 31245840,
+      "bytes": {
+        "$bytes": [
+          31242768,
+          165,
+          "366a533d99074b503dcb5147ca481a9f9fc1dc43350c58aad3afd68c0c02e76f"
+        ]
+      }
+    },
+    {
+      "rva": 31257376,
+      "bytes": {
+        "$bytes": [
+          31254304,
+          1924,
+          "acead5caa08364c1c0e50795c754c7fb5ecd2e94f8709137146d3a3512807bba"
+        ]
+      }
+    },
+    {
+      "rva": 6387920,
+      "bytes": {
+        "$bytes": [
+          6384848,
+          445,
+          "c755e1978a3680454aa66e43ca6de7ea409258cdd24a999d1f757bba0c2d9ace"
+        ]
+      }
+    },
+    {
+      "rva": 1517216,
+      "bytes": [
+        194
+      ]
+    },
+    {
+      "rva": 1500336,
+      "bytes": [
+        50,
+        192,
+        195
+      ]
+    },
+    {
+      "rva": 31314768,
+      "bytes": {
+        "$bytes": [
+          31311696,
+          781,
+          "bf75a94211dbaf7083a2ec618d154d817aac00ed09e7ee6ade27db754ff05c36"
+        ]
+      }
+    },
+    {
+      "rva": 3996560,
+      "bytes": {
+        "$bytes": [
+          3993488,
+          4717,
+          "6e41afcba72526e7f8ba652730582690fb14322b72204e88d2c8b269b5b9284d"
+        ]
+      }
+    },
+    {
+      "rva": 10727744,
+      "bytes": {
+        "$bytes": [
+          10724672,
+          1390,
+          "85376407dcb72e026062716be089fd6cf78e313b7c9c42df598a5cfb9ce8a62b"
+        ]
+      }
+    },
+    {
+      "rva": 10729139,
+      "bytes": [
+        72,
+        141,
+        142,
+        152,
+        5,
+        0,
+        0
+      ]
+    },
+    {
+      "rva": 10729151,
+      "bytes": {
+        "$bytes": [
+          10726079,
+          323,
+          "a2eb866417e35289f12dbf16d9f330795ca43b1aabd96cb41bfc15ab35db27ef"
+        ]
+      }
+    },
+    {
+      "rva": 18419040,
+      "bytes": {
+        "$bytes": [
+          18415968,
+          128,
+          "6d16dc40915091305d729ecdceb009c4a33c12f9b293264d0681ef58109fe41b"
+        ]
+      }
+    },
+    {
+      "rva": 4001280,
+      "bytes": {
+        "$bytes": [
+          3998208,
+          338,
+          "aaed8284dd357764eb3cda397eb048c6c7d3c42f8930e526e1cb9dad16c2b9ae"
+        ]
+      }
+    },
+    {
+      "rva": 10766704,
+      "bytes": {
+        "$bytes": [
+          10763632,
+          138,
+          "bbcd01924ae8ef01f5200c638b07a2aaacfe5fe28825e0340c8e86986739b6c1"
+        ]
+      }
+    },
+    {
+      "rva": 24728368,
+      "bytes": {
+        "$bytes": [
+          24725296,
+          1921,
+          "271a3150ded62193efcdf40a8184b3945f88ccd461b68add84c2d131d4525eb5"
+        ]
+      }
+    },
+    {
+      "rva": 24730304,
+      "bytes": {
+        "$bytes": [
+          24727232,
+          2752,
+          "2cf758f7fb68ea292670c2916427ea6bac4c43b8d826663bb92591d186a599ed"
+        ]
+      }
+    },
+    {
+      "rva": 24738480,
+      "bytes": {
+        "$bytes": [
+          24735408,
+          56,
+          "5a70620f6132e5369e595880e6a54656552622b3b916baad59a12e81fe1b2c3b"
+        ]
+      }
+    },
+    {
+      "rva": 24738608,
+      "bytes": {
+        "$bytes": [
+          24735536,
+          1368,
+          "2da609f9313e3bd24d41eb733d90d1407c86332e339700a7466253ff5f78d328"
+        ]
+      }
+    },
+    {
+      "rva": 31684608,
+      "bytes": {
+        "$bytes": [
+          31681536,
+          231,
+          "d4f87fa5c745a02df774be751964384f8233dc9a6ada06f3fb34dca8844086f0"
+        ]
+      }
+    },
+    {
+      "rva": 31681392,
+      "bytes": {
+        "$bytes": [
+          31678320,
+          94,
+          "6117f219ee2362b950877ee5275624c9c13d2b3dcb7bea708d39c705f3d3ca76"
+        ]
+      }
+    },
+    {
+      "rva": 24619856,
+      "bytes": {
+        "$bytes": [
+          24616784,
+          967,
+          "2f62de2300d5cb401e9e2bcc362ec5e71f5516cba13eb8947ee3934c9711ee2a"
+        ]
+      }
+    },
+    {
+      "rva": 1878384,
+      "bytes": [
+        72,
+        141,
+        65,
+        16,
+        195
+      ]
+    },
+    {
+      "rva": 24750960,
+      "bytes": {
+        "$bytes": [
+          24747888,
+          751,
+          "921879a454bcde05e5315b9955199d88c05e18d18b22ca9e4046da709f1a0e7b"
+        ]
+      }
+    },
+    {
+      "rva": 24751946,
+      "bytes": {
+        "$bytes": [
+          24748874,
+          1286,
+          "bb8d0a1195277a3e7fa0503542c17a34c89a6a38f238bb3cbcdef2dafc887199"
+        ]
+      }
+    },
+    {
+      "rva": 30852608,
+      "bytes": {
+        "$bytes": [
+          30849536,
+          264,
+          "ff5a5e28090c869c1a484a06fae2d73af34944f0d9cfb19ae631dce6c24fb7b7"
+        ]
+      }
+    },
+    {
+      "rva": 30852880,
+      "bytes": {
+        "$bytes": [
+          30849808,
+          960,
+          "5bd49d6f8710a1155a070f1e1cf9e97c639020cdcfe72e0d451242a3acb62c99"
+        ]
+      }
+    },
+    {
+      "rva": 30854032,
+      "bytes": {
+        "$bytes": [
+          30850960,
+          112,
+          "79d76cbb0dcd64a59d1f92c1a3a7782de5fd8cf6df2553338fa43273ab9645a5"
+        ]
+      }
+    }
+  ],
+  "bindings": [
+    44312944,
+    44313112,
+    44313304,
+    44313520,
+    6387920
+  ],
+  "continuation": 31259193,
+  "overlay120": {
+    "bindings": [
+      40292880,
+      41493032,
+      41467584,
+      24728368,
+      24730304,
+      24750960,
+      31684608,
+      31681392
+    ],
+    "pointers": [
+      {
+        "rva": 40292896,
+        "target": 24738480
+      },
+      {
+        "rva": 40292904,
+        "target": 24738608
+      },
+      {
+        "rva": 41493144,
+        "target": 31681280
+      },
+      {
+        "rva": 41493152,
+        "target": 31681392
+      },
+      {
+        "rva": 41493712,
+        "target": 31684608
+      },
+      {
+        "rva": 41493800,
+        "target": 31681600
+      },
+      {
+        "rva": 41467656,
+        "target": 31429984
+      },
+      {
+        "rva": 41467672,
+        "target": 1878384
+      }
+    ]
+  },
+  "input135": {
+    "hz": 30,
+    "mode": 1,
+    "gui": 54113552,
+    "mouse_vtable": 41440848
+  }
+}

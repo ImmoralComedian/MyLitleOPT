@@ -1,0 +1,182 @@
+{
+  "world": 53844888,
+  "native": {
+    "path": {
+      "$dll": "fauna_schedule462_32b2d9f7f388c228.dll"
+    },
+    "source_sha256": "32b2d9f7f388c2282f15f588822cbcc2bbaf02ecb2b853a174d2a790b7a0870a",
+    "dll_sha256": "ce540542d68c0656d5df324663a36c120c62fbe6f21feafc40309afef05334f9",
+    "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "exports": {
+      "configure": 4112,
+      "fleet_age": 4528,
+      "fleet_growth": 4320,
+      "vivarium_age": 4400,
+      "vivarium_breed": 4240,
+      "vivarium_growth": 4160
+    },
+    "telemetry": false,
+    "persistent_object_cache": false,
+    "installed": false,
+    "cleanup": {
+      "remaining_owned_pids": []
+    },
+    "test_only": false,
+    "port454": true,
+    "source_revision": 47,
+    "binary": {
+      "exports": {
+        "configure": 4112,
+        "fleet_age": 4528,
+        "fleet_growth": 4320,
+        "vivarium_age": 4400,
+        "vivarium_breed": 4240,
+        "vivarium_growth": 4160
+      },
+      "imports": [],
+      "image_size": 24576,
+      "unwind_entries": 2
+    },
+    "port460": {
+      "exe_sha256": "6b23d65a93d2a96b1544fed649d1f383a23e84dbe31082ee25897ab4cef0971c",
+      "revision": 82
+    },
+    "port461": {
+      "exe_sha256": "9b78ebc26d2a11e08a9d19bd158cae23e3b01797eb96505c775311f375948c8f",
+      "revision": 117
+    },
+    "port462": {
+      "exe_sha256": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
+      "revision": 140
+    }
+  },
+  "sites": [
+    {
+      "site": 8912169,
+      "target": 8918416,
+      "export": "vivarium_growth",
+      "before": [
+        232,
+        98,
+        24,
+        0,
+        0
+      ]
+    },
+    {
+      "site": 8912177,
+      "target": 8922224,
+      "export": "vivarium_breed",
+      "before": [
+        232,
+        58,
+        39,
+        0,
+        0
+      ]
+    },
+    {
+      "site": 3142568,
+      "target": 14154672,
+      "export": "fleet_growth",
+      "before": [
+        232,
+        3,
+        8,
+        168,
+        0
+      ]
+    },
+    {
+      "site": 8918680,
+      "target": 12326352,
+      "export": "vivarium_age",
+      "before": [
+        232,
+        51,
+        255,
+        51,
+        0
+      ]
+    },
+    {
+      "site": 14155186,
+      "target": 12327008,
+      "export": "fleet_age",
+      "before": [
+        232,
+        169,
+        26,
+        228,
+        255
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "rva": 8918416,
+      "bytes": {
+        "$bytes": [
+          8915344,
+          32,
+          "7be734127f2a06bf6d809fc2ec7f479d6279fd068286bfe471cd84a3cf1ec76c"
+        ]
+      }
+    },
+    {
+      "rva": 8922224,
+      "bytes": {
+        "$bytes": [
+          8919152,
+          32,
+          "6091d9cc0beccd0bffd13cf37f7051220a0e138ebf51c109e3c8d827ade6ea63"
+        ]
+      }
+    },
+    {
+      "rva": 14154672,
+      "bytes": {
+        "$bytes": [
+          14151600,
+          32,
+          "a17614b6b3bce8876db54cebf2baedf9926e3d4203ab3ed1a2429c8367a9ac3b"
+        ]
+      }
+    },
+    {
+      "rva": 12326352,
+      "bytes": {
+        "$bytes": [
+          12323280,
+          32,
+          "67bc45dfabf4bc1fe3b9d51a559705c7bf74716c9f8393ec7cd7fbd272a6ff01"
+        ]
+      }
+    },
+    {
+      "rva": 12327008,
+      "bytes": {
+        "$bytes": [
+          12323936,
+          32,
+          "20960ae907d7deb40cf5bfd05cadcc09eba870db45b952fa89860d8b29ac9e8a"
+        ]
+      }
+    }
+  ]
+}

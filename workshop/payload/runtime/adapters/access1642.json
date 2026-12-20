@@ -1,0 +1,196 @@
+{
+  "world": 53844888,
+  "owner": {
+    "$bytes": [
+      14148944,
+      790,
+      "7b910a922e97b8435f5cd26e8f4420d9fd016a236d07b3f068be814a89e9b403"
+    ]
+  },
+  "guards": [
+    {
+      "rva": 14152296,
+      "bytes": {
+        "$bytes": [
+          14149224,
+          15,
+          "b13fb3ac6be83e97c9e55e108c29813631508b10829b4e073a01607d8bab0150"
+        ]
+      }
+    },
+    {
+      "rva": 1873408,
+      "bytes": {
+        "$bytes": [
+          1870336,
+          3,
+          "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619"
+        ]
+      }
+    },
+    {
+      "rva": 14265552,
+      "bytes": {
+        "$bytes": [
+          14262480,
+          8,
+          "61351b72a99f4a106a0075ee5c293e174e102142cc169de5412f8433dd1f593a"
+        ]
+      }
+    },
+    {
+      "rva": 14150784,
+      "bytes": {
+        "$bytes": [
+          14147712,
+          440,
+          "bd7ae9f131da58ad725f79905a3c973e724b4815b7118a4f0ca38ffb59639b35"
+        ]
+      }
+    },
+    {
+      "rva": 14292800,
+      "bytes": {
+        "$bytes": [
+          14289728,
+          209,
+          "03ce47db06aa70d1bd04ebd857d2703ce3783dc5edad159d90c5e8e829075cac"
+        ]
+      }
+    },
+    {
+      "rva": 14284848,
+      "bytes": {
+        "$bytes": [
+          14281776,
+          333,
+          "4e82bf84bc1a8e66b4e538b6ee122f96fd7109190a0786efc01d345ab1e0e5e9"
+        ]
+      }
+    }
+  ],
+  "types": [
+    {
+      "slot": 39371120,
+      "target": 1873408
+    },
+    {
+      "slot": 39600816,
+      "target": 1873408
+    },
+    {
+      "slot": 39600848,
+      "target": 14265552
+    }
+  ],
+  "sites": [
+    {
+      "site": 14152299,
+      "before": {
+        "$bytes": [
+          14149227,
+          5,
+          "0f8b144ecd8c103864b1955f31ed6cfc57eeb1498b632f0bbf3e635f998b8e5a"
+        ]
+      },
+      "export": "access1642"
+    }
+  ],
+  "native": {
+    "path": {
+      "$dll": "fleet1642_8fdb99841d00a909.dll"
+    },
+    "dll_sha256": "ed3129533e6320e23950652fcea02df36d6ffab033510854b27841556f43b634",
+    "source_sha256": "8fdb99841d00a9095ec7aebef26289336f6d1de48f8c9c93daa5652997be76f2",
+    "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "binary": {
+      "exports": [
+        "access1642",
+        "configure1642",
+        "orders1642",
+        "reset1642"
+      ],
+      "unwind": [
+        "access1642",
+        "orders1642"
+      ],
+      "sections": 5,
+      "size": 3170304,
+      "imports": []
+    }
+  },
+  "resets": [
+    {
+      "rva": 3001456,
+      "name": "world_constructor"
+    },
+    {
+      "rva": 3047920,
+      "name": "world_teardown"
+    },
+    {
+      "rva": 3363856,
+      "name": "country_registry_destructor"
+    },
+    {
+      "rva": 3210800,
+      "name": "single_player_loaded"
+    },
+    {
+      "rva": 3208496,
+      "name": "new_game_started"
+    }
+  ],
+  "lifetime": [
+    {
+      "$bytes": [
+        2998384,
+        9116,
+        "9e4a4df634bae75ae88ad9e51fa219ac1f75415af06f849f8f6d0352cf10d947"
+      ]
+    },
+    {
+      "$bytes": [
+        3044848,
+        414,
+        "f836229083309e716a48fff906b763011f4b8396c33c2dc013853032e81a2aca"
+      ]
+    },
+    {
+      "$bytes": [
+        3360784,
+        302,
+        "13572b2b263adedefe78fdc8a13f3c84b10ab9562ebab5cbc712a7c3e7d522e0"
+      ]
+    },
+    {
+      "$bytes": [
+        3207728,
+        1172,
+        "14c773720d10a734b29f7aeaff9390b6655df317bed536851df530a43c2c62ee"
+      ]
+    },
+    {
+      "$bytes": [
+        3205424,
+        2300,
+        "db12e53ea5f64cb5109410033f8bdb0d2959fc653d3b44b466b398557a69ed3a"
+      ]
+    }
+  ]
+}

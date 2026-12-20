@@ -1,0 +1,55 @@
+# Country scope. Explicit fanatic axis avoids dependence on political factions
+# or on an already-fanatic government ethic. It does not change government ethics.
+mlopt130_found_ideology = {
+ if = {
+  limit = { has_force_of_will_dlc = yes ideologies_enabled = yes }
+
+ random_list = {
+  1 = {
+   modifier = { factor = 0 NOR = { is_militarist = yes is_gestalt = yes } }
+   modifier = { factor = 2 is_fanatic_militarist = yes }
+   generate_ideology = { ETHIC = ethic_fanatic_militarist }
+  }
+  1 = {
+   modifier = { factor = 0 NOR = { is_pacifist = yes is_gestalt = yes } }
+   modifier = { factor = 0 is_homicidal = yes }
+   modifier = { factor = 2 is_fanatic_pacifist = yes }
+   generate_ideology = { ETHIC = ethic_fanatic_pacifist }
+  }
+  1 = {
+   modifier = { factor = 0 NOR = { is_materialist = yes is_gestalt = yes } }
+   modifier = { factor = 2 is_fanatic_materialist = yes }
+   generate_ideology = { ETHIC = ethic_fanatic_materialist }
+  }
+  1 = {
+   modifier = { factor = 0 NOR = { is_spiritualist = yes is_gestalt = yes } }
+   modifier = { factor = 2 is_fanatic_spiritualist = yes }
+   generate_ideology = { ETHIC = ethic_fanatic_spiritualist }
+  }
+  1 = {
+   modifier = { factor = 0 NOR = { is_authoritarian = yes is_gestalt = yes } }
+   modifier = { factor = 2 is_fanatic_authoritarian = yes }
+   generate_ideology = { ETHIC = ethic_fanatic_authoritarian }
+  }
+  1 = {
+   modifier = { factor = 0 NOR = { is_egalitarian = yes is_gestalt = yes } }
+   modifier = { factor = 0 OR = { is_entropy_drinkers_empire = yes is_twisted_experimenters_empire = yes } }
+   modifier = { factor = 2 is_fanatic_egalitarian = yes }
+   generate_ideology = { ETHIC = ethic_fanatic_egalitarian }
+  }
+  1 = {
+   modifier = { factor = 0 NOR = { is_xenophobe = yes is_gestalt = yes } }
+   modifier = { factor = 0 OR = { has_valid_civic = civic_hive_guided_sapience has_valid_civic = civic_machine_guided_sapience has_valid_civic = civic_machine_servitor } }
+   modifier = { factor = 2 is_fanatic_xenophobe = yes }
+   generate_ideology = { ETHIC = ethic_fanatic_xenophobe }
+  }
+  1 = {
+   modifier = { factor = 0 NOR = { is_xenophile = yes is_gestalt = yes } }
+   modifier = { factor = 0 is_homicidal = yes }
+   modifier = { factor = 2 is_fanatic_xenophile = yes }
+   generate_ideology = { ETHIC = ethic_fanatic_xenophile }
+  }
+ }
+
+ }
+}

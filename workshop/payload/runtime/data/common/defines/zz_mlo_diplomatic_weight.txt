@@ -1,0 +1,5 @@
+# MyLitleOPT: fleet-derived diplomatic weight is one fifth of vanilla4.5.4.
+# This changes balance; multiplying by a smaller coefficient is not a speedup.
+NGameplay = {
+    DIPLOMACY_WEIGHT_NAVAL_FACTOR = 0.005
+}

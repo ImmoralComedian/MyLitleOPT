@@ -1,0 +1,16 @@
+# This project publishes review files only.
+*.exe
+*.dll
+*.pyd
+*.dmp
+*.sav
+*.zip
+*.log
+*.key
+*.pem
+.env*
+__pycache__/
+*.py[cod]
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,473 @@
+{
+  "native": {
+    "path": {
+      "$dll": "map_updates462_a902ee21e63e2b6f.dll"
+    },
+    "dll_sha256": "d6325f94a6f7bea7ecfed5905758f8d4797abc2514204c6687b92b743d430869",
+    "source_sha256": "a902ee21e63e2b6fa99cf825c5d836501ec22dd23343ae939e0da4714b9508fe",
+    "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+    "binary": {
+      "exports": {
+        "configure": 4096,
+        "resource_available": 4176,
+        "survey_lookup": 5568,
+        "survey_system": 5968,
+        "update_group": 4544
+      },
+      "imports": [],
+      "image_size": 2252800,
+      "unwind_entries": 4
+    },
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-ffp-contract=off",
+      "-frounding-math",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "cleanup": {
+      "remaining_owned_pids": []
+    },
+    "telemetry": false,
+    "port460": {
+      "exe_sha256": "6b23d65a93d2a96b1544fed649d1f383a23e84dbe31082ee25897ab4cef0971c",
+      "revision": 82
+    },
+    "scope": "Current map resources, fleet groups and survey membership",
+    "exports": {
+      "configure": 4096,
+      "resource_available": 4176,
+      "survey_lookup": 5568,
+      "survey_system": 5968,
+      "update_group": 4544
+    },
+    "port461": {
+      "exe_sha256": "9b78ebc26d2a11e08a9d19bd158cae23e3b01797eb96505c775311f375948c8f",
+      "revision": 117
+    },
+    "port462": {
+      "exe_sha256": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
+      "revision": 140
+    }
+  },
+  "sites": [
+    {
+      "rva": 7824224,
+      "end": 7824229,
+      "name": "resource_available"
+    },
+    {
+      "rva": 7824416,
+      "end": 7824421,
+      "name": "resource_available"
+    },
+    {
+      "rva": 7824608,
+      "end": 7824613,
+      "name": "resource_available"
+    },
+    {
+      "rva": 24751711,
+      "end": 24751946,
+      "name": "update_group"
+    },
+    {
+      "rva": 8317447,
+      "end": 8317514,
+      "name": "survey_lookup",
+      "prefix": [
+        65,
+        137,
+        208,
+        68,
+        137,
+        218,
+        72,
+        137,
+        241,
+        72,
+        184
+      ],
+      "suffix": [
+        255,
+        208,
+        233,
+        80,
+        0,
+        0,
+        0,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144
+      ]
+    },
+    {
+      "rva": 8122106,
+      "end": 8122170,
+      "name": "survey_system",
+      "prefix": [
+        73,
+        139,
+        71,
+        24,
+        72,
+        139,
+        128,
+        200,
+        44,
+        0,
+        0,
+        139,
+        80,
+        92,
+        133,
+        210,
+        126,
+        51,
+        68,
+        139,
+        67,
+        8,
+        72,
+        139,
+        72,
+        80,
+        131,
+        250,
+        8,
+        118,
+        7,
+        232
+      ],
+      "suffix": [
+        235,
+        15,
+        68,
+        57,
+        1,
+        116,
+        21,
+        72,
+        131,
+        193,
+        4,
+        255,
+        202,
+        117,
+        243,
+        235,
+        16,
+        77,
+        139,
+        23,
+        77,
+        139,
+        90,
+        8,
+        132,
+        192,
+        116,
+        5
+      ],
+      "relay_offset": 64
+    }
+  ],
+  "pointers": [
+    {
+      "rva": 39012408,
+      "target": 1937984
+    },
+    {
+      "rva": 39012416,
+      "target": 4049056
+    },
+    {
+      "rva": 39012424,
+      "target": 4056864
+    },
+    {
+      "rva": 39012512,
+      "target": 1500048
+    },
+    {
+      "rva": 39012584,
+      "target": 4050912
+    }
+  ],
+  "guards": [
+    {
+      "rva": 7824192,
+      "bytes": {
+        "$bytes": [
+          7821120,
+          64,
+          "858e6b8111ab8437c82fec76390b93c327453c89fd0d2cc1fb592cae0bd89db1"
+        ]
+      }
+    },
+    {
+      "rva": 7824384,
+      "bytes": {
+        "$bytes": [
+          7821312,
+          64,
+          "0d96a034a2a20eea388f01c08cef9b554bcb5865086e463b85318ffae297c006"
+        ]
+      }
+    },
+    {
+      "rva": 7824576,
+      "bytes": {
+        "$bytes": [
+          7821504,
+          64,
+          "2dbb19f05f5a72608072c9c6945f44b26800eb7eb1d9f7b6abceaf72b0ca3cc4"
+        ]
+      }
+    },
+    {
+      "rva": 24751711,
+      "bytes": {
+        "$bytes": [
+          24748639,
+          235,
+          "13ea0a690d7302ccd971fb0cfe9f172dd243ec83c9c901e3a674f4e823d19cff"
+        ]
+      }
+    },
+    {
+      "rva": 10191248,
+      "bytes": {
+        "$bytes": [
+          10188176,
+          1126,
+          "e8e491331c8e25a84ee89837cb2a7f6eedc4f4eb235c907bd947d24679aeb267"
+        ]
+      }
+    },
+    {
+      "rva": 4049056,
+      "bytes": {
+        "$bytes": [
+          4045984,
+          498,
+          "022c1baed8f945e42493fb527340b95d8a222839741ce930c8fdf0dea54b0a86"
+        ]
+      }
+    },
+    {
+      "rva": 4050912,
+      "bytes": {
+        "$bytes": [
+          4047840,
+          589,
+          "74ed7e12b1de7dc10725a0858529a73d3cdf3604a8f03f560d340a7cb6c4296e"
+        ]
+      }
+    },
+    {
+      "rva": 14302736,
+      "bytes": {
+        "$bytes": [
+          14299664,
+          190,
+          "c858d961ecabcae7cc7f0e97a3c796eb9f9bb8d0f23559068e2338bae212364f"
+        ]
+      }
+    },
+    {
+      "rva": 14302928,
+      "bytes": {
+        "$bytes": [
+          14299856,
+          648,
+          "d5ede33993688c998f2d043330b86c0b7c82c92271f351f4c649f6ee2b806c81"
+        ]
+      }
+    },
+    {
+      "rva": 8537808,
+      "bytes": {
+        "$bytes": [
+          8534736,
+          107,
+          "ec8bb8f639173742c10f686813469c47d03d500a95cbc86e8a65a7db82e655ce"
+        ]
+      }
+    },
+    {
+      "rva": 8297760,
+      "bytes": {
+        "$bytes": [
+          8294688,
+          689,
+          "e1bc568539e0a66282bd3228e0438c2302c0cc8c82c87b2087f671aaa076a69b"
+        ]
+      }
+    },
+    {
+      "rva": 8208080,
+      "bytes": {
+        "$bytes": [
+          8205008,
+          154,
+          "3b067475dccc5d7d0e864a48359395e5fcc67f4e776d6bfb0bf99d8784fdcc9e"
+        ]
+      }
+    },
+    {
+      "rva": 8296432,
+      "bytes": {
+        "$bytes": [
+          8293360,
+          271,
+          "17f69dd8f6f8ccd9400203e5a22bf35965c61079065570ef3a93bfa284ff3acf"
+        ]
+      }
+    },
+    {
+      "rva": 8207616,
+      "bytes": {
+        "$bytes": [
+          8204544,
+          457,
+          "71ca50695b4fd028ce04b866b3bf61e73669637bd0275f75eb123d6e22903884"
+        ]
+      }
+    },
+    {
+      "rva": 8024656,
+      "bytes": {
+        "$bytes": [
+          8021584,
+          158,
+          "3b82a42ac532bf21e7823a19c19872e754399cd6d96b5765b9956c4aacb76389"
+        ]
+      }
+    },
+    {
+      "rva": 12353968,
+      "bytes": {
+        "$bytes": [
+          12350896,
+          127,
+          "060fccf18b7310037198f0a7bb125f76b460757fae759f9ae6b4af0b34b22242"
+        ]
+      }
+    },
+    {
+      "rva": 4056869,
+      "bytes": {
+        "$bytes": [
+          4053797,
+          216,
+          "fa762e72fd8d18604aabed37709890e4ae385de6c5c9e96074709a05092d499e"
+        ]
+      }
+    },
+    {
+      "rva": 1937984,
+      "bytes": [
+        72,
+        139,
+        1,
+        72,
+        255,
+        96,
+        16
+      ]
+    },
+    {
+      "rva": 1873408,
+      "bytes": [
+        176,
+        1,
+        195
+      ]
+    },
+    {
+      "rva": 1500336,
+      "bytes": [
+        50,
+        192,
+        195
+      ]
+    },
+    {
+      "rva": 1500048,
+      "bytes": [
+        51,
+        192,
+        195
+      ]
+    },
+    {
+      "rva": 8317296,
+      "bytes": {
+        "$bytes": [
+          8314224,
+          291,
+          "83da095304437f743b2413316a1511a18025a82cdf7b6db90ebc47c4f34b8f5d"
+        ]
+      }
+    },
+    {
+      "rva": 8121952,
+      "bytes": {
+        "$bytes": [
+          8118880,
+          1095,
+          "2d2a6f063c73a778bfe332ade29f208d7a00afd5e51503e5a520e560642cf75b"
+        ]
+      }
+    }
+  ]
+}

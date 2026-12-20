@@ -1,0 +1,135 @@
+mlopt122_native_check = {
+ clear_variable = mlopt122_native_ready
+ random_owned_pop_group = {
+  set_variable = { which = mlopt122_restore_mode value = 16 }
+  # Zero is harmless with the native adapter absent. Never trust a saved flag.
+  pop_change_ethic = { ethic = ethic_authoritarian amount = 0 }
+  clear_variable = mlopt122_restore_mode
+ }
+}
+mlopt122_register = {
+ mlopt122_native_check = yes
+ if = { limit = { check_variable = { which = mlopt122_native_ready value = 12216 } }
+
+random_owned_pop_group = { set_variable = { which = mlopt122_restore_mode value = 4 }
+pop_change_ethic = { ethic = ethic_absolute_authoritarian amount = 0 }
+pop_change_ethic = { ethic = ethic_fanatic_authoritarian amount = 1 }
+pop_change_ethic = { ethic = ethic_authoritarian amount = 2 }
+pop_change_ethic = { ethic = ethic_absolute_egalitarian amount = 3 }
+pop_change_ethic = { ethic = ethic_fanatic_egalitarian amount = 4 }
+pop_change_ethic = { ethic = ethic_egalitarian amount = 5 }
+pop_change_ethic = { ethic = ethic_absolute_xenophobe amount = 6 }
+pop_change_ethic = { ethic = ethic_fanatic_xenophobe amount = 7 }
+pop_change_ethic = { ethic = ethic_xenophobe amount = 8 }
+pop_change_ethic = { ethic = ethic_absolute_xenophile amount = 9 }
+pop_change_ethic = { ethic = ethic_fanatic_xenophile amount = 10 }
+pop_change_ethic = { ethic = ethic_xenophile amount = 11 }
+pop_change_ethic = { ethic = ethic_absolute_militarist amount = 12 }
+pop_change_ethic = { ethic = ethic_fanatic_militarist amount = 13 }
+pop_change_ethic = { ethic = ethic_militarist amount = 14 }
+pop_change_ethic = { ethic = ethic_absolute_pacifist amount = 15 }
+pop_change_ethic = { ethic = ethic_fanatic_pacifist amount = 16 }
+pop_change_ethic = { ethic = ethic_pacifist amount = 17 }
+pop_change_ethic = { ethic = ethic_absolute_spiritualist amount = 18 }
+pop_change_ethic = { ethic = ethic_fanatic_spiritualist amount = 19 }
+pop_change_ethic = { ethic = ethic_spiritualist amount = 20 }
+pop_change_ethic = { ethic = ethic_absolute_materialist amount = 21 }
+pop_change_ethic = { ethic = ethic_fanatic_materialist amount = 22 }
+pop_change_ethic = { ethic = ethic_materialist amount = 23 }
+pop_change_ethic = { ethic = ethic_gestalt_consciousness amount = 24 }
+clear_variable = mlopt122_restore_mode }
+
+}
+}
+mlopt122_capture = {
+ mlopt122_native_check = yes
+ if = { limit = { check_variable = { which = mlopt122_native_ready value = 12216 } }
+
+random_owned_pop_group = { set_variable = { which = mlopt122_restore_mode value = 4 }
+pop_change_ethic = { ethic = ethic_absolute_authoritarian amount = 0 }
+pop_change_ethic = { ethic = ethic_fanatic_authoritarian amount = 1 }
+pop_change_ethic = { ethic = ethic_authoritarian amount = 2 }
+pop_change_ethic = { ethic = ethic_absolute_egalitarian amount = 3 }
+pop_change_ethic = { ethic = ethic_fanatic_egalitarian amount = 4 }
+pop_change_ethic = { ethic = ethic_egalitarian amount = 5 }
+pop_change_ethic = { ethic = ethic_absolute_xenophobe amount = 6 }
+pop_change_ethic = { ethic = ethic_fanatic_xenophobe amount = 7 }
+pop_change_ethic = { ethic = ethic_xenophobe amount = 8 }
+pop_change_ethic = { ethic = ethic_absolute_xenophile amount = 9 }
+pop_change_ethic = { ethic = ethic_fanatic_xenophile amount = 10 }
+pop_change_ethic = { ethic = ethic_xenophile amount = 11 }
+pop_change_ethic = { ethic = ethic_absolute_militarist amount = 12 }
+pop_change_ethic = { ethic = ethic_fanatic_militarist amount = 13 }
+pop_change_ethic = { ethic = ethic_militarist amount = 14 }
+pop_change_ethic = { ethic = ethic_absolute_pacifist amount = 15 }
+pop_change_ethic = { ethic = ethic_fanatic_pacifist amount = 16 }
+pop_change_ethic = { ethic = ethic_pacifist amount = 17 }
+pop_change_ethic = { ethic = ethic_absolute_spiritualist amount = 18 }
+pop_change_ethic = { ethic = ethic_fanatic_spiritualist amount = 19 }
+pop_change_ethic = { ethic = ethic_spiritualist amount = 20 }
+pop_change_ethic = { ethic = ethic_absolute_materialist amount = 21 }
+pop_change_ethic = { ethic = ethic_fanatic_materialist amount = 22 }
+pop_change_ethic = { ethic = ethic_materialist amount = 23 }
+pop_change_ethic = { ethic = ethic_gestalt_consciousness amount = 24 }
+clear_variable = mlopt122_restore_mode }
+ random_owned_pop_group = {
+ set_variable = { which = mlopt122_restore_mode value = 12 }
+ pop_change_ethic = { ethic = ethic_authoritarian amount = 0 }
+ clear_variable = mlopt122_restore_mode
+ }
+ if = { limit = { check_variable = { which = mlopt122_capture_ready value = 1 } }
+ save_event_target_as = mlopt122_colony
+ ordered_owned_pop_group = { order_by = trigger:pop_group_size position = 0
+  species = { save_event_target_as = mlopt122_keep_species }
+ }
+ create_pop_group = { species = event_target:mlopt122_keep_species category = mlopt122_transition_buffer ethos = {} size = 0
+  effect = {
+   save_event_target_as = mlopt122_keeper
+   set_variable = { which = mlopt122_restore_mode value = 13 }
+   pop_change_ethic = { ethic = ethic_authoritarian amount = 0 }
+   clear_variable = mlopt122_restore_mode
+   if = { limit = { check_variable = { which = mlopt122_proxy value = 1 } } set_pop_group_flag = mlopt122_service }
+  }
+ }
+}
+}
+}
+mlopt122_restore = {
+ save_event_target_as = mlopt122_colony
+ random_owned_pop_group = {
+  set_variable = { which = mlopt122_restore_mode value = 15 }
+  pop_change_ethic = { ethic = ethic_authoritarian amount = 0 }
+ }
+}
+
+mlopt122_normalize = {
+ if = { limit = { NOT = { has_global_flag = mlopt122_economy_disabled } exists = owner owner = { is_country_type = default is_ai = yes } }
+  if = { limit = { NOT = { check_variable = { which = mlopt122_virtual value = 1 } } NOT = { check_variable = { which = mlopt122_unsupported value = 1 } } }
+   mlopt122_capture = yes
+  }
+  if = { limit = { check_variable = { which = mlopt122_virtual value = 1 } }
+   set_variable = { which = mlopt122_budget value = 1 }
+   random_owned_pop_group = { limit = { check_variable = { which = mlopt122_proxy value = 1 } }
+    set_variable = { which = mlopt122_restore_mode value = 3 }
+    pop_change_ethic = { ethic = ethic_authoritarian amount = 0 }
+    clear_variable = mlopt122_restore_mode
+   }
+   if = { limit = { NOT = { check_variable = { which = mlopt122_annual_queued value = 1 } } }
+    set_variable = { which = mlopt122_annual_queued value = 1 }
+    # First dispatch crosses country/colony phases. With360 it can arrive at
+    # native day359, before the saved deadline. Add one day only at admission;
+    # recurring colony-to-colony events then remain exactly360days apart.
+    colony_event = { id = mlopt122_economy.2 days = 361 }
+   }
+  }
+ } else_if = { limit = { check_variable = { which = mlopt122_virtual value = 1 } }
+  random_owned_pop_group = {
+   set_variable = { which = mlopt122_restore_mode value = 11 }
+   pop_change_ethic = { ethic = ethic_authoritarian amount = 0 }
+  }
+  if = { limit = { check_variable = { which = mlopt122_restore_ready value = 1 } }
+   mlopt122_restore = yes
+   clear_variable = mlopt122_restore_ready
+  }
+ }
+}

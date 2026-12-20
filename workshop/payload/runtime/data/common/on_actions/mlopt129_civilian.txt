@@ -1,0 +1,3 @@
+# Empty custom action is deliberately harmless without the native adapter.
+mlopt129_civilian_service = {}
+on_five_year_pulse_country = { events = { mlopt129_civilian.1 } }

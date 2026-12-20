@@ -1,0 +1,593 @@
+{
+  "game_sha256": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
+  "dlls": {
+    "access453_9bdab21e2f732ce7.dll": "b8d228ac04006f4b2023084c3d76e4c6347ac41d7f6d3020a9f14836904328ad",
+    "sector460_736791fcd7a1852c.dll": "164e7c2c2ab95e566feb1c668922516960bf17b202afec6ec8ef1cb24c195e86",
+    "population_quarter462_863c45a7271abeff.dll": "0edbeb236d9a202386a6c260deec24d3f8dfff4f29e649c2108693f09d61f4c3",
+    "population_reuse462_8451d96e248baa15.dll": "060ac6c1b2a64fc186baedf54693665a63345c6a5a2a952b9bf2c477db3be020",
+    "aura_schedule462_ff35b807f2fe5eaf.dll": "973b3b1811fe9a05b3b2932a410b4d99f4d7a61126d05fdcc940e089b1d8dd77",
+    "storm_schedule462_c4ad706d56bd5918.dll": "66c0d9956ab251949f6d51cb233d50fa9cc487085ae1ba96f750c975957520b3",
+    "job_competition462_b99cebec8a9a9f51.dll": "51ded3e108746e63c2efdc5f9e0ba7d3f4e5ed8987d25f06c9d368c262f06f3a",
+    "relay_network462_cd4e93382c74f462.dll": "dcfc23f6297d0a64b2c05b830a60b39af6ad7ff241322acf65a8d4c677586bca",
+    "relay_budget462_b11262ef57a73f95.dll": "2a462840f1dd0c1e7ad8c31c1c1de82ac6ef2b935c6cf3c97287855e1d01e6c4",
+    "fauna_schedule462_32b2d9f7f388c228.dll": "ce540542d68c0656d5df324663a36c120c62fbe6f21feafc40309afef05334f9",
+    "biogenesis_growth462_10b4432906944932.dll": "877f121a80d393d8034b95f5e15fa2da02016ba3ad147a856478ecfc8503cd20",
+    "tree_resync_fab6605a016e8681.dll": "38aa5c82fdf103b92e2b24911b3217e6ab43ba83668eb41c74e977aeec7ea8a6",
+    "archive60_a7207701a05e8953.dll": "c6bbace617a01596c74b3ec7c2e89b3b9a39e54f811a62e62be14be455136f73",
+    "shroud61460_f2ed7b154ffb838c.dll": "118c87d64bfd763af51702c096625a32d394acccd660ef0a35a919ce10b71df1",
+    "fleet_icons62_2e5f8747ea026593.dll": "d21d05a914f60dda93d8d145f37eef0208f223444259a210b3e8f162464cf671",
+    "combat_snapshot462_2543fe06d6f04942.dll": "929c7998d72820da610335cec7cdace133e69e5af79ca89a5bab16190e4270cf",
+    "planet65_0202970aa7f1b4d7.dll": "9211fdb4d4a46e4b581ffa0fe047f351c181d2d32ae3f933c30f60c56f9506c7",
+    "common135_e444717b40be30d0.dll": "a28242de4a19f1bf5bdd8958bfdd004354540ffb6db17f856ffc54e241af18a8",
+    "worker_gate68_cb656a86ea8f538c.dll": "1d88b534c1bd0428c7464e581d18122c5ee5e13e107825369b8589b50797d859",
+    "layout70_84878b1b6c896315.dll": "655fb9a5026b51d6b0dd4c455fb675c91355971c2f6dd73351187ba51bc6e96a",
+    "exhibit_rule462_e6e48c59f7a83ca7.dll": "4cffc29bb94903b3694402e2a06ac72c385a3c32888d900f4dbe2e61bf854f9c",
+    "map75460_3de1226f3aab164e.dll": "d23190d2fe207d30d43c0fcf1806da0b22646b6c671eaad558cdc389aeeb7e5b",
+    "map_updates462_a902ee21e63e2b6f.dll": "d6325f94a6f7bea7ecfed5905758f8d4797abc2514204c6687b92b743d430869",
+    "modifiers147_4f97e7ec09365dd4.dll": "152a798555f5527a8e4f7196525120d927c2ec78f8b8a3b36550303c52b8bf19",
+    "layout_index147_9fd34e64bde02138.dll": "a9a7a47ac409735a6044751e9229a6f0a741ca8a6850aa928e89caa1029d53e2",
+    "ui_numeric147_e7a18e569de041d9.dll": "f1e18c03954da412c8732bf775f6f8f8f217bcbf71052755e93a2b06b05d512b",
+    "population_matrix1481_8964fb73616e2d1d.dll": "17f7efd65ed87c9bfd09b77d679d3cdf7c24ec62fdb51a87f98c200c54aae7a8",
+    "population_prepare1481_83ee39eef7d972cd.dll": "43625146314194a0833de8ad84a57acd53c9cbfe461ba7bcbe53a1782bc05aed",
+    "batch1481_ce0e7a18fe25a8a7.dll": "7d61f727036e7d4ede980eef716da55179f50b26e96e1193570da6ea7fe06130",
+    "accumulation1481_94d35eba5736b8f6.dll": "37ab527c43440a5f3e53e985d91702bb5359a65d594164a01ec247818b4a3bd7",
+    "population_schedule1495_fa70a105d6050614.dll": "83440c3d61aac04d984d7c1aec765682e0feb9db2a6de669646880baef73c218",
+    "assignment_incremental1495_3f0aa93a057855bc.dll": "631edabe8273ba530c66fe35055dd494688772abb9283cc325b119a7493ebe63",
+    "filelist_collection150_1ab18d4e56043f61.dll": "5bcbef3a21c295c4f3f358afca80d1f3c34d62d2cb516d878e6db978f27e335b",
+    "hangar150_b4ce8dcefa50e726.dll": "483cd3d443dff2a17646487b00a4f99bc7a206f1fbed6aa9f1752cad5cb7a22c",
+    "fleet154_042266f0c3212df7.dll": "2eb65d9bbd7f3819dc47dae5d5654d558fb5878a549caa1330f7a6681ab3f9e7",
+    "projection156_d8a5fff672838d82.dll": "95519dd0fea17bddcac42eb8bb92723e529e82f1b668d2d23df66ace357d8f48",
+    "planning153v159_0860ea0de1118775.dll": "2a2f90b83b5bee0d7391e8ecb8dbc36ac8f00f17670a5caa291501ebbe37ce5e",
+    "route_validationv159_cf1a136bfe7bedb3.dll": "61a1f93b7960732348874464a07ca4f9547c656031b0311c1c5e47ccccc06b06",
+    "ai_reusev159_eb4eea1b3988e4fd.dll": "d43649bb1a8f7a3214a9375d594e54b20483aaddeaf01ff4d96d204d98bacbc6",
+    "community_diplomacy1611_3115b45f6fbba6ab.dll": "49959549b141023e8c76bc988b9e0f07f2e9a59b41cff931ab5f05fb71acf0c5",
+    "station163_369645e36d5fdc73.dll": "1cab6a33e83450b368a671a1f73c105c660fa2adbdc629be7a9aa0aad7ea65d4",
+    "event1631_10e3bf71afa70eeb.dll": "a5d48c89dddd8931b5a876d5276fc22403ad327b00886d9927de8c06921cc63d",
+    "evade164_06c3bbdfb99299cc.dll": "d03d5083c1017e56a590728452e909f722384a984ad7b7d3c03739b7e3719025",
+    "atlas164_f630c324984a828f.dll": "d9a45783e693abfc0edfb76c131c3de2ee4b79bc64a0db9fdca1b6dadfaaac98",
+    "fleet1642_8fdb99841d00a909.dll": "ed3129533e6320e23950652fcea02df36d6ffab033510854b27841556f43b634",
+    "links165_9e60a1279a93c1ba.dll": "c9f1947dec46be7fbeb12c53cff659a5770cf6bad7fce7d19fa09e715c6f5d52",
+    "cooldowns165_09d6d633cf0faa57.dll": "cba50ba3403b50b157c0a9d150dce4150eb3599b859d7e7d090e8d21a183d3f2",
+    "arrival165_934c45096b5f1a93.dll": "349cc8a589f7860174a80c797fa79df1587ae631c68c24642c9479a7848e4946",
+    "deadlines1651_0272c676f9abca02.dll": "376139ec94264850f2782be7cc89d4df4ed7d75251306fbf6e9311c9fe35bef9",
+    "regen1652_51ef84d1577062b4.dll": "7cd78afd7a54d08d44f4af3dfc87d9cf6d6caea5f156d5341d147c89434d1754"
+  },
+  "adapters": [
+    "fleet_empty154",
+    "job_projection156",
+    "filelist_collection",
+    "country_calendar",
+    "sector_bfs",
+    "access_cache",
+    "discarded_ship_list",
+    "combined_and",
+    "system_membership",
+    "secondary_membership",
+    "country_modifiers",
+    "modifier_numeric",
+    "route_core",
+    "job_system_sources",
+    "population_quarter",
+    "population_schedule",
+    "population_reuse",
+    "population_core",
+    "assignment_incremental",
+    "ai_reuse",
+    "relay_network",
+    "relay_budget",
+    "fauna_schedule",
+    "aura_schedule",
+    "storm_schedule",
+    "machine_automod",
+    "biogenesis_growth",
+    "ui_tree",
+    "vivarium_ui",
+    "archive_ui",
+    "psionic_ui",
+    "fleet_icon_ui",
+    "community_diplomacy",
+    "combat_core",
+    "ui_common",
+    "ui_layout",
+    "exhibit_rule",
+    "map_visibility",
+    "map_updates",
+    "worker_wait",
+    "ai_orders153",
+    "ai_decisions153",
+    "science1601",
+    "designation1601",
+    "ministers162",
+    "station163",
+    "event1631",
+    "evade164",
+    "atlas164",
+    "access1642",
+    "orders1642",
+    "links165",
+    "cooldowns165",
+    "arrival165",
+    "deadlines1651",
+    "regen1652",
+    "production160"
+  ],
+  "version": "165.3",
+  "ai_population_schema": 12216,
+  "ai_unity_disabled": true,
+  "ai_species_rights_fixed": true,
+  "ai_leader_effective_level": 3,
+  "ai_statistical_space": true,
+  "ai_statistical_ground": true,
+  "ai_instant_space": true,
+  "ai_instant_ground": true,
+  "bioship_growth": {
+    "ai_years": 8,
+    "human_years": 5,
+    "natural": false
+  },
+  "ai_refit": {
+    "period_days": 2880,
+    "peace_only": true,
+    "human": false,
+    "native_completion": true,
+    "shipyard_jobs": false
+  },
+  "ai_campaign_period_days": 360,
+  "ai_civilian_service": true,
+  "priority_policy": "job_high_main15_workers13_or_normal_on_uac_decline",
+  "persistent_priority": "optional_ifeo_high_with_receipt_rollback",
+  "priority_preference": "manual_install_retries; updates_and_repair_preserve_decline",
+  "priority_marker": "actual_high:+MLOPT*; otherwise:+MLOPT",
+  "ai_aggregate_ideologies": true,
+  "ui_tree_sparse_order_recovery": true,
+  "cyberization_transaction": true,
+  "crt_shutdown_lifetime": true,
+  "mixed_receiver_ledger132": true,
+  "sparse_affiliation132": true,
+  "movement_batch_cache": false,
+  "movement_direct_reset": true,
+  "fleet_route_danger_policy": "ignore_route_danger",
+  "knowledge134_validation_only": false,
+  "knowledge134_ai_full_days": 360,
+  "knowledge134_incremental": true,
+  "ideology134_respects_galaxy_setting": true,
+  "input135_validation_only": false,
+  "input135_hz": 30,
+  "omniscience136_candidate": false,
+  "ai_omniscience": true,
+  "player_cloaking_native": true,
+  "native_sensor_sharing": true,
+  "flight137_candidate": false,
+  "flight137_mode": 1,
+  "flight137_horizon": 180,
+  "economy138_candidate": false,
+  "economy138_mode": 1,
+  "economy138_maximum_age": 1800,
+  "economy138_read_only_lookup": true,
+  "economy138_sparse_completion": true,
+  "economy138_lru_probes": 8,
+  "flight138_waypoint_bounds_fixed": true,
+  "hangar138_capacity_binding_fixed": true,
+  "economy138_demand_capture": true,
+  "economy138_stats_bytes": 200,
+  "flight137_diagnostics": false,
+  "compatibility_schema": 1,
+  "compatibility_sha256": "1b7cd89c185e0c6af7bab861c1da51b2a11fd15f1e4872f75c965a3d8477c1a1",
+  "annual159": {
+    "annual_days": 360,
+    "civilian_days": 1800,
+    "ai_normalize_days": 1800,
+    "small_cache_days": 1800,
+    "projects_days": 1800,
+    "flight_horizon": 180,
+    "real_stations": true,
+    "settlement": "removed",
+    "cash_activated": false,
+    "live_worker": "production160 default on after preflight",
+    "strategy_days": 360,
+    "ai_weight_days": 360,
+    "player_weight_days": 90,
+    "opinion_days": 720,
+    "ai_political_days": {
+      "nomads": 1800,
+      "federations": 1800,
+      "megacorp": 1800,
+      "casus": 1800
+    },
+    "pair_policy": "both AI",
+    "agenda_days": 360,
+    "growth_event_days": 360,
+    "fleet_upkeep_days": 360,
+    "refit_days": 2880
+  },
+  "production160": {
+    "day_limit": 360,
+    "monthly_source": "In eligible AI ledgers January includes 12 times covered production. February to December exclude those materials.",
+    "channels": 23,
+    "country_limit": 2048,
+    "nonzero_limit_per_channel": 16384,
+    "private_bytes_limit": 201326592,
+    "annual_advance": true,
+    "monthly_compensation": false,
+    "visible_stations": true,
+    "default_enabled": true,
+    "lifecycle": "Existing op_epoch, synchronous producer barriers, full country ID and human stamp, process-pinned workers.",
+    "work": "Single-pass capture with exclusive scratch space at calendar year boundary or load. A busy or undersized area uses private capture and background packing. Replay nonmaterials monthly. No transfer or inventory callback.",
+    "fallback": "Catalog, layout, lifetime or eligibility mismatch retains native path. No supplemental payment or clawback.",
+    "scope": "Default AI, single mod, exact build, disposable campaign only. No activation by default.",
+    "excludes": [
+      "CalcUpkeep",
+      "UpdateResources",
+      "stockpile writes",
+      "conversion and recovery",
+      "player economy"
+    ],
+    "fixture": "a70ea5cf5754a3c71ffef4e7397f37a35bfb47505b3be8cd902f85cd470d10f1",
+    "contract": "5269572afc2dc851593734f21943e821cb934ebbc8f5682dd6a46a608d475d4c",
+    "months_per_grant": 12,
+    "activation": "mylitleopt_annual161.json",
+    "grant_month": 1,
+    "material_names": [
+      "energy",
+      "minerals",
+      "food",
+      "consumer_goods",
+      "alloys",
+      "volatile_motes",
+      "exotic_gases",
+      "rare_crystals",
+      "sr_living_metal",
+      "sr_zro",
+      "sr_dark_matter",
+      "nanites"
+    ],
+    "resource_file": "200ce4abfcfaf02509409441bc6116607fb56617c16dd7856ade856c622c6d41"
+  },
+  "calendar1601": {
+    "science_proposal_days": 360,
+    "designation_attempt_days": 1800,
+    "activation": "mylitleopt_calendar1601.json",
+    "per_direction": true,
+    "allow_cached_votes": false,
+    "colony": "ordinary AI owner equals controller",
+    "default_enabled": true,
+    "fixture": "9f4aa05d98c009aba94225fc7eab9ae9ed2279c3e082d916767b6d415c8e7e08",
+    "contract": "7d63d11cb124b7e5d5a1b89021df0d1db1afaee2457f27c136b8e4490f8f10f3"
+  },
+  "ministers162": {
+    "days": 180,
+    "stock": 7,
+    "first": "Native controller initialization",
+    "default_enabled": true,
+    "activation": "mylitleopt_ministers162.json",
+    "contract": "999ebf64c8a6ad49ea2b53e4f6f13ee36ac65bced1f56fe7d0afcb5c7ec5ed91",
+    "proof": "0dffac416dcde891cb6f4c1e9206e8088d4def0d1a6b24ea4bc55a1c1e8bfc8a",
+    "scope": "Exact build only. All AI controllers on the common weekly path including wartime. Single-mod trial.",
+    "lifetime": "One startup change to the timer reset. No retained world, object or save state. The engine owns each deadline.",
+    "fallback": "Unselected or rejected keeps native weekly cadence. Failed setup discards the gated process.",
+    "order_after": [
+      "ai_orders153",
+      "ai_decisions153"
+    ],
+    "separate": [
+      "daily",
+      "monthly",
+      "yearly"
+    ]
+  },
+  "station163": {
+    "ticks": 10,
+    "phase": 0,
+    "default_enabled": true,
+    "activation": "mylitleopt_station163.json",
+    "contract": "45ba0d928be9a2521f4241f00a577432e9a31ae79e0048a33f8546cb9c734d12",
+    "proof": "beeef96d06d71ee5dbaf71e85299e09ffea48529a9c6044e7dfb86ab99292567",
+    "scope": "Exact single-mod only. Idle default AI stations, no player, combat or orders in the eligible path.",
+    "lifetime": "Current invocation only. No object pointers, caches, saved state or new worker pool.",
+    "fallback": "Rejected or disabled retains both 150 sites. Invalid live inputs take native path. Discard failed pre-resume processes.",
+    "order_after": [
+      "modifier_numeric"
+    ],
+    "transferred": [
+      3082682,
+      3828807
+    ]
+  },
+  "event1631": {
+    "ticks": 10,
+    "phase": 0,
+    "default_enabled": true,
+    "activation": "mylitleopt_event1631.json",
+    "contract": "63c16a5a978440a27cca648cee555b64bc8892b6b054e2c0ec7d96d575418e8d",
+    "proof": "026d5626d5d86170478332d26ee2d92e1ba6533d2c485f40da37803d11967e82",
+    "scope": "Exact single-mod only. Open event abort check. One human controller daily, zero monthly on day 1.",
+    "lifetime": "Current validated event and country only. No cached objects, results or save changes.",
+    "fallback": "Unselected or rejected keeps native checks. Retain validation, invalid-entry removal and effects.",
+    "month_days": 30,
+    "order_after": [
+      "modifier_numeric",
+      "fleet_empty154",
+      "station163"
+    ],
+    "site": 3082053
+  },
+  "evade164": {
+    "ticks": 10,
+    "phase": 0,
+    "default_enabled": true,
+    "activation": "mylitleopt_evade164.json",
+    "contract": "e247320aac84fc775ee3c10171433937ca272e28a74762b1364fa68cd78d1912",
+    "proof": "d9ece161e4e0ebc775d5c03eab65c9031bc30589b2687e6bb2bdd208d9553374",
+    "scope": "Exact single-mod only. Daily evasion for mobile AI fleets outside combat, scheduled by full id modulo 30.",
+    "lifetime": "Current validated fleet, country and system only. No cached objects, results or save changes.",
+    "fallback": "Unselected, player, combat, transit or rejected uses native daily checks. No change to arrival.",
+    "month_days": 30,
+    "order_after": [
+      "modifier_numeric",
+      "discarded_ship_list"
+    ],
+    "site": 14152347
+  },
+  "atlas164": {
+    "ticks": 10,
+    "default_enabled": true,
+    "activation": "mylitleopt_atlas164.json",
+    "contract": "9d1ac5c14d94d2261a3a36cb15185cee3e27ed57c4e6b7c0c516a77908b3d7b8",
+    "proof": "e7542ea8ad0ad1a9bdaf5eb7c90b98d1299c2a28c326b8f8d6f4ffaefeb6021b",
+    "scope": "Exact single-mod with the 163 station option. Verified owner lists for fleet preparation.",
+    "lifetime": "Persistent numerical keys only. Revalidate each dispatch. No retained object pointers.",
+    "fallback": "Unselected or rejected keeps the station projection. Busy, malformed or unsupported groups use 163.",
+    "order_after": [
+      "modifier_numeric",
+      "station163"
+    ],
+    "sites": [
+      3082682,
+      3828807,
+      3078331
+    ]
+  },
+  "access1642": {
+    "ticks": 10,
+    "phase": 0,
+    "default_enabled": true,
+    "activation": "mylitleopt_access1642.json",
+    "contract": "d51af6e41abda8cc73ba64a610c0e89eeb47ce467a809163a75fce07ba57c014",
+    "proof": "5625fb50c5cc9761ded492f2e6adc6a8078ecfea99e15e260e986d7152f4c604",
+    "scope": "Exact single-mod only. Noncombat AI fleets only.",
+    "lifetime": "Current validated IDs, day and world generation.",
+    "fallback": "Unselected, player, combat, transit or rejected uses native daily checks. No change to arrival.",
+    "days": 30,
+    "order_after": [
+      "modifier_numeric",
+      "discarded_ship_list",
+      "evade164",
+      "community_diplomacy"
+    ],
+    "site": 14152299
+  },
+  "orders1642": {
+    "ticks": 10,
+    "phase": 0,
+    "default_enabled": true,
+    "activation": "mylitleopt_orders1642.json",
+    "contract": "aec4c03bb41e003d449e46bcc963bd94ade3e24089541559faa9d094e309f99d",
+    "proof": "5625fb50c5cc9761ded492f2e6adc6a8078ecfea99e15e260e986d7152f4c604",
+    "scope": "Exact single-mod only. Noncombat AI fleets only.",
+    "lifetime": "No retained state.",
+    "fallback": "Unselected, player, combat, transit or rejected uses native daily checks. No change to arrival.",
+    "days": 7,
+    "order_after": [
+      "modifier_numeric",
+      "discarded_ship_list",
+      "evade164"
+    ],
+    "site": 14152428
+  },
+  "links165": {
+    "ticks": 10,
+    "phase": 0,
+    "default_enabled": true,
+    "activation": "mylitleopt_links165.json",
+    "contract": "78052672165496f45c1c7e7f44b735b243df9750f980d2ce368c71632bca32ee",
+    "proof": "adf100012412e0fae4eff6c122704290dab1eeca56906227ae6cdd43ddd15af5",
+    "scope": "AI country link checks in main ship pass",
+    "lifetime": "Current validated IDs, day and world generation.",
+    "fallback": "Unselected, changed build, unsupported mode or bad input uses the original implementation.",
+    "days": 1,
+    "order_after": [
+      "modifier_numeric",
+      "discarded_ship_list",
+      "evade164",
+      "orders1642",
+      "access1642",
+      "community_diplomacy"
+    ],
+    "sites": [
+      8137488,
+      3130456
+    ]
+  },
+  "cooldowns165": {
+    "ticks": 10,
+    "phase": 0,
+    "default_enabled": true,
+    "activation": "mylitleopt_cooldowns165.json",
+    "contract": "d6bd92abf8ae11f7ded16f5ce4c68ffcf4b6e4934b385ec93968b1e38aec72dc",
+    "proof": "adf100012412e0fae4eff6c122704290dab1eeca56906227ae6cdd43ddd15af5",
+    "scope": "Both ship cooldown flags, exact dates",
+    "lifetime": "No retained state.",
+    "fallback": "Unselected, changed build, unsupported mode or bad input uses the original implementation.",
+    "days": 1,
+    "order_after": [
+      "modifier_numeric",
+      "discarded_ship_list",
+      "evade164",
+      "orders1642",
+      "access1642"
+    ],
+    "sites": [
+      14387233
+    ]
+  },
+  "arrival165": {
+    "ticks": 10,
+    "phase": 0,
+    "default_enabled": true,
+    "activation": "mylitleopt_arrival165.json",
+    "contract": "ad284db7f0a6befbf2ba1e3e1ce89efc4fc0971228484d5c92c7af174563692c",
+    "proof": "adf100012412e0fae4eff6c122704290dab1eeca56906227ae6cdd43ddd15af5",
+    "scope": "Confirmed AI planet arrivals outside combat",
+    "lifetime": "No retained state.",
+    "fallback": "Unselected, changed build, unsupported mode or bad input uses the original implementation.",
+    "days": 7,
+    "order_after": [
+      "modifier_numeric",
+      "discarded_ship_list",
+      "evade164",
+      "orders1642",
+      "access1642"
+    ],
+    "sites": [
+      14162411
+    ]
+  },
+  "deadlines1651": {
+    "ticks": 10,
+    "phase": 0,
+    "default_enabled": true,
+    "activation": "mylitleopt_deadlines1651.json",
+    "contract": "ed6205c5745a2c08924c03a1e4bec9c6e5680b0329db65ad288100a94b0abd6e",
+    "proof": "aa6c32ade3db12abcf927bb64e6aade627489157a6938fb98339e3d87cee6e84",
+    "scope": "Weekly all-AI proposal and vote queues",
+    "lifetime": "No retained data.",
+    "fallback": "Unselected, invalid, mixed, human, changed image or bad time uses the native handler.",
+    "days": 7,
+    "order_after": [
+      "modifier_numeric",
+      "discarded_ship_list",
+      "evade164",
+      "orders1642",
+      "access1642",
+      "links165",
+      "cooldowns165",
+      "arrival165"
+    ],
+    "sites": [
+      8137511,
+      8137522
+    ]
+  },
+  "regen1652": {
+    "ticks": 10,
+    "phase": 0,
+    "default_enabled": true,
+    "activation": "mylitleopt_regen1652.json",
+    "contract": "a6674650572b8c7a9aa59b949304d255a68671bd6ee6cb51c1a7fe2821eef168",
+    "proof": "b9d05fcfc73daa4b3734fed0747101b2dc2883336a93aa679801e6c1524bb9fb",
+    "scope": "Undamaged ships out of combat, regeneration rates only",
+    "lifetime": "Full IDs, owner, control, uninterrupted days and world epoch.",
+    "fallback": "Unselected, invalid, damaged, combat or interrupted state uses daily recomputation.",
+    "days_ai": 360,
+    "days_player": 30,
+    "order_after": [
+      "community_diplomacy",
+      "modifier_numeric",
+      "discarded_ship_list",
+      "evade164",
+      "orders1642",
+      "access1642",
+      "links165",
+      "cooldowns165",
+      "arrival165",
+      "deadlines1651"
+    ],
+    "sites": [
+      14387172
+    ]
+  },
+  "defaults1653": {
+    "enabled": [
+      "access1642",
+      "ai_decisions153",
+      "ai_orders153",
+      "arrival165",
+      "atlas164",
+      "cooldowns165",
+      "deadlines1651",
+      "designation1601",
+      "evade164",
+      "event1631",
+      "fleet_empty154",
+      "job_projection156",
+      "links165",
+      "ministers162",
+      "orders1642",
+      "production160",
+      "regen1652",
+      "science1601",
+      "station163"
+    ],
+    "settings": {
+      "mylitleopt_planning153.json": [
+        "ai_orders153",
+        "ai_decisions153"
+      ],
+      "mylitleopt_fleet154.json": [
+        "fleet_empty154"
+      ],
+      "mylitleopt_projection156.json": [
+        "job_projection156"
+      ],
+      "mylitleopt_calendar1601.json": [
+        "science1601",
+        "designation1601"
+      ],
+      "mylitleopt_annual161.json": [
+        "production160"
+      ],
+      "mylitleopt_ministers162.json": [
+        "ministers162"
+      ],
+      "mylitleopt_station163.json": [
+        "station163"
+      ],
+      "mylitleopt_event1631.json": [
+        "event1631"
+      ],
+      "mylitleopt_evade164.json": [
+        "evade164"
+      ],
+      "mylitleopt_atlas164.json": [
+        "atlas164"
+      ],
+      "mylitleopt_access1642.json": [
+        "access1642"
+      ],
+      "mylitleopt_orders1642.json": [
+        "orders1642"
+      ],
+      "mylitleopt_links165.json": [
+        "links165"
+      ],
+      "mylitleopt_cooldowns165.json": [
+        "cooldowns165"
+      ],
+      "mylitleopt_arrival165.json": [
+        "arrival165"
+      ],
+      "mylitleopt_deadlines1651.json": [
+        "deadlines1651"
+      ],
+      "mylitleopt_regen1652.json": [
+        "regen1652"
+      ]
+    },
+    "never_enable": [
+      "ai_mining151"
+    ],
+    "single_mod": true,
+    "physical_stations": true
+  },
+  "build": "e70ee57b67fe3373913da12f28e0bd6dfd994db873bb31b6bb727f4950f65bbc"
+}

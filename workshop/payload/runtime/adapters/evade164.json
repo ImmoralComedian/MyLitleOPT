@@ -1,0 +1,144 @@
+{
+  "world": 53844888,
+  "owner": {
+    "$bytes": [
+      14148944,
+      790,
+      "7b910a922e97b8435f5cd26e8f4420d9fd016a236d07b3f068be814a89e9b403"
+    ]
+  },
+  "guards": [
+    {
+      "rva": 14152344,
+      "bytes": {
+        "$bytes": [
+          14149272,
+          31,
+          "c4c0e4d4637691eb203c84137598a9c9f16b55987332d62387c044b4e3787587"
+        ]
+      }
+    },
+    {
+      "rva": 1873408,
+      "bytes": {
+        "$bytes": [
+          1870336,
+          3,
+          "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619"
+        ]
+      }
+    },
+    {
+      "rva": 14265552,
+      "bytes": {
+        "$bytes": [
+          14262480,
+          8,
+          "61351b72a99f4a106a0075ee5c293e174e102142cc169de5412f8433dd1f593a"
+        ]
+      }
+    },
+    {
+      "rva": 14158752,
+      "bytes": {
+        "$bytes": [
+          14155680,
+          2103,
+          "33370362fb8fd0ad4a4034e6e6c89f831ffd3b9aa0f5491b366f70c1c44f5396"
+        ]
+      }
+    },
+    {
+      "rva": 14158496,
+      "bytes": {
+        "$bytes": [
+          14155424,
+          116,
+          "91a16c8e7a7ad7f4858e2c5789447245b5137876e54ee17c9324c4220b5fd918"
+        ]
+      }
+    },
+    {
+      "rva": 13342512,
+      "bytes": {
+        "$bytes": [
+          13339440,
+          304,
+          "e614ba1f5bbe9a52b592d2c6f18efe37e9bdf5e61ab41e2afbea6e2a3b46467b"
+        ]
+      }
+    },
+    {
+      "rva": 13342816,
+      "bytes": {
+        "$bytes": [
+          13339744,
+          611,
+          "731dc154e1f3fba194f0f4cdef278d3007217f6312357189b8c67aff9824914f"
+        ]
+      }
+    }
+  ],
+  "types": [
+    {
+      "slot": 39371120,
+      "target": 1873408
+    },
+    {
+      "slot": 39600816,
+      "target": 1873408
+    },
+    {
+      "slot": 39600848,
+      "target": 14265552
+    }
+  ],
+  "sites": [
+    {
+      "site": 14152347,
+      "before": {
+        "$bytes": [
+          14149275,
+          5,
+          "df270adfb79e00b4413e1459b599e9266e57e076eddd54e85aeb97fc42cd4d1d"
+        ]
+      },
+      "export": "evade164"
+    }
+  ],
+  "native": {
+    "path": {
+      "$dll": "evade164_06c3bbdfb99299cc.dll"
+    },
+    "dll_sha256": "d03d5083c1017e56a590728452e909f722384a984ad7b7d3c03739b7e3719025",
+    "source_sha256": "06c3bbdfb99299cc6352b29195f1b97a310c624ddc470d0c2390dd7dd9ae3b00",
+    "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "binary": {
+      "exports": [
+        "configure164",
+        "evade164"
+      ],
+      "unwind": [
+        "evade164"
+      ],
+      "sections": 5,
+      "size": 24576,
+      "imports": []
+    }
+  }
+}

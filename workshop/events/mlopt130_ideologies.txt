@@ -1,0 +1,100 @@
+namespace = mlopt130
+
+# One yearly galaxy pulse. Founding must use a country event: the vanilla
+# can_generate_ideology trigger uses ROOT in its communications check.
+event = {
+ id = mlopt130.1 hide_window = yes is_triggered_only = yes
+ trigger = { has_force_of_will_dlc = yes years_passed >= 10 
+				ideologies_enabled = yes
+}
+ immediate = {
+  if = {
+   limit = { has_force_of_will_dlc = yes ideologies_enabled = yes }
+
+  every_country = {
+   limit = { is_ai = yes is_country_type = default }
+   country_event = { id = mlopt130.2 }
+  }
+  # A load callback runs before the native world becomes live. Queue the census
+  # for the next game day, after founding and full world initialization. Durable
+  # native stamps make repeated load requests harmless.
+  random_country = {
+   limit = { is_ai = yes is_country_type = default }
+   country_event = { id = mlopt130.4 days = 1 }
+  }
+ 
+  }
+ }
+}
+
+country_event = {
+ id = mlopt130.2 hide_window = yes is_triggered_only = yes
+ trigger = {
+  has_force_of_will_dlc = yes years_passed >= 10
+  is_ai = yes is_country_type = default
+ 
+				ideologies_enabled = yes
+}
+ immediate = {
+  if = {
+   limit = { has_force_of_will_dlc = yes ideologies_enabled = yes }
+
+  set_variable = { which = mlopt130_enabled value = 1 }
+  if = {
+   limit = {
+    NOT = { has_country_flag = mlopt130_seed_checked }
+    OR = { exists = ideology can_generate_ideology = yes }
+   }
+   set_country_flag = mlopt130_seed_checked
+   if = {
+    limit = { NOT = { exists = ideology } can_generate_ideology = yes }
+    random = { chance = 30 mlopt130_found_ideology = yes }
+   }
+   # Prevent another founder lottery through the ordinary faction AI.
+   # Human ideology creation checks this flag only while is_ai = yes.
+   set_country_flag = cannot_codify_ideology
+  }
+ 
+  }
+ }
+}
+
+event = {
+ id = mlopt130.3 hide_window = yes is_triggered_only = yes
+ trigger = { has_force_of_will_dlc = yes years_passed >= 10 
+				ideologies_enabled = yes
+}
+ immediate = {
+  if = {
+   limit = { has_force_of_will_dlc = yes ideologies_enabled = yes }
+
+  random_country = {
+   limit = { is_ai = yes is_country_type = default }
+   country_event = { id = mlopt130.4 }
+  }
+ 
+  }
+ }
+}
+
+# The native delayed-event queue needs a concrete scope. This one country
+# dispatches the galaxy census; durable yearly stamps prevent duplicate work.
+country_event = {
+ id = mlopt130.4 hide_window = yes is_triggered_only = yes
+ trigger = {
+  has_force_of_will_dlc = yes years_passed >= 10
+  is_ai = yes is_country_type = default
+ 
+				ideologies_enabled = yes
+}
+ immediate = {
+  if = {
+   limit = { has_force_of_will_dlc = yes ideologies_enabled = yes }
+
+  set_variable = { which = mlopt130_annual_command value = 0 }
+  change_variable = { which = mlopt130_annual_command value = 1 }
+  clear_variable = mlopt130_annual_command
+ 
+  }
+ }
+}

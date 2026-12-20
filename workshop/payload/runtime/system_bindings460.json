@@ -1,0 +1,780 @@
+{
+  "filelist_collection": {
+    "body_sha256": "12456f6a3141f67b0d10b6cc60ca240a0de872d5fa505366b17b82d228f30da6",
+    "roots": [
+      "cfg",
+      "filelistCheck",
+      "filelistBase",
+      "filelistModule",
+      "filelistBindings",
+      "filelistEntry",
+      "filelistReplacement",
+      "filelistOriginal"
+    ]
+  },
+  "country_calendar": {
+    "body_sha256": "7d09f0d23d85ec2ffeee6a79b1e7dc7c13efb26a1035f4b32459ca134f209883",
+    "roots": [
+      "cfg",
+      "calendarEmitPolicy",
+      "calendarEmitEdict",
+      "calendarFailed",
+      "calendarCheck",
+      "calendarPrepare",
+      "calendarRestore",
+      "calendarCommit",
+      "calendarInstall",
+      "calendarKeep"
+    ]
+  },
+  "sector_bfs": {
+    "body_sha256": "b4212f321f41cff05c9f28c4ff3419b1e2040eefa5f0bc2e582712f7ecc99919",
+    "roots": [
+      "cfg",
+      "bytes",
+      "check",
+      "write",
+      "le32",
+      "call",
+      "relay",
+      "storage",
+      "originalStrict",
+      "originalLoose",
+      "base",
+      "gameSlot",
+      "dbSlot",
+      "tidFn",
+      "symbols",
+      "cm",
+      "nativeModule",
+      "nativeInfo",
+      "fn",
+      "stateSize",
+      "configure",
+      "metric",
+      "names",
+      "reportMetrics",
+      "keepAlive"
+    ]
+  },
+  "access_cache": {
+    "body_sha256": "419054d45fc54fd32fc48adb6448c7c15835362d659224a7b9177588c5dbeae1",
+    "roots": [
+      "cfg",
+      "bytes",
+      "check",
+      "write",
+      "le32",
+      "call",
+      "relay",
+      "loopPatch",
+      "base",
+      "storage",
+      "gameSlot",
+      "originalRefresh",
+      "originalPermission",
+      "lock",
+      "symbols",
+      "publishLeaf",
+      "cm",
+      "nativeModule",
+      "nativeInfo",
+      "fn",
+      "stateSize",
+      "configure",
+      "tid",
+      "metric",
+      "summary",
+      "registryMetric",
+      "probes",
+      "names",
+      "report",
+      "keepAlive"
+    ]
+  },
+  "discarded_ship_list": {
+    "body_sha256": "863ac05e791dbf5e989dc85042f5a1e1267fe900d42e1b6eadfe1fa50310b5ac",
+    "roots": [
+      "cfg",
+      "bytes",
+      "check",
+      "write",
+      "original",
+      "nop",
+      "result"
+    ]
+  },
+  "combined_and": {
+    "body_sha256": "49344514119788d6643d382b45323734817bc5c193c503102f0dd237f84610e2",
+    "roots": [
+      "cfg",
+      "bytes",
+      "check",
+      "write",
+      "rel32",
+      "jump",
+      "addTable",
+      "deleteTable",
+      "prepare",
+      "keepAlive"
+    ]
+  },
+  "system_membership": {
+    "body_sha256": "ba8ca576c6dfdfd61cbc9c3f48e2fcc2d74a246d0b90006af3f0cc185a371405",
+    "roots": [
+      "cfg",
+      "bytes",
+      "check",
+      "write",
+      "le32",
+      "call",
+      "state",
+      "code",
+      "helperBytes",
+      "invoke",
+      "relay",
+      "metrics",
+      "patch",
+      "keepAlive"
+    ]
+  },
+  "secondary_membership": {
+    "body_sha256": "a7ab06564c01050da6b527fa065bda9271b412654fba2f26d8c8c583f55c9a53",
+    "roots": [
+      "cfg",
+      "bytes",
+      "check",
+      "write",
+      "le32",
+      "call",
+      "state",
+      "code",
+      "helperBytes",
+      "invoke",
+      "relay",
+      "metrics",
+      "relocate",
+      "fastTail",
+      "adapter",
+      "keepAlive"
+    ]
+  },
+  "country_modifiers": {
+    "body_sha256": "b79176c6e695be1f96e98af692268ee6506b7da6b4dc011eddf4e0d2229cfa74",
+    "roots": [
+      "cfg",
+      "base",
+      "bytes",
+      "check",
+      "worldSlot",
+      "world",
+      "dll",
+      "exports",
+      "bindings",
+      "values",
+      "bind",
+      "bindSelector",
+      "traditionBindings",
+      "bindTradition",
+      "lookup",
+      "imageBase",
+      "unwind",
+      "keep",
+      "metric",
+      "disabled",
+      "stateBytes",
+      "selectorDisabled",
+      "traditionDisabled",
+      "names"
+    ]
+  },
+  "modifier_numeric": {
+    "body_sha256": "f25b0cc2e6f43d0d0e9790702eaa4ac727523da29d1d2a087aa23cbc6e8dfe2a",
+    "roots": [
+      "cfg",
+      "batchJump",
+      "batchBytes",
+      "batchCheck",
+      "batchNumericLoopReady",
+      "prepareBatchGate",
+      "modifierFailed",
+      "modifierModules",
+      "modifierPrepare",
+      "modifierUnregister",
+      "modifierRestore",
+      "modifierCommit",
+      "modifierInstall",
+      "modifierKeep"
+    ]
+  },
+  "route_core": {
+    "body_sha256": "687f3cd5c0f4672a6b56e7376901f9d295177b113e4379f6e97ce7ec93b583bc",
+    "roots": [
+      "cfg",
+      "routeConfig",
+      "routeEmitAccess",
+      "routeEmitEdge",
+      "routeFailed",
+      "routeCheck",
+      "routeCall",
+      "routeModule",
+      "routeRegister",
+      "routeUnregister",
+      "routePrepare",
+      "routeRestore",
+      "routeCommit",
+      "routeInstall",
+      "routeKeep"
+    ]
+  },
+  "job_system_sources": {
+    "body_sha256": "36599b920b6a4a32ed8eabefb9997dfa8fe62b65764424576ade1f1c6a03b745",
+    "roots": [
+      "cfg",
+      "jobRel",
+      "jobCheck",
+      "jobPrepare",
+      "jobInstall",
+      "jobKeepAlive"
+    ]
+  },
+  "population_quarter": {
+    "body_sha256": "358a20efdd3f2d52d47baec4a2a1fe3e96e30fb6e8380f9c514c840dde0d8cd3",
+    "roots": [
+      "cfg",
+      "popBytes",
+      "popCheck",
+      "popRel",
+      "popPrepare",
+      "popInstall",
+      "populationKeep"
+    ]
+  },
+  "population_schedule": {
+    "body_sha256": "e7b35641ff0cde6f647efb893b45c43fa377a0a5aca6f1f052c23991f8c0058c",
+    "roots": [
+      "cfg",
+      "scheduleCheck",
+      "scheduleInstall",
+      "scheduleKeep"
+    ]
+  },
+  "population_reuse": {
+    "body_sha256": "785f4e3a503052a8d00a69aba17ffd35a6d7c6e04785e3f76a93b94bacdff68f",
+    "roots": [
+      "cfg",
+      "reuseBytes",
+      "reuseCheck",
+      "reuseRel",
+      "reuseHabitability",
+      "reuseInstall",
+      "reuseKeep"
+    ]
+  },
+  "population_core": {
+    "body_sha256": "d435adb8f4e664a25c8d6ba56ee333c91d733ed149e4ca077c86cd2e7a76c4d1",
+    "roots": [
+      "cfg",
+      "populationCheck",
+      "populationRelays",
+      "populationCommit",
+      "populationInstall",
+      "populationKeep"
+    ]
+  },
+  "assignment_incremental": {
+    "body_sha256": "fcfcd78b20b0efd6bf5b7ee546edc0dfbf855083ceb94e8ace80d7e9d8fdff85",
+    "roots": [
+      "cfg",
+      "preparationCheck",
+      "preparationRelays",
+      "preparationCommit",
+      "preparationInstall",
+      "preparationKeep"
+    ]
+  },
+  "ai_reuse": {
+    "body_sha256": "27801f47d1ed42c971f8e5631b74fc77036226a0d44fcab055269aeb48a76a25",
+    "roots": [
+      "cfg",
+      "preparationCheck",
+      "preparationRelays",
+      "preparationCommit",
+      "preparationInstall",
+      "preparationKeep"
+    ]
+  },
+  "relay_network": {
+    "body_sha256": "746772aea57ad6b57f4714ad6301407f72e7586e5c3c7aeaac21103ccc4b614e",
+    "roots": [
+      "cfg",
+      "preparationCheck",
+      "preparationRelays",
+      "preparationCommit",
+      "preparationInstall",
+      "preparationKeep"
+    ]
+  },
+  "relay_budget": {
+    "body_sha256": "fcfcd78b20b0efd6bf5b7ee546edc0dfbf855083ceb94e8ace80d7e9d8fdff85",
+    "roots": [
+      "cfg",
+      "preparationCheck",
+      "preparationRelays",
+      "preparationCommit",
+      "preparationInstall",
+      "preparationKeep"
+    ]
+  },
+  "fauna_schedule": {
+    "body_sha256": "fcfcd78b20b0efd6bf5b7ee546edc0dfbf855083ceb94e8ace80d7e9d8fdff85",
+    "roots": [
+      "cfg",
+      "preparationCheck",
+      "preparationRelays",
+      "preparationCommit",
+      "preparationInstall",
+      "preparationKeep"
+    ]
+  },
+  "aura_schedule": {
+    "body_sha256": "971cb9f801a6250ac6f273981114f809454be964f74b61bff71505c0a20ff0aa",
+    "roots": [
+      "cfg",
+      "auraCheck",
+      "auraInstall",
+      "auraKeep"
+    ]
+  },
+  "storm_schedule": {
+    "body_sha256": "fd03b7d3687559e2e0195a67e838aa0e1eef3dd5e6174aeebdca81c48ee7efa2",
+    "roots": [
+      "cfg",
+      "stormCheck",
+      "stormInstall",
+      "stormKeep"
+    ]
+  },
+  "machine_automod": {
+    "body_sha256": "84348e73216cce135496c2ac0dfc0a07ddf6be5a10809626ed6e6691b90cdaaa",
+    "roots": [
+      "cfg",
+      "bytesCheck",
+      "relative",
+      "gateCode",
+      "machineInstall",
+      "machineKeep"
+    ]
+  },
+  "biogenesis_growth": {
+    "body_sha256": "fcfcd78b20b0efd6bf5b7ee546edc0dfbf855083ceb94e8ace80d7e9d8fdff85",
+    "roots": [
+      "cfg",
+      "preparationCheck",
+      "preparationRelays",
+      "preparationCommit",
+      "preparationInstall",
+      "preparationKeep"
+    ]
+  },
+  "ui_tree": {
+    "body_sha256": "128579339748ea43c197f4ff8fb4cb789c59c6f39dedc39e33cd7efc823abd84",
+    "roots": [
+      "cfg",
+      "ui69Check",
+      "ui69Executable",
+      "ui69Install",
+      "ui69State"
+    ]
+  },
+  "vivarium_ui": {
+    "body_sha256": "cb56713f19139c04330db90a3318b05ab34f1da5d36e4fbea4dca6bf95684402",
+    "roots": [
+      "cfg",
+      "base59",
+      "check59",
+      "applied59"
+    ]
+  },
+  "archive_ui": {
+    "body_sha256": "dddfd029b398d974cf058abd99155a2a0c1bd65eaa4b5713da508a4fc7154e84",
+    "roots": [
+      "cfg",
+      "archiveBase",
+      "archiveCheck",
+      "archiveModule",
+      "archiveBindings",
+      "archivePage",
+      "archiveExports",
+      "archiveChanges",
+      "archiveApplied"
+    ]
+  },
+  "psionic_ui": {
+    "body_sha256": "37286e88441a4ce31dc5083754148fc211c698ffd6d4179bfe314da84e6b8749",
+    "roots": [
+      "cfg",
+      "shroudBase",
+      "shroudCheck",
+      "shroudModule",
+      "shroudBindings",
+      "shroudPage",
+      "shroudExports",
+      "shroudChanges",
+      "shroudApplied"
+    ]
+  },
+  "fleet_icon_ui": {
+    "body_sha256": "c3ecc7d92431683c997a60e10680b3efa9c7456d75530dde129c1cb1feafdc32",
+    "roots": [
+      "cfg",
+      "fleetIconsBase",
+      "fleetIconsCheck",
+      "fleetIconsModule",
+      "fleetIconsPage",
+      "fleetIconsRelative",
+      "fleetIconsChanges",
+      "fleetIconsApplied"
+    ]
+  },
+  "community_diplomacy": {
+    "body_sha256": "2ebee68375e204c4457a377dcb72d2d5ab1dc0390572c68d1c06e95cf1535904",
+    "roots": [
+      "cfg",
+      "communityBase",
+      "communityCheck",
+      "communityWorld",
+      "communityModule",
+      "communityBindings",
+      "communityExport",
+      "communityPage",
+      "communityChanges",
+      "communityApplied",
+      "opinionKeep",
+      "intelKeep",
+      "visibilityKeep",
+      "casusKeep",
+      "factionKeep",
+      "willpowerKeep",
+      "utopiaKeep",
+      "paragonsKeep",
+      "megacorpKeep",
+      "federationKeep",
+      "nomadsKeep",
+      "designKeep",
+      "megaKeep",
+      "fixed124Keep",
+      "ideology130Keep",
+      "economy138Keep"
+    ]
+  },
+  "combat_core": {
+    "body_sha256": "fe624d9f5b03c8f5d0d37f8dc30372b8be3553d59e8593334a635b75ce13626d",
+    "roots": [
+      "cfg",
+      "combatFailed",
+      "combatCheck",
+      "combatModules",
+      "combatCall",
+      "combatPrepare",
+      "combatRestore",
+      "combatCommit",
+      "combatInstall",
+      "combatKeep",
+      "battle125Keep"
+    ]
+  },
+  "ui_common": {
+    "body_sha256": "18d7a7106b8493cf4d34c7337e65200787201af7847def05f6ee27444fe89d92",
+    "roots": [
+      "cfg",
+      "uiBase",
+      "uiCheck",
+      "uiModule",
+      "uiBindings",
+      "uiPage",
+      "uiRelative",
+      "uiChanges",
+      "uiApplied",
+      "uiVisualKeep",
+      "uiVisualWorld",
+      "uiInput94"
+    ]
+  },
+  "ui_layout": {
+    "body_sha256": "3c9e6a1ac82f04fda663c7655c9331afc5b51df9ee1a75414d71ae5c456959d3",
+    "roots": [
+      "cfg",
+      "ui70Check",
+      "ui70Executable",
+      "ui70Rollback",
+      "ui70Install",
+      "ui70State"
+    ]
+  },
+  "exhibit_rule": {
+    "body_sha256": "7d33b167c97b32e1120d62caea2c17aced23eae139635f0d68374b747c58fb6f",
+    "roots": [
+      "cfg",
+      "ui72Keep",
+      "ui72Check",
+      "ui72Export",
+      "ui72Bind",
+      "ui72Relay",
+      "ui72Write",
+      "ui72Apply",
+      "ui72Install",
+      "ui72State"
+    ]
+  },
+  "map_visibility": {
+    "body_sha256": "ea8f5428280bafc029ae9f4f0cd957e79cf6bcf766d9a81130974cf5cfec3c5e",
+    "roots": [
+      "cfg",
+      "map75Check",
+      "map75Export",
+      "map75Configure",
+      "map75Rollback",
+      "map75Install",
+      "map75State"
+    ]
+  },
+  "map_updates": {
+    "body_sha256": "fe2608c315a88118a81834a8721bdb3240edbca2ec0eb31b56091f64ef141549",
+    "roots": [
+      "cfg",
+      "map77Keep",
+      "map77Check",
+      "map77Export",
+      "map77Pointer",
+      "map77Rel32",
+      "map77Write",
+      "map77Relay",
+      "map77Bytes",
+      "map77Install",
+      "map77State"
+    ]
+  },
+  "worker_wait": {
+    "body_sha256": "efb4595b1b537c786655f6fc10eb5418a83fb6507e1f03fef0e1c8cc9c5ff06f",
+    "roots": [
+      "cfg",
+      "gateBytes",
+      "gateCheck",
+      "gateRel",
+      "gateModule",
+      "gateKeep",
+      "gateNative",
+      "gateRelays",
+      "gateApply",
+      "gateInstall"
+    ]
+  },
+  "ai_orders153": {
+    "body_sha256": "d745462de0125379838b155b4cbe08eeaa3ddfcf911bc03f6f684846f680fc5b",
+    "roots": [
+      "cfg",
+      "preparationCheck",
+      "preparationRelays",
+      "preparationCommit",
+      "preparationInstall",
+      "preparationKeep"
+    ]
+  },
+  "ai_decisions153": {
+    "body_sha256": "d745462de0125379838b155b4cbe08eeaa3ddfcf911bc03f6f684846f680fc5b",
+    "roots": [
+      "cfg",
+      "preparationCheck",
+      "preparationRelays",
+      "preparationCommit",
+      "preparationInstall",
+      "preparationKeep"
+    ]
+  },
+  "fleet_empty154": {
+    "body_sha256": "539abb0db0ed223a23673e2389f57097da9ebc2871b1b8abbfacbdd4271e1040",
+    "roots": [
+      "cfg",
+      "preparationCheck",
+      "preparationRelays",
+      "preparationCommit",
+      "preparationInstall",
+      "preparationKeep"
+    ]
+  },
+  "job_projection156": {
+    "body_sha256": "53bf12c639d92e1072d556d072d4a93a5e2fdb3f5ff8173f3c2ca0d5cebfae6b",
+    "roots": [
+      "cfg",
+      "preparationCheck",
+      "preparationRelays",
+      "preparationCommit",
+      "preparationInstall",
+      "preparationKeep"
+    ]
+  },
+  "production160": {
+    "body_sha256": "a89533157ca6f188b65f6e8881da38e6a9a380e57496f9ddaf1eabf26b2ee18e",
+    "roots": [
+      "cfg",
+      "preparationCheck",
+      "preparationRelays",
+      "preparationCommit",
+      "preparationInstall",
+      "preparationKeep"
+    ]
+  },
+  "science1601": {
+    "body_sha256": "89b608eae9654a8a17ff84d60afa4dee5e92a7a42c4edead776bb32a600bd246",
+    "roots": [
+      "cfg",
+      "preparationCheck",
+      "preparationRelays",
+      "preparationCommit",
+      "preparationInstall",
+      "preparationKeep"
+    ]
+  },
+  "designation1601": {
+    "body_sha256": "89b608eae9654a8a17ff84d60afa4dee5e92a7a42c4edead776bb32a600bd246",
+    "roots": [
+      "cfg",
+      "preparationCheck",
+      "preparationRelays",
+      "preparationCommit",
+      "preparationInstall",
+      "preparationKeep"
+    ]
+  },
+  "ministers162": {
+    "body_sha256": "e4a017e867257bb0b467ffdd3d02e8fe83a00c981dd049f10d8872544a5f65df",
+    "roots": [
+      "cfg",
+      "verifyMinisters162",
+      "installMinisters162",
+      "ministers162Result"
+    ]
+  },
+  "station163": {
+    "body_sha256": "2940bb5e8c1f56f358ccb86e7469c0a42a66bcd0cd8efecc5cfc5abbcdd5f2d5",
+    "roots": [
+      "cfg",
+      "station163Check",
+      "station163Relays",
+      "station163Commit",
+      "station163Install",
+      "station163Keep"
+    ]
+  },
+  "event1631": {
+    "body_sha256": "93b69546970720f329858067716eb0cb5b50dc0ead77c8f180a5d8d536451b67",
+    "roots": [
+      "cfg",
+      "event1631Check",
+      "event1631Relays",
+      "event1631Commit",
+      "event1631Install",
+      "event1631Keep"
+    ]
+  },
+  "evade164": {
+    "body_sha256": "93c0bac028099cd6dcb019febb9d32433e1c918ae6a70118b7d92c5c92d211a6",
+    "roots": [
+      "cfg",
+      "evade164Check",
+      "evade164Relays",
+      "evade164Commit",
+      "evade164Install",
+      "evade164Keep"
+    ]
+  },
+  "atlas164": {
+    "body_sha256": "b52fdaee484ca8cd6bb8a358d061dca3eecd38ed9b894b5d154df33f84180c6d",
+    "roots": [
+      "cfg",
+      "atlas164Check",
+      "atlas164Relays",
+      "atlas164Commit",
+      "atlas164Install",
+      "atlas164Keep"
+    ]
+  },
+  "access1642": {
+    "body_sha256": "48dc8a3be1c004fafd5565de633c5a8c7be392fe6de4ac64345a3c54caef07c2",
+    "roots": [
+      "cfg",
+      "access1642Check",
+      "access1642Relays",
+      "access1642Commit",
+      "access1642Install",
+      "access1642Keep"
+    ]
+  },
+  "orders1642": {
+    "body_sha256": "d311242c17f8c66e7608e5d47730cd2f0624df4cb11a829a45c87a578d8072ae",
+    "roots": [
+      "cfg",
+      "orders1642Check",
+      "orders1642Relays",
+      "orders1642Commit",
+      "orders1642Install",
+      "orders1642Keep"
+    ]
+  },
+  "links165": {
+    "body_sha256": "9ec00f8a74b2f4399e79b28389dfbf3eaa82bbdc14f3e2def4fe3b94ddee846a",
+    "roots": [
+      "cfg",
+      "links165Check",
+      "links165Relays",
+      "links165Commit",
+      "links165Install",
+      "links165Keep"
+    ]
+  },
+  "cooldowns165": {
+    "body_sha256": "be89788d07de45f0af259fc52fb2c0d2db1ed0765d7bf0cb024a1c53f4b38a41",
+    "roots": [
+      "cfg",
+      "cooldowns165Check",
+      "cooldowns165Relays",
+      "cooldowns165Commit",
+      "cooldowns165Install",
+      "cooldowns165Keep"
+    ]
+  },
+  "arrival165": {
+    "body_sha256": "c279cad9c7559dbc1707f95220b09031893cb29b01b98b919777c180932131f4",
+    "roots": [
+      "cfg",
+      "arrival165Check",
+      "arrival165Relays",
+      "arrival165Commit",
+      "arrival165Install",
+      "arrival165Keep"
+    ]
+  },
+  "deadlines1651": {
+    "body_sha256": "64e94361e1d1f36f24134a3e05ff492fbb2d289947a1cf2387966e32d1d03c77",
+    "roots": [
+      "cfg",
+      "deadlines1651Check",
+      "deadlines1651Relays",
+      "deadlines1651Commit",
+      "deadlines1651Install",
+      "deadlines1651Keep"
+    ]
+  },
+  "regen1652": {
+    "body_sha256": "2bbb9416262e0d43f7c46de0b721ad4e707c555e3d5f0849ce521b985e99cf3c",
+    "roots": [
+      "cfg",
+      "regen1652Check",
+      "regen1652Relays",
+      "regen1652Commit",
+      "regen1652Install",
+      "regen1652Keep"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+MyLitleOPT 122 — восстановление населения / population recovery
+
+РУССКИЙ
+Версия 122 сохраняет состав населения колоний ИИ в компактном шаблоне внутри
+самого сохранения. В игре остаётся одна служебная группа на колонию. При
+передаче игроку состав восстанавливается. Установщик не читает сохранения.
+
+Перед отключением мода, удалением или откатом на 121:
+1. С включённым MyLitleOPT 122 загрузите нужную партию за обычную империю.
+2. Откройте консоль и выполните: event mlopt122_recovery.1
+3. Дождитесь сообщения об УСПЕШНОМ восстановлении. Если сообщается об ошибке,
+   оставьте мод установленным и сохраните исходную партию отдельно.
+4. Сохраните восстановленную партию в НОВЫЙ файл и выйдите из игры.
+5. Теперь можно выключить мод или запустить Uninstall.cmd.
+
+Повторите для каждой нужной партии. Старые файлы сохранений не меняются и
+по-прежнему требуют мод 122 или совместимую последующую версию. Восстановление
+отключает упрощённую экономику навсегда только в этой партии. Деинсталлятор и
+Repair.cmd не восстанавливают игровое население. Откат файлов на 121 также
+не является откатом состояния партии. Исходные сохранения до 122 не затронуты.
+Ironman/режимы без консоли: штатное восстановление этой командой недоступно;
+для таких партий необходимо сохранять совместимую версию мода.
+
+ENGLISH
+Version 122 stores the population composition of AI colonies as a compact
+template inside the game's save. One service group remains per colony. Human
+ownership restores the actual composition. Setup never reads saved games.
+
+Before disabling, uninstalling, or downgrading to 121:
+1. With MyLitleOPT 122 enabled, load the campaign as a regular empire.
+2. Open the console and run: event mlopt122_recovery.1
+3. Wait for SUCCESSFUL recovery. If recovery reports an error, keep the mod
+   installed and preserve your original save separately.
+4. Save the recovered campaign to a NEW file, then quit the game.
+5. You can now disable the mod or run Uninstall.cmd.
+
+Repeat for each campaign you want to keep. Older save files remain unchanged
+and still require version 122 or a compatible later mod. Recovery permanently
+disables the abstract economy in that campaign only. Neither Uninstall.cmd nor
+Repair.cmd restores saved population. A file rollback to 121 does not roll back
+a campaign. Saves made before version 122 are unaffected.
+Ironman/modes without console access cannot use this recovery command; retain
+a compatible version of the mod for such campaigns.

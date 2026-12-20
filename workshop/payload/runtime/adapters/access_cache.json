@@ -1,0 +1,137 @@
+{
+  "enabled": true,
+  "smoke": false,
+  "fast": true,
+  "native": {
+    "path": {
+      "$dll": "access453_9bdab21e2f732ce7.dll"
+    },
+    "dll_sha256": "b8d228ac04006f4b2023084c3d76e4c6347ac41d7f6d3020a9f14836904328ad",
+    "source_sha256": "9bdab21e2f732ce7f250149d9ffa1725f76517a8deb94efb58d42d5a745d5025",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "binary": {
+      "exports": {
+        "access_mask": 5200,
+        "configure": 4304,
+        "directory_probes": 6128,
+        "metric": 5984,
+        "native_bind": 4112,
+        "refresh": 4480,
+        "registry_metric": 6112,
+        "smoke_audit_schedule": 6784,
+        "smoke_epoch_wrap": 6336,
+        "smoke_registry": 6368,
+        "smoke_reset": 6256,
+        "state_size": 4288,
+        "summary": 6000,
+        "thread_id": 5952
+      },
+      "imports": [],
+      "unwind_entries": 7,
+      "image_size": 24576
+    },
+    "compiler_version": "0.15.2",
+    "symbols": [
+      "state",
+      "game_state_slot",
+      "original_refresh_slot",
+      "original_permission_slot",
+      "registry_lock",
+      "GetCurrentThreadId",
+      "EnterCriticalSection",
+      "LeaveCriticalSection",
+      "publish_slot"
+    ],
+    "cleanup": {
+      "owned_pids": [
+        24488
+      ],
+      "remaining_owned_pids": []
+    },
+    "telemetry": false,
+    "sampled_audits": false,
+    "permission_arguments": 4,
+    "permission_fourth_argument": 0,
+    "port460": {
+      "exe_sha256": "6b23d65a93d2a96b1544fed649d1f383a23e84dbe31082ee25897ab4cef0971c",
+      "revision": 82
+    },
+    "port461": {
+      "exe_sha256": "9b78ebc26d2a11e08a9d19bd158cae23e3b01797eb96505c775311f375948c8f",
+      "revision": 117
+    },
+    "port462": {
+      "exe_sha256": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
+      "revision": 140
+    }
+  },
+  "guards": [
+    {
+      "rva": 3551122,
+      "bytes": {
+        "$bytes": [
+          3548050,
+          26,
+          "f60a34234b1119da72afb19bf210be8a6cf7ada7bf7746b039a948c47ae73fc8"
+        ]
+      }
+    },
+    {
+      "rva": 3796445,
+      "bytes": {
+        "$bytes": [
+          3793373,
+          27,
+          "fe99cd308c6d44570eae982aabb6f4a94db4e56302308ea68e44b60b8011eb16"
+        ]
+      }
+    },
+    {
+      "rva": 8536446,
+      "bytes": {
+        "$bytes": [
+          8533374,
+          56,
+          "bf4d0389c301203f227bcb8f6197b58da132e77e59fc486fbc833aafe40fd468"
+        ]
+      }
+    },
+    {
+      "rva": 8534976,
+      "bytes": {
+        "$bytes": [
+          8531904,
+          32,
+          "440e6d41d496a54c8f74f625f03cd09fba1f1c330b333f204eabbe4c0e87a36c"
+        ]
+      }
+    },
+    {
+      "rva": 8320960,
+      "bytes": {
+        "$bytes": [
+          8317888,
+          32,
+          "60d1ff279b132f93f13864eca14d6346202961db7d07a9363e688f5629b34aaa"
+        ]
+      }
+    }
+  ],
+  "rules_sha256": "78371a2bef2240c98ff51210a15ea427db1ecf318f5d049107cbd385b793173b",
+  "harness": null,
+  "source": "#define FAST_ACCESS 1\n/* Own scoped memoization adapter; original game predicates remain unchanged. */\ntypedef unsigned int U32;\ntypedef unsigned short U16;\ntypedef unsigned char U8;\ntypedef long long I64;\ntypedef void (*RefreshFn)(void *);\ntypedef U8 (*PermissionFn)(void *,int,void *,void *);\nextern void *game_state_slot;\nextern void *original_refresh_slot;\nextern void *original_permission_slot;\nextern char registry_lock[];\nextern U32 GetCurrentThreadId(void);\nextern void EnterCriticalSection(void *);\nextern void LeaveCriticalSection(void *);\n#define THREADS 32\n#define ENTRIES 256\ntypedef struct {void *owner;U32 owner_id,epoch;U16 mask;} Entry;\ntypedef struct {\n volatile U32 tid;\n U32 depth,epoch,actor_id,hours,active,poisoned;\n#if FAST_ACCESS\n U32 audit_countdown;\n#endif\n void *actor,*world;\n I64 refreshes,active_refreshes,masks,hits,misses,fast,audits,mismatches;\n I64 outside,disabled,state_changed,nested,collisions,original_calls;\n Entry entries[ENTRIES];\n} Slot;\ntypedef struct {\n#if FAST_ACCESS\n Slot *volatile directory[64];\n I64 registry_slow_paths;\n#endif\n Slot slots[THREADS];\n volatile U32 enabled,disabled,warmup,stride;\n U32 first_actor,first_owner,first_expected,first_actual;\n I64 no_slot_refreshes;\n} State;\nextern State state;\nstatic U32 id(void *p){return *(U32 *)((char *)p+0x20);}\nU32 state_size(void){return sizeof(State);}\nstatic Slot *slot_for_tid(U32 tid,int create){\n#if FAST_ACCESS\n U32 start=(tid>>2)&63u,index=start;\n for(U32 probe=0;probe<64;probe++,index=(index+1)&63u){\n  Slot *s=state.directory[index];if(!s)break;if(s->tid==tid)return s;\n }\n if(!create||!tid)return 0;\n EnterCriticalSection(registry_lock);state.registry_slow_paths++;\n index=start;\n for(U32 probe=0;probe<64;probe++,index=(index+1)&63u){\n  Slot *s=state.directory[index];\n  if(s){if(s->tid==tid){LeaveCriticalSection(registry_lock);return s;}continue;}\n  for(U32 i=0;i<THREADS;i++)if(!state.slots[i].tid){\n   s=&state.slots[i];s->tid=tid;s->audit_countdown=state.stride;\n   /* Aligned x64 pointer publication through an implicit-LOCK XCHG leaf. */\n   extern void publish_slot(void *,void *);\n   publish_slot((void *)&state.directory[index],s);\n   LeaveCriticalSection(registry_lock);return s;\n  }\n  break;\n }\n LeaveCriticalSection(registry_lock);return 0;\n#else\n for(int i=0;i<THREADS;i++){\n  Slot *s=&state.slots[i];\n  if(create&&!s->tid){EnterCriticalSection(registry_lock);if(!s->tid)s->tid=tid;LeaveCriticalSection(registry_lock);}\n  if(s->tid==tid)return s;\n }\n return 0;\n#endif\n}\nstatic Slot *find_slot(int create){return slot_for_tid(GetCurrentThreadId(),create);}\nvoid configure(U32 enabled,U32 warmup,U32 stride){\n state.enabled=enabled;state.warmup=warmup;state.stride=stride;\n#if FAST_ACCESS\n /* Configuration is cold and only performed while no test/game work is running. */\n for(U32 i=0;i<THREADS;i++)state.slots[i].audit_countdown=stride?stride-(U32)(state.slots[i].hits%stride):0;\n#endif\n}\nstatic int should_audit(Slot *s){\n#if FAST_ACCESS\n int due=0;\n if(state.stride){if(s->audit_countdown<=1){due=1;s->audit_countdown=state.stride;}else s->audit_countdown--;}\n return s->audits<state.warmup||due;\n#else\n return s->audits<state.warmup||(state.stride&&s->hits%state.stride==0);\n#endif\n}\nstatic U16 original_mask(Slot *s,void *actor,void *owner){\n PermissionFn original=(PermissionFn)original_permission_slot;U16 value=0;\n for(int type=0;type<6;type++)if(original(actor,type,owner,0))value|=(U16)(1u<<(type+8));\n if(s)s->original_calls+=6;\n return value;\n}\nvoid refresh(void *actor){\n RefreshFn original=(RefreshFn)original_refresh_slot;Slot *s=find_slot(1);\n if(!s){EnterCriticalSection(registry_lock);state.no_slot_refreshes++;LeaveCriticalSection(registry_lock);original(actor);return;}\n s->refreshes++;s->depth++;\n if(s->depth!=1){s->nested++;s->poisoned=1;original(actor);s->depth--;return;}\n s->actor=actor;s->actor_id=actor?id(actor):0;s->world=game_state_slot;s->poisoned=0;\n s->active=actor&&s->world&&*((U8 *)s->world+0xa0)==1;\n s->hours=s->active?*(U32 *)((char *)s->world+0xc0):0;\n if(s->active)s->active_refreshes++;\n if(++s->epoch==0){for(int i=0;i<ENTRIES;i++)s->entries[i].epoch=0;s->epoch=1;}\n original(actor);\n s->active=0;s->actor=0;s->world=0;s->depth=0;\n}\nU16 access_mask(void *actor,void *owner){\n Slot *s=find_slot(0);\n if(!s)return original_mask(0,actor,owner);\n s->masks++;\n if(!state.enabled||state.disabled){s->disabled++;return original_mask(s,actor,owner);}\n if(s->depth!=1||!s->active||s->poisoned||!actor||!owner||actor!=s->actor){s->outside++;return original_mask(s,actor,owner);}\n if(game_state_slot!=s->world||*(U32 *)((char *)s->world+0xc0)!=s->hours||id(actor)!=s->actor_id){\n  s->state_changed++;s->poisoned=1;return original_mask(s,actor,owner);\n }\n U32 owner_id=id(owner);Entry *e=&s->entries[owner_id&(ENTRIES-1)];\n if(e->epoch==s->epoch&&e->owner==owner&&e->owner_id==owner_id){\n  s->hits++;\n  if(should_audit(s)){\n   U16 actual=original_mask(s,actor,owner);s->audits++;\n   if(actual!=e->mask){\n    s->mismatches++;\n    EnterCriticalSection(registry_lock);\n    if(!state.disabled){state.first_actor=s->actor_id;state.first_owner=owner_id;state.first_expected=e->mask;state.first_actual=actual;}\n    state.disabled=1;LeaveCriticalSection(registry_lock);\n   }\n   return actual;\n  }\n  s->fast++;return e->mask;\n }\n if(e->epoch==s->epoch)s->collisions++;\n s->misses++;U16 value=original_mask(s,actor,owner);\n e->owner=owner;e->owner_id=owner_id;e->mask=value;e->epoch=s->epoch;\n return value;\n}\nU32 thread_id(U32 i){return state.slots[i].tid;}\ndouble metric(U32 i,U32 key){\n Slot *s=&state.slots[i];\n switch(key){case 0:return (double)s->refreshes;case 1:return (double)s->active_refreshes;\n case 2:return (double)s->masks;case 3:return (double)s->hits;case 4:return (double)s->misses;\n case 5:return (double)s->fast;case 6:return (double)s->audits;case 7:return (double)s->mismatches;\n case 8:return (double)s->outside;case 9:return (double)s->disabled;case 10:return (double)s->state_changed;\n case 11:return (double)s->nested;case 12:return (double)s->collisions;case 13:return (double)s->original_calls;}\n return 0;\n}\nU32 summary(U32 k){switch(k){case 0:return state.disabled;case 1:return state.first_actor;case 2:return state.first_owner;case 3:return state.first_expected;case 4:return state.first_actual;case 5:return (U32)state.no_slot_refreshes;}return 0;}\ndouble registry_metric(void){\n#if FAST_ACCESS\n return (double)state.registry_slow_paths;\n#else\n return -1;\n#endif\n}\nU32 directory_probes(U32 slot){\n#if FAST_ACCESS\n U32 tid=state.slots[slot].tid;if(!tid)return 0;\n U32 index=(tid>>2)&63u;\n for(U32 i=0;i<64;i++,index=(index+1)&63u){Slot *s=state.directory[index];if(!s)return 0;if(s->tid==tid)return i+1;}\n#endif\n return 0;\n}\n/* Only invoked by the isolated synthetic suite, never through live-game RPC. */\nvoid smoke_reset(void){U8 *p=(U8 *)&state;for(U32 i=0;i<sizeof(State);i++)p[i]=0;}\nvoid smoke_epoch_wrap(void){Slot *s=find_slot(1);if(s)s->epoch=0xffffffffu;}\nU32 smoke_registry(U32 tid,U32 create){Slot *s=slot_for_tid(tid,create);return s?(U32)(s-state.slots)+1:0;}\nU32 smoke_audit_schedule(U32 warmup,U32 stride,U32 count){\n /* No large stack frame: synthetic tests run alone and reset state afterwards. */\n Slot *s=&state.slots[0];U8 *p=(U8 *)s;for(U32 i=0;i<sizeof(Slot);i++)p[i]=0;\n state.warmup=warmup;state.stride=stride;\n#if FAST_ACCESS\n s->audit_countdown=stride;\n#endif\n for(U32 hit=1;hit<=count;hit++){\n  s->hits++;int want=s->audits<warmup||(stride&&hit%stride==0),got=should_audit(s);\n  if(want!=got)return hit;if(got)s->audits++;\n }\n return 0;\n}\n"
+}

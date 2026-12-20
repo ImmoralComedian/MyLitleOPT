@@ -1,0 +1,24 @@
+namespace = mlopt127
+# AI: this event is scheduled only by the existing eight-year compression cycle.
+country_event = {
+ id = mlopt127.1 hide_window = yes is_triggered_only = yes
+ trigger = { mlopt121_country = yes has_biogenesis_dlc = yes }
+ immediate = { set_variable = { which = mlopt127_growth_command value = 8 } }
+}
+# Shared human five-year pulse; individual ship age/birth date is irrelevant.
+country_event = {
+ id = mlopt127.2 hide_window = yes is_triggered_only = yes
+ trigger = { is_ai = no has_biogenesis_dlc = yes }
+ immediate = { set_variable = { which = mlopt127_growth_command value = 5 } }
+}
+
+# Final refit follows class compression and biological growth. No new growth step.
+country_event = {
+ id = mlopt127.3 hide_window = yes is_triggered_only = yes
+ trigger = { mlopt127_cycle_country = yes }
+ immediate = {
+  set_variable = { which = mlopt127_refit_command value = 0 }
+  change_variable = { which = mlopt127_refit_command value = 2 }
+  clear_variable = mlopt127_refit_command
+ }
+}

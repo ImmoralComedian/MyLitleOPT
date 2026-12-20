@@ -1,0 +1,2 @@
+# AI colonization policy; player habitability rules are unchanged.
+NAI = { AI_MIN_HABITABILITY_TO_COLONIZE = 0.60 }

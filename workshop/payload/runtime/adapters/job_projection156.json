@@ -1,0 +1,556 @@
+{
+  "world": 53844888,
+  "guards": [
+    {
+      "rva": 12977104,
+      "bytes": {
+        "$bytes": [
+          12974032,
+          2813,
+          "6d970b4994f1a76081dae54fa9f5353a2fdfbc8427a9dc0d459c8da279701961"
+        ]
+      }
+    },
+    {
+      "rva": 12986336,
+      "bytes": {
+        "$bytes": [
+          12983264,
+          3234,
+          "9745ec99b6daf51a2f2bc0fd7abacee0e9c2737b4af64a4ead988495a1d1062a"
+        ]
+      }
+    },
+    {
+      "rva": 13001744,
+      "bytes": {
+        "$bytes": [
+          12998672,
+          59,
+          "aa400aeee39591a9ca59a3fbbe97593c07f29ac5db65604e6ccc769e45028ad7"
+        ]
+      }
+    },
+    {
+      "rva": 1487888,
+      "bytes": {
+        "$bytes": [
+          1484816,
+          323,
+          "77c069541175f89ba7a3dd64906ad430ee504c681e86cc21ab7bfed43400409e"
+        ]
+      }
+    },
+    {
+      "rva": 15513552,
+      "bytes": {
+        "$bytes": [
+          15510480,
+          1505,
+          "90a97441e2b057faa69780f552a173a389359a64b215af58b501bd80aade5a9a"
+        ]
+      }
+    },
+    {
+      "rva": 15785200,
+      "bytes": {
+        "$bytes": [
+          15782128,
+          432,
+          "0d4952c092272dd9db37010e1ff0800e7b20093db9392e233fdaa88c986240b5"
+        ]
+      }
+    },
+    {
+      "rva": 2967952,
+      "bytes": {
+        "$bytes": [
+          2964880,
+          553,
+          "88675ad1e005afc43b29e83458c533baa3322814610b8d3a9f305240f99fa195"
+        ]
+      }
+    },
+    {
+      "rva": 4227632,
+      "bytes": {
+        "$bytes": [
+          4224560,
+          100,
+          "af30de6319c68cc72ec8e11f816b5315bdbd69221b884d275384ac4749f06b3c"
+        ]
+      }
+    },
+    {
+      "rva": 12975664,
+      "bytes": {
+        "$bytes": [
+          12972592,
+          1439,
+          "faf78ca8108c8047d2f3d2430b931f51a3c505b02fd58404ec3a623abe2f1205"
+        ]
+      }
+    },
+    {
+      "rva": 1877232,
+      "bytes": {
+        "$bytes": [
+          1874160,
+          377,
+          "dea5904dd2d07a6081c2d5c5e8032320d5498ec0a5c54de4b871de54cad24c8f"
+        ]
+      }
+    },
+    {
+      "rva": 2981728,
+      "bytes": {
+        "$bytes": [
+          2978656,
+          970,
+          "a6e3cc6244216cabf8dff758a34df634f168f3f73fcbc59bf4c0dfadcef404a8"
+        ]
+      }
+    },
+    {
+      "rva": 2676720,
+      "bytes": {
+        "$bytes": [
+          2673648,
+          135,
+          "cc82dc8776a760336628d39c1a762dc648271c38803f85bef778a3ff707a9777"
+        ]
+      }
+    },
+    {
+      "rva": 2709584,
+      "bytes": {
+        "$bytes": [
+          2706512,
+          135,
+          "5ab750b2b5c782b766841b3b9837b9898251d728b2bd0d16fe711a9b134b75f6"
+        ]
+      }
+    },
+    {
+      "rva": 1494560,
+      "bytes": {
+        "$bytes": [
+          1491488,
+          152,
+          "7040ab814f21f7de23247334dfd0c822592231a2b653b00cdfd091d30da8cb25"
+        ]
+      }
+    },
+    {
+      "rva": 2644416,
+      "bytes": {
+        "$bytes": [
+          2641344,
+          132,
+          "afcf0920dc173d84dcbfb3ba744e2b4031edb65474ed2dd9ff4cc1e68b365e38"
+        ]
+      }
+    },
+    {
+      "rva": 2983632,
+      "bytes": {
+        "$bytes": [
+          2980560,
+          238,
+          "c47ed3242bbf20302e10cdfb29edfc85a19227e880ca5c0507fa79a264b8dfe5"
+        ]
+      }
+    },
+    {
+      "rva": 2982704,
+      "bytes": {
+        "$bytes": [
+          2979632,
+          138,
+          "56fc779074ca404852d6591966e2767dc2fdbea5e24d4e39bce98b68fbad1265"
+        ]
+      }
+    },
+    {
+      "rva": 2983152,
+      "bytes": {
+        "$bytes": [
+          2980080,
+          479,
+          "42982ad2e6e5e929df0833c496971791477a8f265d08ecdca92b2a07834192fb"
+        ]
+      }
+    },
+    {
+      "rva": 4208304,
+      "bytes": {
+        "$bytes": [
+          4205232,
+          420,
+          "dbf345c13035dcb8f5d9f1d5380f61ce0b5e9f75f14466bef529a18bd0428737"
+        ]
+      }
+    },
+    {
+      "rva": 2986128,
+      "bytes": {
+        "$bytes": [
+          2983056,
+          473,
+          "07b22fa1096fab16d3d61fca6c91e7e4d52cc0fe5d08512cef1d361d32a34c03"
+        ]
+      }
+    },
+    {
+      "rva": 2985328,
+      "bytes": {
+        "$bytes": [
+          2982256,
+          317,
+          "cd6389a8de3c960dac99b93d9db57f08edab5901df0ca5ff84b738648404c859"
+        ]
+      }
+    }
+  ],
+  "types": [
+    [
+      39010816,
+      [
+        2754736,
+        30866848,
+        2980768
+      ]
+    ],
+    [
+      38699888,
+      [
+        1459104,
+        1488224,
+        1488336
+      ]
+    ],
+    [
+      39011272,
+      [
+        2984176,
+        2984304,
+        1549440,
+        1489536
+      ]
+    ],
+    [
+      39011304,
+      [
+        2984528,
+        2984656,
+        1489136,
+        1489536
+      ]
+    ],
+    [
+      39011336,
+      [
+        2984880,
+        2985200,
+        1488336,
+        1488384
+      ]
+    ],
+    [
+      39011376,
+      [
+        1517216,
+        1517760,
+        2985776
+      ]
+    ],
+    [
+      44259248,
+      [
+        39011376
+      ]
+    ]
+  ],
+  "sites": [
+    {
+      "site": 12978771,
+      "before": {
+        "$bytes": [
+          12975699,
+          5,
+          "3ce8c32f2721c91f749d94030e3838d2e1d0c5a2849819a378afb346c383b5ad"
+        ]
+      },
+      "export": "project156"
+    },
+    {
+      "site": 12978955,
+      "before": {
+        "$bytes": [
+          12975883,
+          5,
+          "affb784a92498f2fb14f96448cb05e403bd0e81bf2a169e49250ed83ccea4e21"
+        ]
+      },
+      "export": "project156"
+    },
+    {
+      "site": 12979158,
+      "before": {
+        "$bytes": [
+          12976086,
+          5,
+          "a64353d4bd2c76984aa7bf3fdc69b21d37eb208ba5c3f8b5f410751bb21f5d2b"
+        ]
+      },
+      "export": "project156"
+    },
+    {
+      "site": 12979503,
+      "before": {
+        "$bytes": [
+          12976431,
+          5,
+          "63e798d45815d5b5f3f513b85b3db81183423bdb7cba3c0278a68ea69438ca21"
+        ]
+      },
+      "export": "project156"
+    },
+    {
+      "site": 12979705,
+      "before": {
+        "$bytes": [
+          12976633,
+          5,
+          "3210b98b4e8c5a967e85a1f696e6db9ff9b0d0500000337f9b113480c07022a2"
+        ]
+      },
+      "export": "project156"
+    },
+    {
+      "site": 12988184,
+      "before": {
+        "$bytes": [
+          12985112,
+          5,
+          "281eb4978c43e15dfd3c88c770d436d4909c06469d90e011422a877bf5edb532"
+        ]
+      },
+      "export": "project156"
+    },
+    {
+      "site": 12988378,
+      "before": {
+        "$bytes": [
+          12985306,
+          5,
+          "3a15c7ab1c85ee5f136a606eb46ae7c62c160e4c321d1f05ad34896cd02df942"
+        ]
+      },
+      "export": "project156"
+    },
+    {
+      "site": 12988583,
+      "before": {
+        "$bytes": [
+          12985511,
+          5,
+          "32e86d6c4195518207d5c9e8a25e5673e62b06237f513a9bd4850766c38ae0c6"
+        ]
+      },
+      "export": "project156"
+    },
+    {
+      "site": 12988889,
+      "before": {
+        "$bytes": [
+          12985817,
+          5,
+          "7c76e02994f4a3797b403caa787328003bbbe05832772b591e6f47a76d80d649"
+        ]
+      },
+      "export": "project156"
+    },
+    {
+      "site": 12989089,
+      "before": {
+        "$bytes": [
+          12986017,
+          5,
+          "4c332815541f39a746ad659839ce836015afa21a08b30eb16ac15b4dc3edd66b"
+        ]
+      },
+      "export": "project156"
+    }
+  ],
+  "native": {
+    "path": {
+      "$dll": "projection156_d8a5fff672838d82.dll"
+    },
+    "source_sha256": "d8a5fff672838d82ecfeeb5944240ab69c805d8469ae2d1835d7cd909e092746",
+    "dll_sha256": "95519dd0fea17bddcac42eb8bb92723e529e82f1b668d2d23df66ace357d8f48",
+    "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "exports": {
+      "configure": 4112,
+      "project156": 4240
+    },
+    "binary": {
+      "exports": {
+        "configure": 4112,
+        "project156": 4240
+      },
+      "imports": [],
+      "image_size": 24576,
+      "unwind_entries": 4
+    },
+    "source_revision": 156,
+    "projection156": {
+      "image": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
+      "original": 12975664,
+      "excluded": [
+        13037083,
+        13038299,
+        13039515
+      ],
+      "layout": {
+        "colony": [
+          368
+        ],
+        "modifier": [
+          0,
+          16,
+          24,
+          28,
+          56,
+          64,
+          68,
+          144,
+          152,
+          156,
+          160,
+          176
+        ],
+        "key_vector": [
+          0,
+          8,
+          16,
+          20
+        ],
+        "row": [
+          16,
+          0,
+          8,
+          12
+        ],
+        "catalog": [
+          44313936,
+          44313944,
+          44313948,
+          176,
+          156,
+          168
+        ],
+        "manager": [
+          53847080,
+          20
+        ],
+        "empty": 44259248
+      },
+      "subvectors": [
+        8,
+        48,
+        136
+      ],
+      "scalar_only": true,
+      "selectors": [
+        [
+          [
+            143,
+            145
+          ],
+          [
+            144,
+            146
+          ]
+        ],
+        [
+          [
+            155
+          ],
+          [
+            156
+          ]
+        ],
+        [
+          [
+            150,
+            153
+          ],
+          [
+            151,
+            154
+          ]
+        ],
+        [
+          [
+            140
+          ],
+          [
+            141
+          ]
+        ],
+        [
+          [
+            252
+          ],
+          [
+            253
+          ]
+        ]
+      ],
+      "game_state": [
+        53847000,
+        53844888,
+        54113323,
+        53805792,
+        44315123,
+        44315141,
+        44315122
+      ],
+      "app": [
+        384
+      ],
+      "world": [
+        8,
+        160
+      ],
+      "entry": "Ten statically verified callers in two evaluation functions.",
+      "bounds": "Two or four known keys, catalog size 254..1048576, source sizes 0..4096. No nested data.",
+      "preflight": "Exact image and package. After optional fleet publisher, before inherited general adapters.",
+      "requires": [
+        "_core"
+      ],
+      "scripts": [],
+      "persistent_state": false,
+      "fallback": "Stock six arguments on any miss. Return the destination pointer. No AI commands elided.",
+      "lifetime": "Read only within one call. No retained keys, references, aliases, workers, or saved data. Module and relay owned by preparationKeep until exit.",
+      "dependencies": "4e2fa65eae8e5571ed342511cd81047402afcbabb2ab636b91c51d394957b223",
+      "proof": "5e0e9f7e370ce99b01f5a49a7c22303134cb8d56be0c764706605b2766d34d6d"
+    }
+  }
+}

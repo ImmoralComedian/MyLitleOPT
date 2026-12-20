@@ -1,0 +1,226 @@
+{
+  "world": 53844888,
+  "native": {
+    "path": {
+      "$dll": "relay_network462_cd4e93382c74f462.dll"
+    },
+    "source_sha256": "cd4e93382c74f4628efc4157c8618ed35d4c23b18518c62e65b6ffe9c78e62fd",
+    "dll_sha256": "dcfc23f6297d0a64b2c05b830a60b39af6ad7ff241322acf65a8d4c677586bca",
+    "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "exports": {
+      "changed": 5408,
+      "close_pass": 5008,
+      "configure": 4112,
+      "connected": 5840,
+      "open_pass": 4192
+    },
+    "telemetry": false,
+    "persistent_object_cache": false,
+    "installed": false,
+    "cleanup": {
+      "remaining_owned_pids": []
+    },
+    "test_only": false,
+    "port454": true,
+    "source_revision": 47,
+    "binary": {
+      "exports": {
+        "changed": 5408,
+        "close_pass": 5008,
+        "configure": 4112,
+        "connected": 5840,
+        "open_pass": 4192
+      },
+      "imports": [],
+      "image_size": 880640,
+      "unwind_entries": 6
+    },
+    "port460": {
+      "exe_sha256": "6b23d65a93d2a96b1544fed649d1f383a23e84dbe31082ee25897ab4cef0971c",
+      "revision": 82
+    },
+    "port461": {
+      "exe_sha256": "9b78ebc26d2a11e08a9d19bd158cae23e3b01797eb96505c775311f375948c8f",
+      "revision": 117
+    },
+    "port462": {
+      "exe_sha256": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
+      "revision": 140
+    }
+  },
+  "sites": [
+    {
+      "site": 8137004,
+      "target": 14596192,
+      "export": "open_pass",
+      "before": [
+        232,
+        47,
+        143,
+        98,
+        0
+      ]
+    },
+    {
+      "site": 8137184,
+      "target": 12841520,
+      "export": "connected",
+      "before": [
+        232,
+        75,
+        200,
+        71,
+        0
+      ]
+    },
+    {
+      "site": 8137202,
+      "target": 12471280,
+      "export": "changed",
+      "before": [
+        232,
+        249,
+        33,
+        66,
+        0
+      ]
+    },
+    {
+      "site": 8137227,
+      "target": 12471568,
+      "export": "close_pass",
+      "before": [
+        232,
+        0,
+        35,
+        66,
+        0
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "rva": 1873408,
+      "bytes": [
+        176,
+        1,
+        195
+      ]
+    },
+    {
+      "rva": 7286848,
+      "bytes": {
+        "$bytes": [
+          7283776,
+          32,
+          "4460818e513d8887e3312f96a41f3b74ec56a2bb2a319b70d74785ff6b078132"
+        ]
+      }
+    },
+    {
+      "rva": 8534448,
+      "bytes": {
+        "$bytes": [
+          8531376,
+          32,
+          "ba16206f035cef879445354080feb87e442db115d6620af031cb6c93960f7f93"
+        ]
+      }
+    },
+    {
+      "rva": 8536576,
+      "bytes": {
+        "$bytes": [
+          8533504,
+          32,
+          "813fa580d8fad967cc06ab3f91105b9ee56917ee1b4cbc1b6fe61d0d4f77234d"
+        ]
+      }
+    },
+    {
+      "rva": 8536832,
+      "bytes": {
+        "$bytes": [
+          8533760,
+          32,
+          "374816252e5a297d3ec845d4c323a1bf1ca34045fcc678053f12295d56826e8c"
+        ]
+      }
+    },
+    {
+      "rva": 12471280,
+      "bytes": {
+        "$bytes": [
+          12468208,
+          32,
+          "4db5f92bd3b1cc19d8ff75dc0e5ee5e967269d8d6e5f061e69398df7472ea178"
+        ]
+      }
+    },
+    {
+      "rva": 12471568,
+      "bytes": {
+        "$bytes": [
+          12468496,
+          32,
+          "de7843501edbf5b37f47f369103d449e954217a6e2fd86d45050d546fe2b3162"
+        ]
+      }
+    },
+    {
+      "rva": 12841520,
+      "bytes": {
+        "$bytes": [
+          12838448,
+          32,
+          "00c6aa39b094b3fc840f5dcd7f4a9de572c5cbd3a09f561e2fc99024adba8bc1"
+        ]
+      }
+    },
+    {
+      "rva": 12841664,
+      "bytes": {
+        "$bytes": [
+          9967216,
+          32,
+          "4c914ea4f5d9d4e80d506f1d5206abc6e091f00954733277e1d9af667ea8f4f6"
+        ]
+      }
+    },
+    {
+      "rva": 12844352,
+      "bytes": {
+        "$bytes": [
+          12841280,
+          32,
+          "94e9b95a27c12833d9c5749ede7682a7c75c2de50e38f525b50df58ac39f0ef8"
+        ]
+      }
+    },
+    {
+      "rva": 14596192,
+      "bytes": {
+        "$bytes": [
+          14593120,
+          32,
+          "a3cf8c4d7d15c4839a6cf3ec8d8b74549fd277cc9eaad06b5d0583fc667c3a22"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+mlo51_halfyear_phase = { base = 0 add = trigger:days_passed modulo = 180 }

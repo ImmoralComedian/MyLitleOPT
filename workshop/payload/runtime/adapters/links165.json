@@ -1,0 +1,249 @@
+{
+  "world": 53844888,
+  "owner": {
+    "$bytes": [
+      8131696,
+      4123,
+      "7e27e40b12fd625d2e9ea3fcf0dd0116c01deca24e7e3d79bd9c71fa3dae963c"
+    ]
+  },
+  "extra": [
+    {
+      "$bytes": [
+        3116736,
+        15322,
+        "7bd0b94cb5471ca13398659b8bc9e279f46a4aad04101f9e8a56ce3903d8108d"
+      ]
+    },
+    {
+      "$bytes": [
+        14384416,
+        629,
+        "24df15d03757f013a0423f14a404cea58c88cb683d455648b902de3ad9087eaa"
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "rva": 8137485,
+      "bytes": {
+        "$bytes": [
+          8134413,
+          15,
+          "833947c6ed8b4a198b2de917bbe47d8091a82b6fdf34d2eb2ec6d2c1e7fa177b"
+        ]
+      }
+    },
+    {
+      "rva": 3128121,
+      "bytes": {
+        "$bytes": [
+          3125049,
+          5,
+          "90a77ee6069f684caccd984f1e48ff0c08611ad5e8a7f1aad883dd90fa574697"
+        ]
+      }
+    },
+    {
+      "rva": 3129976,
+      "bytes": {
+        "$bytes": [
+          3126904,
+          7,
+          "e28020dcd502995c8ff3eca1f7766bed8addeff11d8e1f31fe374af63b1dd6b3"
+        ]
+      }
+    },
+    {
+      "rva": 3130060,
+      "bytes": {
+        "$bytes": [
+          3126988,
+          7,
+          "6c69310670dbc29cf56e4dc61b6d79ed5370dd84a7ff0ff006c5cd9948b5f329"
+        ]
+      }
+    },
+    {
+      "rva": 3130368,
+      "bytes": {
+        "$bytes": [
+          3127296,
+          97,
+          "062a048e14bd23ebd8a451433966b2d4c85cc21ee7f750f96a63d07054c2b7a6"
+        ]
+      }
+    },
+    {
+      "rva": 8141360,
+      "bytes": {
+        "$bytes": [
+          8138288,
+          506,
+          "68eadab411fc2c22aab5253b930c7db0d4a260a62bf4ee0d2f41bd360c346d03"
+        ]
+      }
+    },
+    {
+      "rva": 14426544,
+      "bytes": {
+        "$bytes": [
+          14423472,
+          352,
+          "77f7f640dc190b325582b8204f2c3cbfa94875b5531acbaaa04ddfc0a7eccdc7"
+        ]
+      }
+    },
+    {
+      "rva": 14387488,
+      "bytes": {
+        "$bytes": [
+          14384416,
+          12,
+          "d8de98213df86d7dbfe4f03d378657ae6bc26a151bf67b129e8cd52993e74650"
+        ]
+      }
+    },
+    {
+      "rva": 1873408,
+      "bytes": {
+        "$bytes": [
+          1870336,
+          3,
+          "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619"
+        ]
+      }
+    }
+  ],
+  "types": [
+    {
+      "slot": 39371120,
+      "target": 1873408
+    },
+    {
+      "slot": 39600816,
+      "target": 1873408
+    }
+  ],
+  "sites": [
+    {
+      "site": 8137488,
+      "before": {
+        "$bytes": [
+          8134416,
+          5,
+          "4d96b778d2b45a551c553b2b7f4862f0bd2a75363b7b715ecf5c766e1ec726a5"
+        ]
+      },
+      "export": "country165"
+    },
+    {
+      "site": 3130456,
+      "before": {
+        "$bytes": [
+          3127384,
+          5,
+          "653bc6c88c5d2a7e04023bb52c995d7070722f9e0cd455eab59d150e9ad099f6"
+        ]
+      },
+      "export": "ship165"
+    }
+  ],
+  "native": {
+    "path": {
+      "$dll": "links165_9e60a1279a93c1ba.dll"
+    },
+    "dll_sha256": "c9f1947dec46be7fbeb12c53cff659a5770cf6bad7fce7d19fa09e715c6f5d52",
+    "source_sha256": "9e60a1279a93c1ba7efcf65a161595146b53e698ce06d6c136701f8526339634",
+    "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "binary": {
+      "exports": [
+        "configure165",
+        "country165",
+        "repairLifetime165",
+        "ship165"
+      ],
+      "unwind": [
+        "country165",
+        "ship165"
+      ],
+      "sections": 5,
+      "size": 200704,
+      "imports": []
+    }
+  },
+  "resets": [
+    {
+      "rva": 3001456,
+      "name": "world_constructor"
+    },
+    {
+      "rva": 3047920,
+      "name": "world_teardown"
+    },
+    {
+      "rva": 3363856,
+      "name": "country_registry_destructor"
+    },
+    {
+      "rva": 3210800,
+      "name": "single_player_loaded"
+    },
+    {
+      "rva": 3208496,
+      "name": "new_game_started"
+    }
+  ],
+  "lifetime": [
+    {
+      "$bytes": [
+        2998384,
+        9116,
+        "9e4a4df634bae75ae88ad9e51fa219ac1f75415af06f849f8f6d0352cf10d947"
+      ]
+    },
+    {
+      "$bytes": [
+        3044848,
+        414,
+        "f836229083309e716a48fff906b763011f4b8396c33c2dc013853032e81a2aca"
+      ]
+    },
+    {
+      "$bytes": [
+        3360784,
+        302,
+        "13572b2b263adedefe78fdc8a13f3c84b10ab9562ebab5cbc712a7c3e7d522e0"
+      ]
+    },
+    {
+      "$bytes": [
+        3207728,
+        1172,
+        "14c773720d10a734b29f7aeaff9390b6655df317bed536851df530a43c2c62ee"
+      ]
+    },
+    {
+      "$bytes": [
+        3205424,
+        2300,
+        "db12e53ea5f64cb5109410033f8bdb0d2959fc653d3b44b466b398557a69ed3a"
+      ]
+    }
+  ]
+}

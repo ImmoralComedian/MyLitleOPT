@@ -1,0 +1,20 @@
+{
+  "enabled": true,
+  "smoke": false,
+  "context": {
+    "$bytes": [
+      14149345,
+      38,
+      "56e7505bee82cec7fda691d2bd109a05623d05609287dfd7d04178b121385e82"
+    ]
+  },
+  "original": [
+    232,
+    55,
+    101,
+    0,
+    0
+  ],
+  "context_rva": 14152417,
+  "call_rva": 14152436
+}

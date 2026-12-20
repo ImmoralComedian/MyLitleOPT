@@ -1,0 +1,19 @@
+namespace = mlopt_setup
+country_event = {
+    id = mlopt_setup.1
+    title = mlopt_setup_title
+    desc = mlopt_setup_body
+    picture = GFX_evt_ship_in_orbit
+    is_triggered_only = yes
+    trigger = { is_ai = no }
+    immediate = { log = "MyLitleOPT: first-run setup notice shown" }
+    option = { name = mlopt_setup_ok }
+}
+event = {
+    id = mlopt_setup.2
+    hide_window = yes
+    is_triggered_only = yes
+    immediate = {
+        every_playable_country = { limit = { is_ai = no } country_event = { id = mlopt_setup.1 } }
+    }
+}

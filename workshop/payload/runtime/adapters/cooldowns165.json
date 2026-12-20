@@ -1,0 +1,107 @@
+{
+  "world": 53844888,
+  "owner": {
+    "$bytes": [
+      14384048,
+      366,
+      "e81b84bccea068f242bbf895ccaaee28e70ab989c56b8a2f1ec8c54915504e18"
+    ]
+  },
+  "extra": [],
+  "guards": [
+    {
+      "rva": 14387120,
+      "bytes": {
+        "$bytes": [
+          14384048,
+          366,
+          "e81b84bccea068f242bbf895ccaaee28e70ab989c56b8a2f1ec8c54915504e18"
+        ]
+      }
+    },
+    {
+      "rva": 14402672,
+      "bytes": {
+        "$bytes": [
+          14399600,
+          222,
+          "f67189ba6ddb9a41b37759259d84162588d4499dd12bdcc18d975f73ecd054e0"
+        ]
+      }
+    },
+    {
+      "rva": 10913904,
+      "bytes": {
+        "$bytes": [
+          10910832,
+          118,
+          "217c7d58f034c8ee499ed0e6496b80af433dfad3e864590a6eaa6b882f677ede"
+        ]
+      }
+    },
+    {
+      "rva": 10914032,
+      "bytes": {
+        "$bytes": [
+          10910960,
+          109,
+          "4d220c61450fc5cf617651124558cc4542830c7eb1e85a76c0bde5789373c72d"
+        ]
+      }
+    }
+  ],
+  "types": [],
+  "sites": [
+    {
+      "site": 14387233,
+      "before": {
+        "$bytes": [
+          14384161,
+          12,
+          "501967b7b6edd5b8924d12848a4ebc54722ba9ef7294623a138c4373cd150463"
+        ]
+      },
+      "export": "cooldowns165",
+      "prelude": [
+        72,
+        137,
+        250
+      ]
+    }
+  ],
+  "native": {
+    "path": {
+      "$dll": "cooldowns165_09d6d633cf0faa57.dll"
+    },
+    "dll_sha256": "cba50ba3403b50b157c0a9d150dce4150eb3599b859d7e7d090e8d21a183d3f2",
+    "source_sha256": "09d6d633cf0faa577701437be394aa872105b93560226021cf6435615ca27f29",
+    "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "binary": {
+      "exports": [
+        "configure165",
+        "cooldowns165"
+      ],
+      "unwind": [
+        "cooldowns165"
+      ],
+      "sections": 5,
+      "size": 24576,
+      "imports": []
+    }
+  }
+}

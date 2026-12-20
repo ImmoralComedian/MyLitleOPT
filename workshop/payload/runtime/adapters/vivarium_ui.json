@@ -1,0 +1,306 @@
+{
+  "sites": [
+    {
+      "rva": 10729134,
+      "before": [
+        232,
+        221,
+        58,
+        208,
+        0
+      ],
+      "after": [
+        144,
+        144,
+        144,
+        144,
+        144
+      ],
+      "purpose": "tank_draw"
+    },
+    {
+      "rva": 10729146,
+      "before": [
+        232,
+        65,
+        49,
+        124,
+        0
+      ],
+      "after": [
+        144,
+        144,
+        144,
+        144,
+        144
+      ],
+      "purpose": "detail_draw"
+    },
+    {
+      "rva": 23650417,
+      "before": [
+        232,
+        234,
+        1,
+        11,
+        0
+      ],
+      "after": [
+        144,
+        144,
+        144,
+        144,
+        144
+      ],
+      "purpose": "tank_update"
+    },
+    {
+      "rva": 23650429,
+      "before": [
+        232,
+        46,
+        0,
+        183,
+        255
+      ],
+      "after": [
+        144,
+        144,
+        144,
+        144,
+        144
+      ],
+      "purpose": "detail_camera"
+    },
+    {
+      "rva": 23653751,
+      "before": [
+        232,
+        228,
+        9,
+        11,
+        0
+      ],
+      "after": [
+        144,
+        144,
+        144,
+        144,
+        144
+      ],
+      "purpose": "active_tank_targets"
+    },
+    {
+      "rva": 23658108,
+      "before": [
+        232,
+        223,
+        248,
+        10,
+        0
+      ],
+      "after": [
+        144,
+        144,
+        144,
+        144,
+        144
+      ],
+      "purpose": "inactive_tank_targets"
+    },
+    {
+      "rva": 23653144,
+      "before": [
+        232,
+        67,
+        12,
+        11,
+        0
+      ],
+      "after": [
+        144,
+        144,
+        144,
+        144,
+        144
+      ],
+      "purpose": "init_tank_targets"
+    },
+    {
+      "rva": 23653162,
+      "before": [
+        232,
+        1,
+        232,
+        10,
+        0
+      ],
+      "after": [
+        144,
+        144,
+        144,
+        144,
+        144
+      ],
+      "purpose": "init_tank_environment"
+    },
+    {
+      "rva": 24367223,
+      "before": [
+        232,
+        180,
+        2,
+        0,
+        0
+      ],
+      "after": [
+        144,
+        144,
+        144,
+        144,
+        144
+      ],
+      "purpose": "construct_tank_environment"
+    },
+    {
+      "rva": 23653345,
+      "before": [
+        232,
+        234,
+        5,
+        183,
+        255
+      ],
+      "after": [
+        144,
+        144,
+        144,
+        144,
+        144
+      ],
+      "purpose": "init_detail_targets"
+    },
+    {
+      "rva": 23655337,
+      "before": [
+        232,
+        178,
+        230,
+        182,
+        255
+      ],
+      "after": [
+        144,
+        144,
+        144,
+        144,
+        144
+      ],
+      "purpose": "refresh_detail_model"
+    },
+    {
+      "rva": 23660369,
+      "before": [
+        232,
+        10,
+        211,
+        182,
+        255
+      ],
+      "after": [
+        144,
+        144,
+        144,
+        144,
+        144
+      ],
+      "purpose": "select_detail_model"
+    },
+    {
+      "rva": 23660715,
+      "before": [
+        232,
+        176,
+        209,
+        182,
+        255
+      ],
+      "after": [
+        144,
+        144,
+        144,
+        144,
+        144
+      ],
+      "purpose": "deselect_detail_model"
+    },
+    {
+      "rva": 23653465,
+      "before": [
+        232,
+        2,
+        238,
+        182,
+        255
+      ],
+      "after": [
+        144,
+        144,
+        144,
+        144,
+        144
+      ],
+      "purpose": "clear_detail_model"
+    },
+    {
+      "rva": 23653947,
+      "before": [
+        116,
+        59
+      ],
+      "after": [
+        235,
+        59
+      ],
+      "purpose": "skip_tank_model_array"
+    },
+    {
+      "rva": 23650451,
+      "before": [
+        233,
+        136,
+        252,
+        182,
+        255
+      ],
+      "after": [
+        195,
+        144,
+        144,
+        144,
+        144
+      ],
+      "purpose": "detail_input_tail"
+    },
+    {
+      "rva": 23653405,
+      "before": [
+        233,
+        238,
+        232,
+        182,
+        255
+      ],
+      "after": [
+        195,
+        144,
+        144,
+        144,
+        144
+      ],
+      "purpose": "detail_environment_tail"
+    }
+  ],
+  "telemetry": false,
+  "requires_restart": true
+}

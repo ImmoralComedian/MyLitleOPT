@@ -1,0 +1,8 @@
+namespace = mlopt129_civilian
+country_event = {
+ id = mlopt129_civilian.1
+ hide_window = yes
+ is_triggered_only = yes
+ trigger = { is_ai = yes is_country_type = default }
+ immediate = { fire_on_action = { on_action = mlopt129_civilian_service } }
+}

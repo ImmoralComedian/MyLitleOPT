@@ -1,0 +1,198 @@
+{
+  "world": 53844888,
+  "native": {
+    "path": {
+      "$dll": "relay_budget462_b11262ef57a73f95.dll"
+    },
+    "source_sha256": "b11262ef57a73f957f0d65132085da3b13224113b333d09646cd131003979921",
+    "dll_sha256": "2a462840f1dd0c1e7ad8c31c1c1de82ac6ef2b935c6cf3c97287855e1d01e6c4",
+    "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "exports": {
+      "configure": 4112,
+      "potential": 4160
+    },
+    "telemetry": false,
+    "persistent_object_cache": false,
+    "installed": false,
+    "cleanup": {
+      "remaining_owned_pids": []
+    },
+    "test_only": false,
+    "port454": true,
+    "source_revision": 47,
+    "binary": {
+      "exports": {
+        "configure": 4112,
+        "potential": 4160
+      },
+      "imports": [],
+      "image_size": 24576,
+      "unwind_entries": 4
+    },
+    "port460": {
+      "exe_sha256": "6b23d65a93d2a96b1544fed649d1f383a23e84dbe31082ee25897ab4cef0971c",
+      "revision": 82
+    },
+    "port461": {
+      "exe_sha256": "9b78ebc26d2a11e08a9d19bd158cae23e3b01797eb96505c775311f375948c8f",
+      "revision": 117
+    },
+    "port462": {
+      "exe_sha256": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
+      "revision": 140
+    }
+  },
+  "sites": [
+    {
+      "site": 13128256,
+      "target": 12894768,
+      "export": "potential",
+      "before": [
+        232,
+        235,
+        111,
+        252,
+        255
+      ]
+    },
+    {
+      "site": 13131629,
+      "target": 12894768,
+      "export": "potential",
+      "before": [
+        232,
+        190,
+        98,
+        252,
+        255
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "rva": 12894768,
+      "bytes": {
+        "$bytes": [
+          5438384,
+          32,
+          "5fc33c563f0eda47622d0710e5be4a81784c10c49f6d3d4ca571e355cc5e55f2"
+        ]
+      }
+    },
+    {
+      "rva": 4355504,
+      "bytes": {
+        "$bytes": [
+          4352432,
+          32,
+          "b77eb15b66b09089903124d562cf3fa6d8354c894d464698dacbc538e6a1cb61"
+        ]
+      }
+    },
+    {
+      "rva": 4354384,
+      "bytes": {
+        "$bytes": [
+          4351312,
+          32,
+          "b04195eb1f9f4570352ea2b57999176f05f620459851472bd808e318a7de0b54"
+        ]
+      }
+    },
+    {
+      "rva": 28371184,
+      "bytes": {
+        "$bytes": [
+          28368112,
+          32,
+          "ffb824500f16fc1808f64eaecf814b914a229466440862920836a54f50560e89"
+        ]
+      }
+    },
+    {
+      "rva": 28382944,
+      "bytes": {
+        "$bytes": [
+          28379872,
+          32,
+          "6bb2dc176299b99ee173b765c61d15167a8f1d9a3b12cb2554426eb623f64a8f"
+        ]
+      }
+    },
+    {
+      "rva": 28704640,
+      "bytes": {
+        "$bytes": [
+          28701568,
+          32,
+          "3185c52286a94c68a141314e7a8915ce5bc271e7377e51802a7c820caeefdac9"
+        ]
+      }
+    },
+    {
+      "rva": 28044672,
+      "bytes": {
+        "$bytes": [
+          5157760,
+          32,
+          "666eaf66d1d345fb27166c79da7c740910a6f73e7ab3dd971da4fe98cfd30632"
+        ]
+      }
+    },
+    {
+      "rva": 28053440,
+      "bytes": {
+        "$bytes": [
+          5157760,
+          32,
+          "666eaf66d1d345fb27166c79da7c740910a6f73e7ab3dd971da4fe98cfd30632"
+        ]
+      }
+    },
+    {
+      "rva": 26890608,
+      "bytes": {
+        "$bytes": [
+          26887536,
+          32,
+          "e8a8a1e901e116a60d2ec7af55af244fb83fbccf623de3c586a06fb6303c50af"
+        ]
+      }
+    },
+    {
+      "rva": 26890752,
+      "bytes": {
+        "$bytes": [
+          9331072,
+          32,
+          "cce589e8ef9fdf5598d632c395e7a454da0764f3dffc1de951f6fce1f389fe3f"
+        ]
+      }
+    },
+    {
+      "rva": 14596192,
+      "bytes": {
+        "$bytes": [
+          14593120,
+          32,
+          "a3cf8c4d7d15c4839a6cf3ec8d8b74549fd277cc9eaad06b5d0583fc667c3a22"
+        ]
+      }
+    }
+  ]
+}
