@@ -9,6 +9,10 @@ MyLitleOPT targets the time it takes a crowded galaxy to advance a day. It reuse
 > [!IMPORTANT]
 > Try it on a separate save with console access. Keep your original. **Restore converted populations before disabling or uninstalling the mod.** [Recovery instructions](docs/players.md#save-recovery)
 
+## Playing with other mods?
+
+Check the [mod compatibility list](docs/compatibility.md) for Workshop links, version-specific fixes, known skips and required combinations. The list also covers development builds.
+
 ## Is it for your campaign?
 
 | What changes | What you might notice |
