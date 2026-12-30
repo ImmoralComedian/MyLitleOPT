@@ -1,0 +1,6 @@
+﻿l_japanese:
+ pop_cat_mlopt122_transition_buffer:0 "集約されたAI人口"
+ pop_cat_mlopt122_transition_buffer_desc:0 "AI経済の簡略化。"
+ mlopt122_recovery_title:0 "MyLitleOPT · 人口の復元"
+ mlopt122_recovery_done:0 "AI人口の構成を復元し、この銀河での経済簡略化を停止しました。新しいファイルに保存し、Stellarisを終了してからアンインストールしてください。以前の変換済みセーブには引き続きMyLitleOPTが必要です。"
+ mlopt122_recovery_failed:0 "復元は未完了です。MyLitleOPTを削除せず、対応するネイティブ版の読み込みを確認してから再試行してください。"

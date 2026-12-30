@@ -2661,10 +2661,10 @@
     },
     "batch": {
       "path": {
-        "$dll": "batch1481_ce0e7a18fe25a8a7.dll"
+        "$dll": "batch181_ff81d3866c460db7.dll"
       },
-      "source_sha256": "ce0e7a18fe25a8a793b7afd9f0135f20ab2e869f624e2544bae818d1b2959f87",
-      "dll_sha256": "7d61f727036e7d4ede980eef716da55179f50b26e96e1193570da6ea7fe06130",
+      "source_sha256": "ff81d3866c460db773848894be9ef854031fa0d8ef5b2b2c144b3e35a72f6a2f",
+      "dll_sha256": "a2fc016b0a732dc3d3da8f1d7e68be2185b394d0432b7f44715deef3da27a64e",
       "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
       "flags": [
         "cc",
@@ -2682,8 +2682,10 @@
         "-Wl,--entry,native_entry"
       ],
       "exports": {
-        "configure": 4112,
-        "try_batch": 4144
+        "configure": 4224,
+        "month173_bind": 4128,
+        "month173_stats": 4096,
+        "try_batch": 4256
       },
       "telemetry": false,
       "test_only": false,
@@ -2693,12 +2695,14 @@
       },
       "binary": {
         "exports": {
-          "configure": 4112,
-          "try_batch": 4144
+          "configure": 4224,
+          "month173_bind": 4128,
+          "month173_stats": 4096,
+          "try_batch": 4256
         },
         "imports": [],
-        "image_size": 499712,
-        "unwind_entries": 1
+        "image_size": 7917568,
+        "unwind_entries": 227
       },
       "port460": {
         "exe_sha256": "6b23d65a93d2a96b1544fed649d1f383a23e84dbe31082ee25897ab4cef0971c",
@@ -2712,17 +2716,17 @@
         "exe_sha256": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
         "revision": 148
       },
-      "source_revision": 148
+      "source_revision": 181
     },
     "layout_index": {
       "path": {
-        "$dll": "layout_index147_9fd34e64bde02138.dll"
+        "$dll": "layout_index182_dc0f52cb444a934a.dll"
       },
-      "source_sha256": "9fd34e64bde021381942ea6b1ef2dcef6f1f9fd8597d7a61989a1ed7bab3fb5d",
-      "dll_sha256": "a9a7a47ac409735a6044751e9229a6f0a741ca8a6850aa928e89caa1029d53e2",
+      "source_sha256": "dc0f52cb444a934a300764f226399ade01750027115b10ed37d250bcd11e7717",
+      "dll_sha256": "35442e729e8a1a18ab1ef85425559b955317cca4a67a14512ee9c893ad1f1274",
       "exports": {
         "li_configure": 4144,
-        "li_lookup": 6224,
+        "li_lookup": 6272,
         "li_pair": 4368,
         "li_pool_bytes": 4128,
         "li_size": 4112
@@ -2734,7 +2738,7 @@
       "binary": {
         "exports": {
           "li_configure": 4144,
-          "li_lookup": 6224,
+          "li_lookup": 6272,
           "li_pair": 4368,
           "li_pool_bytes": 4128,
           "li_size": 4112
@@ -2755,7 +2759,7 @@
         "exe_sha256": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
         "revision": 147
       },
-      "source_revision": 147,
+      "source_revision": 182,
       "flags": [
         "cc",
         "-target",
@@ -2842,17 +2846,17 @@
     },
     "hangar_update": {
       "path": {
-        "$dll": "hangar150_b4ce8dcefa50e726.dll"
+        "$dll": "hangar_update1711_a7da8f9c783f9311.dll"
       },
-      "source_sha256": "b4ce8dcefa50e7266832939c39654e4dac924c6a5f1a48fbdd408d638177dd46",
-      "dll_sha256": "483cd3d443dff2a17646487b00a4f99bc7a206f1fbed6aa9f1752cad5cb7a22c",
+      "source_sha256": "a7da8f9c783f93118cb9296d119563acfe5a227a2cb6bf1e84ed6c1eb09583a9",
+      "dll_sha256": "7732714c5a6df392b1d775b1505be62870ced7d72de8416adbc3c7672eb43e5a",
       "exports": {
         "fleet100_configure": 13280,
-        "fleet100_monthly": 15872,
-        "fleet100_stage_flag": 15504,
+        "fleet100_monthly": 15616,
+        "fleet100_stage_flag": 15248,
         "fleet100_statistics": 13424,
-        "fleet116_contact": 16144,
-        "fleet150_prepare": 17104,
+        "fleet116_contact": 15888,
+        "fleet150_prepare": 16848,
         "fleet_configure": 5120,
         "fleet_record_lookup": 8464,
         "fleet_ship_visit": 7312,
@@ -2873,11 +2877,11 @@
       "binary": {
         "exports": {
           "fleet100_configure": 13280,
-          "fleet100_monthly": 15872,
-          "fleet100_stage_flag": 15504,
+          "fleet100_monthly": 15616,
+          "fleet100_stage_flag": 15248,
           "fleet100_statistics": 13424,
-          "fleet116_contact": 16144,
-          "fleet150_prepare": 17104,
+          "fleet116_contact": 15888,
+          "fleet150_prepare": 16848,
           "fleet_configure": 5120,
           "fleet_record_lookup": 8464,
           "fleet_ship_visit": 7312,
@@ -2896,8 +2900,8 @@
           "world_ship_pass": 9584
         },
         "imports": [],
-        "image_size": 5279744,
-        "unwind_entries": 22
+        "image_size": 5017600,
+        "unwind_entries": 24
       },
       "telemetry": false,
       "worker_threads_added": 0,
@@ -2905,7 +2909,7 @@
       "cleanup": {
         "remaining_owned_pids": []
       },
-      "source_revision": 150,
+      "source_revision": 171,
       "port461": {
         "exe_sha256": "9b78ebc26d2a11e08a9d19bd158cae23e3b01797eb96505c775311f375948c8f",
         "revision": 117
@@ -2990,7 +2994,8 @@
         "fallback": "original contact preparation before any write, owner or table mismatch, special mode or unsupported data",
         "other": "validated ship traversal and bounded signed contact division; original helper retained outside safe interval",
         "recovery": "No save format or aggregation change. Original dependency closure applies."
-      }
+      },
+      "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018"
     }
   },
   "sites": [
@@ -3022,10 +3027,10 @@
   "batch": {
     "native": {
       "path": {
-        "$dll": "batch1481_ce0e7a18fe25a8a7.dll"
+        "$dll": "batch181_ff81d3866c460db7.dll"
       },
-      "source_sha256": "ce0e7a18fe25a8a793b7afd9f0135f20ab2e869f624e2544bae818d1b2959f87",
-      "dll_sha256": "7d61f727036e7d4ede980eef716da55179f50b26e96e1193570da6ea7fe06130",
+      "source_sha256": "ff81d3866c460db773848894be9ef854031fa0d8ef5b2b2c144b3e35a72f6a2f",
+      "dll_sha256": "a2fc016b0a732dc3d3da8f1d7e68be2185b394d0432b7f44715deef3da27a64e",
       "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
       "flags": [
         "cc",
@@ -3043,8 +3048,10 @@
         "-Wl,--entry,native_entry"
       ],
       "exports": {
-        "configure": 4112,
-        "try_batch": 4144
+        "configure": 4224,
+        "month173_bind": 4128,
+        "month173_stats": 4096,
+        "try_batch": 4256
       },
       "telemetry": false,
       "test_only": false,
@@ -3054,12 +3061,14 @@
       },
       "binary": {
         "exports": {
-          "configure": 4112,
-          "try_batch": 4144
+          "configure": 4224,
+          "month173_bind": 4128,
+          "month173_stats": 4096,
+          "try_batch": 4256
         },
         "imports": [],
-        "image_size": 499712,
-        "unwind_entries": 1
+        "image_size": 7917568,
+        "unwind_entries": 227
       },
       "port460": {
         "exe_sha256": "6b23d65a93d2a96b1544fed649d1f383a23e84dbe31082ee25897ab4cef0971c",
@@ -3073,7 +3082,7 @@
         "exe_sha256": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
         "revision": 148
       },
-      "source_revision": 148
+      "source_revision": 181
     },
     "world": 53844888,
     "metadata": 44313936,

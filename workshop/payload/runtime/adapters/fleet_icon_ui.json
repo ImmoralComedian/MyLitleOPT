@@ -1,10 +1,10 @@
 {
   "native": {
     "path": {
-      "$dll": "fleet_icons62_2e5f8747ea026593.dll"
+      "$dll": "fleet_icon_ui180_880ef4ba55be0bfa.dll"
     },
-    "source_sha256": "2e5f8747ea026593ae708b659d87385e5054b5bb1061cada37164bb4d9fd2575",
-    "dll_sha256": "d21d05a914f60dda93d8d145f37eef0208f223444259a210b3e8f162464cf671",
+    "source_sha256": "880ef4ba55be0bfaa5b78519e3353e98cbeb3e511994a273d8ef20ae6e66b5e8",
+    "dll_sha256": "ad6a1eecfa2637c5ed0ae7f053568c840121ec4e1f31d3e5781eebb43cabb920",
     "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
     "flags": [
       "cc",
@@ -39,8 +39,8 @@
         "contains": 4112
       },
       "imports": [],
-      "unwind_entries": 1,
-      "image_size": 36864
+      "image_size": 36864,
+      "unwind_entries": 1
     },
     "port460": {
       "exe_sha256": "6b23d65a93d2a96b1544fed649d1f383a23e84dbe31082ee25897ab4cef0971c",
@@ -53,7 +53,8 @@
     "port462": {
       "exe_sha256": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
       "revision": 140
-    }
+    },
+    "source_revision": 180
   },
   "sites": [
     {

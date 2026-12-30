@@ -1,3 +1,33 @@
+/* 168. Settings for already admitted code. The optional settings adapter binds
+ * one aligned word owned by a process-lifetime DLL before simulation starts.
+ * The word is published with one store. No worker calls JS, IO or the UI.
+ * Without that adapter the launcher's ordinary filtered selection still applies. */
+#include <stdint.h>
+#define MLO168_ALL 0xfffffu
+static _Alignas(8) uint64_t local168=UINT64_C(0x1000fffff);
+static uint64_t *word168=&local168;
+static unsigned limit168=MLO168_ALL;
+static unsigned bound168;
+static inline uint64_t read168(void){return __atomic_load_n(word168,__ATOMIC_ACQUIRE);}
+static inline unsigned on168(unsigned n){return (unsigned)(read168()>>n)&1u;}
+__declspec(dllexport) uint64_t *mlo168_word(void){return &local168;}
+__declspec(dllexport) unsigned mlo168_bind(uint64_t *addr,unsigned mask){
+    if(bound168||!addr||((uintptr_t)addr&7u)||mask>MLO168_ALL)return 0;
+    word168=addr;limit168=mask;bound168=1;
+    return 168;
+}
+__declspec(dllexport) unsigned mlo168_publish(unsigned mask){
+    if(!bound168||word168!=&local168||(mask&~limit168)||
+       ((mask&(1u<<12))&&!(mask&(1u<<9))))return 0;
+    uint64_t v=read168();
+    if((unsigned)v!=mask){
+        if((v>>32)==UINT32_MAX)return 0;
+        __atomic_store_n(word168,((v>>32)+1)*UINT64_C(0x100000000)+mask,__ATOMIC_RELEASE);
+    }
+    return 168;
+}
+__declspec(dllexport) unsigned mlo168_status(void){return (unsigned)read168();}
+
 /* MyLitleOPT 163. No retained object references. Each invocation belongs to
    the current engine range job or its ordered main-thread follow-up. */
 #include <stdint.h>
@@ -48,7 +78,7 @@ static inline int ai163(Byte *c,Byte *base) {
 /* Called only on a mixed owner vector. Never read remote scratch fields
    +8ec/+904/+908, which another worker could be preparing right now. */
 static int daily163(Byte *f,Byte *sys,Byte *ids,uint32_t n,Byte *fleets,Byte *owner,Byte *base){
-    if(!station163(f)||!running163(base,1)||!idle163(f,base)||!ai163(owner,base))return 0;
+    if(!on168(9)||!station163(f)||!running163(base,1)||!idle163(f,base)||!ai163(owner,base))return 0;
     int32_t own=i32(f+0x448);
     if(own!=i32(f+0x44c)||i32(sys+0x1598)!=own||ptr(f)!=base+0x25c43e8)return 0;
     Byte *type=ptr(owner+0x2f28);
@@ -173,7 +203,7 @@ static inline int empty163(Byte *context,Byte *base) {
     Byte *data=ptr(fleets+0x18);
     uint32_t cap=(uint32_t)i32(fleets+0x20);
     if(!data||cap>0x1000000u)return 0;
-    int result=view164(sysid,ids,n,data,cap,gate,oid);
+    int result=on168(12)?view164(sysid,ids,n,data,cap,gate,oid):-1;
     if(result==1)return 1;
     if(result==0)return daily163(source,sys,ids,n,fleets,country,base);
     for(uint32_t j=0;j<n;j++){
@@ -202,7 +232,7 @@ API void dispatch164(Byte *range,uint32_t begin,uint32_t count,uint32_t last){
         run164(range,begin,count,last);
         return;
     }
-    if(range&&count&&running163(fixed163.base,0)&&begin164()){
+    if(on168(12)&&range&&count&&running163(fixed163.base,0)&&begin164()){
         if(atomic_load_explicit(&scope164,memory_order_acquire)!=1)end164();
     }
     run164(range,begin,count,last);

@@ -1,3 +1,53 @@
+#define M_CHANNEL 152
+/* 173.0. Shared by nine independent DLLs. Initialization only before game
+   start. No game address from a previous call is ever dereferenced.
+   The worker owns a static record, never calls the engine or reads its clock.
+   Only the foreground admission code below touches live objects. */
+#include <stdint.h>
+typedef unsigned char MByte;
+typedef uint32_t MU;
+typedef uint64_t MQ;
+#define MX __declspec(dllexport)
+#define MP(x,i) (*(MByte**)((MByte*)(x)+(i)))
+#define MD(x,i) (*(MU*)((MByte*)(x)+(i)))
+#define MLOAD(x) __atomic_load_n(&(x),__ATOMIC_ACQUIRE)
+#define MSTORE(x,y) __atomic_store_n(&(x),(y),__ATOMIC_RELEASE)
+typedef void (*MTask)(void *,void *);
+typedef int (*MSubmit)(MTask,void *,void *);
+typedef struct {MQ epoch,world;MU day,month;} MNow;
+static MQ *m_epoch;
+static MByte *m_base;
+static MSubmit m_submit;
+static _Alignas(64) MQ m_count[12];
+static inline void m_inc(MU i){__atomic_fetch_add(m_count+i,1,__ATOMIC_RELAXED);}
+MX MQ month173_stats(MU i){return i<12?MLOAD(m_count[i]):0;}
+MX MU month173_bind(MByte *base_,MQ *epoch_,MSubmit queue_,MU channel){
+    if(m_base||!base_||!epoch_||((uintptr_t)epoch_&7)||!queue_||channel!=M_CHANNEL)return 0;
+    m_epoch=epoch_;m_submit=queue_;m_base=base_;return 173;
+}
+static inline MU m_hash(MQ a){a^=a>>29;a*=UINT64_C(0x9e3779b97f4a7c15);return (MU)(a^(a>>32));}
+static inline int m_now(MNow *n){
+    MByte *b=m_base;
+    if(!b)return 0;
+    MByte *w=MP(b,0x3359b98),*app=MP(b,0x335a3d8);
+    if(!w||!app||app[0x180]||w[0xa0]!=1||MD(w,8)>=10||b[0x339b42b]||b[0x33502e0]||
+       b[0x2a43207]||b[0x2a431f3]||b[0x2a43205]||!b[0x2a431f2])return 0;
+    MU hour=MD(w,0xc0);
+    if(hour<43800000u||hour>INT32_MAX)return 0;
+    n->world=(uintptr_t)w;n->epoch=MLOAD(*m_epoch);
+    n->day=(hour-43800000u)/24;n->month=n->day/30;
+    return n->epoch!=0;
+}
+static inline MByte *m_resolve(MU db,MU id,MU off){
+    MByte *reg=MP(m_base,db);MU slot=id&0xffffff;
+    if(!reg||id==UINT32_MAX||!MP(reg,24)||MD(reg,32)>0x1000000||slot>=MD(reg,32))return 0;
+    MByte *v=MP(MP(reg,24),16ull*slot+8);return v&&MD(v,off)==id?v:0;
+}
+static inline MByte *m_ai(MU id){
+    MByte *c=m_resolve(0x335a1e8,id,0x20);
+    return c&&c!=MP(m_base,0x3358118)&&!MD(c,0x361c)&&MP(c,0)==m_base+0x258c188?c:0;
+}
+
 #include <emmintrin.h>
 /* Own bounded snapshot cache for one researched country modifier producer.
    Original arithmetic/aggregation remains the authority on every cache miss. */
@@ -174,6 +224,156 @@ static U64 locked_call(Entry *entry, Ptr country, Ptr world) {
     }
     return miss(entry,country,world,day);
 }
+/* Keep the last applied country modifier branch in force for at most 90 days.
+   This producer updates the country's own table. No table pointer or
+   numeric amount is written back. The next unpredicted call rebuilds it. */
+#define M_CAP 512
+typedef struct {MU id,player,stable,until;MQ registry,country;} MRow;
+static int m_prepare(MRow *r,MU day){
+    r->until=day+91u; /* includes the next 90-day pulse */
+    return r->stable!=0;
+}
+/* MRow contains only copied data. Slots cannot be reused until the old
+   callback relinquishes ownership. Empty -> filling -> queued -> working
+   -> published -> leased -> published. No wait on simulation threads. */
+enum { MFree=0, MUse=1, MQueued=2, MReady=3, MBanks=M_CAP*2, MLanes=4 };
+_Static_assert(M_CAP>=128 && !(M_CAP&(M_CAP-1)) && M_CAP<=8192,"monthly bounds");
+typedef struct {
+    _Alignas(64) MU state,month,tag,day;
+    MQ world,epoch;
+    MRow row;
+} MCell;
+typedef struct { _Alignas(64) MQ dirty,parts[MBanks/(64*MLanes)]; MU running; } MLane;
+static MCell m_cells[MBanks];
+static MLane m_lanes[MLanes];
+static inline int m_take(MU *p,MU expected){
+    return __atomic_compare_exchange_n(p,&expected,MUse,0,__ATOMIC_ACQUIRE,__ATOMIC_RELAXED);
+}
+static inline MCell *m_at(MU month,MU hash){
+    return m_cells+(month&1)*M_CAP+(hash&(M_CAP-1));
+}
+#define WINDOW174 90u
+/* 174. Only M148, M151 and M152. A slot never extends its own life.
+   The publisher uses alternate banks; a reader can use either one.
+   Both read and fill lease the row before inspecting non-atomic fields.
+   The clock is in absolute game days. No elapsed time across a reload.
+   Counters 6..11: queries, no ready row, rejected identity/window,
+   rejected caller, uses aged >30 days, uses aged >90 days. */
+static inline MCell *m_read(const MNow *n,MU hash){
+    MCell *best=0;
+    MU seen=0;
+    m_inc(6);
+    for(MU i=0;i<2;++i){
+        MCell *c=m_at(n->month+i,hash);
+        if(MLOAD(c->state)!=MReady||!m_take(&c->state,MReady))continue;
+        seen=1;
+        if(c->epoch!=n->epoch||c->world!=n->world||c->tag!=hash||
+           c->day>=n->day||n->day-c->day>WINDOW174||
+           (best&&c->day<=best->day)){
+            MSTORE(c->state,MReady);
+            continue;
+        }
+        if(best)MSTORE(best->state,MReady);
+        best=c;
+    }
+    if(!best)m_inc(seen?8:7);
+    return best;
+}
+static inline void m_drop(MCell *c){m_inc(9);MSTORE(c->state,MReady);}
+static inline void used174(MCell *c,const MNow *n){
+    MU age=n->day-c->day;
+    if(age>30)m_inc(10);
+    if(age>90)m_inc(11);
+    m_inc(3);
+    MSTORE(c->state,MReady);
+}
+static inline MCell *m_offer(const MNow *n,MU hash){
+    MCell *c=m_at(n->month+1,hash);
+    MU state=MLOAD(c->state);
+    if((state!=MFree&&state!=MReady)||!m_take(&c->state,state))return 0;
+    if(state==MReady&&c->world==n->world&&c->epoch==n->epoch&&
+       c->month==n->month+1&&c->day<=n->day){
+        /* First complete owner wins collisions, not the most recent writer. */
+        MSTORE(c->state,MReady);return 0;
+    }
+    c->month=n->month+1;c->world=n->world;c->epoch=n->epoch;c->day=n->day;c->tag=hash;
+    return c;
+}
+static void m_drain(void *opaque,void *arg){
+    (void)opaque;MLane *lane=(MLane *)arg;
+    for(;;){
+        MQ map=__atomic_exchange_n(&lane->dirty,0,__ATOMIC_ACQ_REL);
+        while(map){
+            MU page=__builtin_ctzll(map);map&=map-1;
+            MQ tasks=__atomic_exchange_n(lane->parts+page,0,__ATOMIC_ACQ_REL);
+            while(tasks){
+                MU bit=__builtin_ctzll(tasks);tasks&=tasks-1;
+                MCell *c=m_cells+((page*MLanes+(MU)(lane-m_lanes))*64+bit);
+                if(!m_take(&c->state,MQueued))continue;
+                int ok=m_prepare(&c->row,c->day);
+                m_inc(ok?1:2);
+                MSTORE(c->state,ok?MReady:MFree);
+            }
+        }
+        if(MLOAD(lane->dirty))continue;
+        __atomic_exchange_n(&lane->running,0,__ATOMIC_ACQ_REL);
+        if(!MLOAD(lane->dirty)||!m_take(&lane->running,0))return;
+    }
+}
+static inline void m_send(MCell *c){
+    MU idx=(MU)(c-m_cells),page=idx/64/MLanes;
+    MLane *lane=m_lanes+((idx/64)%MLanes);
+    m_inc(0);MSTORE(c->state,MQueued);
+    __atomic_fetch_or(&lane->parts[page],UINT64_C(1)<<(idx%64),__ATOMIC_RELEASE);
+    __atomic_fetch_or(&lane->dirty,UINT64_C(1)<<page,__ATOMIC_RELEASE);
+    if(!__atomic_exchange_n(&lane->running,1,__ATOMIC_ACQ_REL)){
+        m_inc(4);
+        if(!m_submit(m_drain,lane,0)){
+            /* No accepted callback, no game work displaced. Drop queued
+               work on that lane. A later offer can submit again. */
+            m_inc(5);
+            for(;;){
+                MQ map=__atomic_exchange_n(&lane->dirty,0,__ATOMIC_ACQ_REL);
+                while(map){
+                    MU p=__builtin_ctzll(map);map&=map-1;
+                    MQ pending=__atomic_exchange_n(lane->parts+p,0,__ATOMIC_ACQ_REL);
+                    while(pending){
+                        MU b=__builtin_ctzll(pending);pending&=pending-1;
+                        MCell *v=m_cells+((p*MLanes+(MU)(lane-m_lanes))*64+b);
+                        if(m_take(&v->state,MQueued))MSTORE(v->state,MFree);
+                    }
+                }
+                __atomic_exchange_n(&lane->running,0,__ATOMIC_ACQ_REL);
+                if(!MLOAD(lane->dirty)||!m_take(&lane->running,0))break;
+            }
+        }
+    }
+}
+
+static U64 m_frozen(Entry *entry,Ptr country,Ptr world){
+    MNow n;MU id=D(country,0x20);
+    if(!m_now(&n)||n.world!=(uintptr_t)world||m_resolve(0x335a1e8,id,0x20)!=country)
+        return locked_call(entry,country,world);
+    MU hash=m_hash(id);MCell *c=m_read(&n,hash);
+    if(c){
+        const MRow *r=&c->row;
+        if(r->id==id&&r->country==(uintptr_t)country&&r->registry==(uintptr_t)*registry_slot&&
+           r->player==D(country,0x361c)&&n.day<r->until){
+            entry->valid=0;used174(c,&n);return hit(entry,country);
+        }
+        m_drop(c);
+    }
+    U64 val=locked_call(entry,country,world);
+    if(!(val&255)&&entry->valid&&n.epoch==MLOAD(*m_epoch)&&m_resolve(0x335a1e8,id,0x20)==country){
+        c=m_offer(&n,hash);
+        if(c){
+            MRow *r=&c->row;r->id=id;r->player=D(country,0x361c);r->stable=1;
+            r->registry=(uintptr_t)*registry_slot;r->country=(uintptr_t)country;m_send(c);
+        }
+    }
+    return val;
+}
+
 API U64 cached_branch(Ptr country) {
     inc(CALLS); Ptr world = *world_slot;
     if (!cache_enabled || __atomic_load_n(&disabled,__ATOMIC_RELAXED) || !active(world)) {
@@ -184,7 +384,7 @@ API U64 cached_branch(Ptr country) {
     if (!__atomic_compare_exchange_n(&entry->lock,&expected,1,0,__ATOMIC_ACQUIRE,__ATOMIC_RELAXED)) {
         inc(BUSY); return rebuild(country);
     }
-    U64 result = locked_call(entry,country,world);
+    U64 result = m_base?m_frozen(entry,country,world):locked_call(entry,country,world);
     __atomic_store_n(&entry->lock,0,__ATOMIC_RELEASE);
     return result;
 }

@@ -34,7 +34,28 @@ class VerificationTests(unittest.TestCase):
         self.assertEqual(1, verify.verify(self.root, self.files))
 
     def test_manifests(self):
-        self.assertLessEqual(verify.inventory("source").items(), verify.inventory("workshop").items())
+        source = verify.inventory("source")
+        full = verify.inventory("workshop")
+        self.assertEqual(len(source), verify.SOURCE_COUNT)
+        self.assertEqual(len(full), verify.WORKSHOP_COUNT)
+        self.assertLessEqual(source.items(), full.items())
+        self.assertIn("payload/runtime/ui_compat/archive183.py", source)
+        self.assertIn("MyLitleOPT-Setup.exe", full)
+        self.assertNotIn("MyLitleOPT-Setup.exe", source)
+
+    def test_modified_inventory(self):
+        original = verify.ROOT
+        folder = self.root / "checksums"
+        folder.mkdir()
+        filename = "source-" + verify.VERSION + ".sha256"
+        data = (original / "checksums" / filename).read_bytes()
+        (folder / filename).write_bytes(data.replace(b"  Check.cmd", b"  Other.cmd"))
+        try:
+            verify.ROOT = self.root
+            with self.assertRaisesRegex(ValueError, "Checksum list differs"):
+                verify.inventory("source")
+        finally:
+            verify.ROOT = original
 
     def test_paths(self):
         folder = self.root / "checksums"
@@ -43,7 +64,8 @@ class VerificationTests(unittest.TestCase):
         original = verify.ROOT
         try:
             verify.ROOT = self.root
-            for names in (["../outside"], ["/root"], ["C:/absolute"], ["file", "File"], ["a/./b"], ["a./b"]):
+            for names in (["../outside"], ["/root"], ["C:/absolute"], ["file", "File"],
+                          ["a/./b"], ["a./b"], ["b", "a"], ["a/ b"], ["a//b"]):
                 with self.subTest(names=names):
                     path.write_text("".join("a" * 64 + "  " + name + "\n" for name in names))
                     with self.assertRaises(ValueError):

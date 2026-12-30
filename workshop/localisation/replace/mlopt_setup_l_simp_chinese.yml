@@ -1,0 +1,8 @@
+﻿l_simp_chinese:
+ FRONT_START: "开始 · Install.cmd"
+ mlopt_setup_title: "安装 MyLitleOPT"
+ mlopt_setup_heading: "§H安装 MyLitleOPT§!"
+ mlopt_setup_bulletin: "1. 退出Stellaris。在启动器的MyLitleOPT菜单中选择§Y在文件夹中显示§!。\n\n2. 关闭启动器并运行§YInstall.cmd§!。从90.1升级也需手动运行一次。之后的更新会在游戏启动时自动安装。\n\n3. 安装完成后，在模组集中启用MyLitleOPT并通过Steam启动游戏。版本号旁应显示§G(+MLOPT)§!。"
+ mlopt_setup_workshop_page: "§H打开创意工坊页面§!"
+ mlopt_setup_body: "$mlopt_setup_bulletin$"
+ mlopt_setup_ok: "知道了"

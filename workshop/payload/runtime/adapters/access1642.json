@@ -98,10 +98,10 @@
   ],
   "native": {
     "path": {
-      "$dll": "fleet1642_8fdb99841d00a909.dll"
+      "$dll": "fleet1642v168_fc06be06a1f59b76.dll"
     },
-    "dll_sha256": "ed3129533e6320e23950652fcea02df36d6ffab033510854b27841556f43b634",
-    "source_sha256": "8fdb99841d00a9095ec7aebef26289336f6d1de48f8c9c93daa5652997be76f2",
+    "dll_sha256": "c2f93b448207f8e0c879417e8e849776322c430efcc43103d3a7fba9950484d2",
+    "source_sha256": "fc06be06a1f59b760730dd3f79362d583ac130462cb993f156c80aca705f09d6",
     "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
     "flags": [
       "cc",
@@ -122,6 +122,10 @@
       "exports": [
         "access1642",
         "configure1642",
+        "mlo168_bind",
+        "mlo168_publish",
+        "mlo168_status",
+        "mlo168_word",
         "orders1642",
         "reset1642"
       ],
@@ -129,8 +133,8 @@
         "access1642",
         "orders1642"
       ],
-      "sections": 5,
-      "size": 3170304,
+      "sections": 6,
+      "size": 3174400,
       "imports": []
     }
   },

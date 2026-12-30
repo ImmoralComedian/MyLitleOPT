@@ -4,11 +4,25 @@
 
 **Stellaris 4.6.2 · Windows x64 · Single-player.** Put MyLitleOPT last. Each fix checks the files it needs on launch and uses temporary copies. Workshop updates and load order can change which fixes apply. Check mylitleopt_compatibility.json in your Stellaris documents folder for your own launch.
 
-The table covers 23 named integrations, dependencies and detection rules. “Matched” means a development build prepared the relevant files in an offline 23-mod test. Only some entries were in that playset. This check covers the indicated feature, not a full campaign. The public [165.3 snapshot](../README.md) predates the new settings tab. Development checks used 170.0. The compatibility scripts were compared with 174.1.
+## Archives in 183.0
+
+The loader can inspect ordinary ZIP32 archives using Store or Deflate. ZIP64, encrypted, split and unsupported archives can still leave a provider unverified. BPVR and the legacy BTS integration require real folders. In `mylitleopt_compatibility.json`, `playset166.providers183` records the position in load order, the Workshop ID when available and a short status. `zip` means the index was read. `missing_path` means no usable path was supplied. `unreadable_archive` means verification failed.
+
+<a id="raptors"></a>
+
+### Animated Raptor Portraits
+
+The archived [original by silfae](https://steamcommunity.com/sharedfiles/filedetails/?id=872596925) stores its `descriptor.mod` in a ZIP using BZIP2 (method 12). The [183.0 reader](../workshop/payload/runtime/ui_compat/archive183.py) cannot verify that archive. The settings tab, version marker and population recovery can become unavailable.
+
+To isolate this, disable the old item in a **copy of your playset** and check the main menu. The author recommends [the newer edition](https://steamcommunity.com/sharedfiles/filedetails/?id=3665532588). This combination has not been tested with MyLitleOPT. Do not assume saves from the old edition are interchangeable. Keep the original playset and save. If `population_supported` is false, do not load a campaign with unrecovered populations. [Recovery guide](players.md#save-recovery)
+
+## Earlier integration checks
+
+The following 23 entries cover integrations, dependencies and detection rules. “Matched” means a development build prepared matching files during a 23-mod test on 170.0. Only some entries were in that playset. The scripts were compared with 174.1. These historical checks do not certify every entry on 183.0. The current [offline tests](tests.md) include a UI Overhaul Dynamic layout.
 
 | Workshop page | Scope | Offline test | What to expect |
 |---|---|---|---|
-| [UI Overhaul Dynamic](https://steamcommunity.com/sharedfiles/filedetails/?id=1623423360) | UI layout | Matched | The new settings tab supports the matching UIOD layout in development. The vivarium and contacts checks are separate. UIOD is optional. |
+| [UI Overhaul Dynamic](https://steamcommunity.com/sharedfiles/filedetails/?id=1623423360) | UI layout | Matched | The settings tab supports the matching UIOD layout. The vivarium and contacts checks are separate. UIOD is optional. |
 | [UI Overhaul Dynamic - Dark UI](https://steamcommunity.com/sharedfiles/filedetails/?id=1993018111) | Requires a pair | Pair absent | The music player adjustment also needs Dark Blue UI Remake and a matching skin. |
 | [! Dark Blue UI Remake](https://steamcommunity.com/sharedfiles/filedetails/?id=2411818376) | Conditional UI fix | Outside test | Graphics references, resource lists and music player positioning, including the combination with Dark UI. |
 | [! Dark Blue UI Universal Patch](https://steamcommunity.com/sharedfiles/filedetails/?id=2641256974) | Conditional UI fix | Outside test | Bottom bar layout for a specific UIOD and Gigastructures patch combination from the 4.4 branch. |
@@ -40,11 +54,23 @@ Avoid combining native accelerators that modify the same game functions.
 
 **Stellaris 4.6.2 · Windows x64 · одиночная игра.** Ставьте MyLitleOPT последним. Исправления применяются к временным копиям. Оригиналы в Workshop сохраняются. После обновления чужого мода или смены порядка загрузки проверьте mylitleopt_compatibility.json в папке документов Stellaris.
 
-В таблице 23 мода, включая зависимости и распознаваемые элементы интерфейса. Часть из них входила в тестовую сборку. «Подготовлено» означает, что при стендовой проверке 170.0 нашлись подходящие файлы. Совместимость всей партии не проверялась. Код этих исправлений сверили с 174.1. В опубликованной 165.3 ещё нет новой вкладки настроек.
+### Архивы в 183.0
+
+Загрузчик проверяет обычные ZIP32 с методами Store и Deflate. ZIP64, многотомные, зашифрованные и неподдерживаемые архивы могут помешать проверке. Для BPVR и старой интеграции BTS нужны папки. В `mylitleopt_compatibility.json` раздел `playset166.providers183` показывает позицию в порядке загрузки, номер Workshop при наличии и статус. При `zip` прочитан каталог архива, при `missing_path` отсутствует путь, при `unreadable_archive` архив не прошёл проверку.
+
+### Animated Raptor Portraits
+
+В [старой версии silfae](https://steamcommunity.com/sharedfiles/filedetails/?id=872596925) файл `descriptor.mod` сжат внутри ZIP методом BZIP2 (код 12). Загрузчик 183.0 не может проверить такой архив. Из-за этого могут пропасть вкладка настроек, метка версии и поддержка восстановления населения.
+
+Для проверки отключите старый мод в **копии игрового набора** и дойдите до главного меню. Автор рекомендует [новое издание](https://steamcommunity.com/sharedfiles/filedetails/?id=3665532588). Мы не проверяли его с MyLitleOPT. Совместимость с прежними сохранениями неизвестна. Сохраните исходный набор и партию. Пока `population_supported` равно `false`, не загружайте партию с невосстановленным населением. [Инструкция](ru.md)
+
+### Результаты прежних проверок
+
+В таблице 23 мода, включая зависимости и распознаваемые элементы интерфейса. Часть из них входила в тестовую сборку. «Подготовлено» означает, что при стендовой проверке 170.0 нашлись подходящие файлы. Код этих исправлений сверили с 174.1. Полную совместимость всех позиций с 183.0 не проверяли. В [стендовые проверки 183.0](tests.md) вошла разметка UI Overhaul Dynamic.
 
 | Страница в Workshop | Что делает MyLitleOPT | Проверка | Условия |
 |---|---|---|---|
-| [UI Overhaul Dynamic](https://steamcommunity.com/sharedfiles/filedetails/?id=1623423360) | В тестовой версии доступна вкладка настроек и упрощённое окно вивария. | Подготовлено | Для вкладки проверяется разметка настроек. Поддержано и штатное окно. |
+| [UI Overhaul Dynamic](https://steamcommunity.com/sharedfiles/filedetails/?id=1623423360) | Вкладка настроек и упрощённое окно вивария проверяются отдельно. | Подготовлено | Для вкладки проверяется разметка настроек. Поддержано и штатное окно. |
 | [UI Overhaul Dynamic - Dark UI](https://steamcommunity.com/sharedfiles/filedetails/?id=1993018111) | Поправляет полосу музыкального плеера в совместной теме. | Нет пары | Только с Dark Blue UI Remake и подходящим оформлением. |
 | [! Dark Blue UI Remake](https://steamcommunity.com/sharedfiles/filedetails/?id=2411818376) | Исправляет отдельные графические ссылки, списки ресурсов и положение плеера. | Вне набора | Отдельные проверки для самостоятельной темы и для сочетания с Dark UI. |
 | [! Dark Blue UI Universal Patch](https://steamcommunity.com/sharedfiles/filedetails/?id=2641256974) | Подстраивает нижнюю панель в связке с патчем интерфейса Gigastructures. | Вне набора | Только для проверенного сочетания с UI Overhaul Dynamic и патчем 4.4. |

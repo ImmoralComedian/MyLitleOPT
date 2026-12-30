@@ -160,10 +160,10 @@
   ],
   "native": {
     "path": {
-      "$dll": "population_reuse462_8451d96e248baa15.dll"
+      "$dll": "population_reuse169_47ca35303f90df66.dll"
     },
-    "dll_sha256": "060ac6c1b2a64fc186baedf54693665a63345c6a5a2a952b9bf2c477db3be020",
-    "source_sha256": "8451d96e248baa1572f034b632ceb4473ba0bd1fb128da55946c6654fc31d2a4",
+    "dll_sha256": "b6c6b280d73479475b19b825fadead2b92851ffcb14eeb7b7d71b55ebfb7b1b2",
+    "source_sha256": "47ca35303f90df66b433daf09f8bdb3a3f0203234d3472f88291dace29ddf986",
     "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
     "flags": [
       "cc",
@@ -182,17 +182,18 @@
     ],
     "binary": {
       "exports": {
-        "common_rights": 5216,
-        "configure": 4096,
-        "configure_ai_economy": 10864,
-        "group_production": 10688,
-        "group_upkeep": 10768,
-        "job_production": 9616,
-        "job_range": 4512,
-        "job_upkeep": 10656,
-        "job_weight": 7520,
-        "promote_groups": 4144,
-        "recipe_resources": 5504
+        "choices169": 4096,
+        "common_rights": 5264,
+        "configure": 4144,
+        "configure_ai_economy": 10944,
+        "group_production": 10768,
+        "group_upkeep": 10848,
+        "job_production": 9664,
+        "job_range": 4560,
+        "job_upkeep": 10736,
+        "job_weight": 7568,
+        "promote_groups": 4192,
+        "recipe_resources": 5552
       },
       "imports": [],
       "image_size": 12587008,
@@ -204,17 +205,18 @@
     "telemetry": false,
     "persistent_object_cache": false,
     "exports": {
-      "common_rights": 5216,
-      "configure": 4096,
-      "configure_ai_economy": 10864,
-      "group_production": 10688,
-      "group_upkeep": 10768,
-      "job_production": 9616,
-      "job_range": 4512,
-      "job_upkeep": 10656,
-      "job_weight": 7520,
-      "promote_groups": 4144,
-      "recipe_resources": 5504
+      "choices169": 4096,
+      "common_rights": 5264,
+      "configure": 4144,
+      "configure_ai_economy": 10944,
+      "group_production": 10768,
+      "group_upkeep": 10848,
+      "job_production": 9664,
+      "job_range": 4560,
+      "job_upkeep": 10736,
+      "job_weight": 7568,
+      "promote_groups": 4192,
+      "recipe_resources": 5552
     },
     "image_size": 12587008,
     "previous_source_sha256": "593061033b455ebcea503c65c6ed3f1a9c484c3f17b796ebbf9c2bd006d06f9d",
@@ -345,7 +347,7 @@
   ],
   "ai_economy": {
     "path": {
-      "$dll": "population_schedule1495_fa70a105d6050614.dll"
+      "$dll": "population_schedule180_84cf9338aa0a8b6c.dll"
     }
   }
 }

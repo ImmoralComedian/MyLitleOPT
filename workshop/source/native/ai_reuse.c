@@ -1,3 +1,63 @@
+#define M_CHANNEL 148
+/* 173.0. Shared by nine independent DLLs. Initialization only before game
+   start. No game address from a previous call is ever dereferenced.
+   The worker owns a static record, never calls the engine or reads its clock.
+   Only the foreground admission code below touches live objects. */
+#include <stdint.h>
+typedef unsigned char MByte;
+typedef uint32_t MU;
+typedef uint64_t MQ;
+#define MX __declspec(dllexport)
+#define MP(x,i) (*(MByte**)((MByte*)(x)+(i)))
+#define MD(x,i) (*(MU*)((MByte*)(x)+(i)))
+#define MLOAD(x) __atomic_load_n(&(x),__ATOMIC_ACQUIRE)
+#define MSTORE(x,y) __atomic_store_n(&(x),(y),__ATOMIC_RELEASE)
+typedef void (*MTask)(void *,void *);
+typedef int (*MSubmit)(MTask,void *,void *);
+typedef struct {MQ epoch,world;MU day,month;} MNow;
+static MQ *m_epoch;
+static MByte *m_base;
+static MSubmit m_submit;
+static _Alignas(64) MQ m_count[12];
+static inline void m_inc(MU i){__atomic_fetch_add(m_count+i,1,__ATOMIC_RELAXED);}
+MX MQ month173_stats(MU i){return i<12?MLOAD(m_count[i]):0;}
+MX MU month173_bind(MByte *base_,MQ *epoch_,MSubmit queue_,MU channel){
+    if(m_base||!base_||!epoch_||((uintptr_t)epoch_&7)||!queue_||channel!=M_CHANNEL)return 0;
+    m_epoch=epoch_;m_submit=queue_;m_base=base_;return 173;
+}
+static inline MU m_hash(MQ a){a^=a>>29;a*=UINT64_C(0x9e3779b97f4a7c15);return (MU)(a^(a>>32));}
+static inline int m_now(MNow *n){
+    MByte *b=m_base;
+    if(!b)return 0;
+    MByte *w=MP(b,0x3359b98),*app=MP(b,0x335a3d8);
+    if(!w||!app||app[0x180]||w[0xa0]!=1||MD(w,8)>=10||b[0x339b42b]||b[0x33502e0]||
+       b[0x2a43207]||b[0x2a431f3]||b[0x2a43205]||!b[0x2a431f2])return 0;
+    MU hour=MD(w,0xc0);
+    if(hour<43800000u||hour>INT32_MAX)return 0;
+    n->world=(uintptr_t)w;n->epoch=MLOAD(*m_epoch);
+    n->day=(hour-43800000u)/24;n->month=n->day/30;
+    return n->epoch!=0;
+}
+static inline MByte *m_resolve(MU db,MU id,MU off){
+    MByte *reg=MP(m_base,db);MU slot=id&0xffffff;
+    if(!reg||id==UINT32_MAX||!MP(reg,24)||MD(reg,32)>0x1000000||slot>=MD(reg,32))return 0;
+    MByte *v=MP(MP(reg,24),16ull*slot+8);return v&&MD(v,off)==id?v:0;
+}
+static inline MByte *m_ai(MU id){
+    MByte *c=m_resolve(0x335a1e8,id,0x20);
+    return c&&c!=MP(m_base,0x3358118)&&!MD(c,0x361c)&&MP(c,0)==m_base+0x258c188?c:0;
+}
+
+/* Immutable after private preflight, before workers. */
+static unsigned omit169,chosen169;
+__declspec(dllexport) unsigned choices169(unsigned mask) {
+    if(chosen169||mask>=16u)return 0;
+    omit169=mask;chosen169=1;return 1;
+}
+#define OFF40 (omit169 & 1u)
+#define OFF41 (omit169 & 2u)
+#define OFF42 (omit169 & 4u)
+#define OFF43 (omit169 & 8u)
 /* Exact numerical snapshots and pass-local military distance sharing.
    No script results, RNG or game objects are retained across planning passes. */
 #include <stdint.h>
@@ -23,7 +83,7 @@ API unsigned fixture_metric(unsigned i){return i<3?metrics[i]:0;}
 #else
 #define MISS(i) ((void)0)
 #endif
-enum {RESOURCES=128,SCORES=256,THREADS=16,TARGETS=2048,SEARCHES=8,THREATS=256};
+enum {RESOURCES=128,SCORES=256,THREADS=16,TARGETS=2048,SEARCHES=8,THREATS=1024};
 typedef struct {unsigned busy,valid,n,special;uint64_t hash;unsigned count;B indices[RESOURCES];int64_t defines[4],values[RESOURCES][7],result;} Score;
 static Score scores[SCORES];
 static const unsigned define_rvas[4]={0x3398bc0,0x3398bd0,0x3398bd8,0x3398bc8};
@@ -33,6 +93,7 @@ static int64_t *score_original(B *plan,int64_t *out,B *economy,B *produce,B *upk
 }
 static uint64_t mix(uint64_t h,uint64_t v){return (h^v)*0x100000001b3ull;}
 API int64_t *resource_score(B *plan,int64_t *out,B *economy,B *produce,B *upkeep){
+    if(OFF40)return score_original(plan,out,economy,produce,upkeep);
     int n=I(P(economy,0x20),12),special_n=I(plan,0x7c);
     if(n<0 || n>RESOURCES || special_n<0 || special_n>256)
         return score_original(plan,out,economy,produce,upkeep);
@@ -93,9 +154,24 @@ API int64_t *resource_score(B *plan,int64_t *out,B *economy,B *produce,B *upkeep
     *out=s->result;__atomic_store_n(&s->busy,0,__ATOMIC_RELEASE);return out;
 }
 typedef struct {B *country,*exception,*start;int64_t power;unsigned special,flags,cloak;int maximum;} Key;
-typedef struct {Key key;int result;int distance[TARGETS];} Search;
+typedef struct {Key key;uint32_t subject181,owner181,origin181;int result;} Search;
 typedef struct {B *country,*system;int cloak;unsigned force,valid,has_true,has_false;int64_t min_true,max_false;} Threat;
-typedef struct {unsigned touched_count;B touched[64];unsigned depth,busy,n,entries,next,threat_busy;unsigned ids[TARGETS];B occupied[TARGETS];Search searches[SEARCHES];Threat threats[THREATS];} Frame;
+/* M055. Numeric layout index. The former arena bound still applies. No change
+   to the engine contract, pass root, thread owners or native fallback. */
+#include <emmintrin.h>
+enum { GRIDS171=96, SPAN171=TARGETS*4, BUCKETS181=256 };
+typedef struct {uint32_t present,id,dist;} Row181;
+_Static_assert(sizeof(Row181)==12,"three fields per map row");
+_Static_assert(SPAN171<=UINT16_MAX&&GRIDS171<=UINT8_MAX,"index range");
+typedef struct {unsigned n,entries,next,base,count,tag,probe;Search searches[SEARCHES];} Grid171;
+typedef struct {unsigned touched_count,depth,busy,hot,victim,threat_busy,nested,cold,miss_threat;
+    uint16_t refs181[THREATS];Threat threats[THREATS];unsigned cursor,used,pressure172;
+    B aliases[BUCKETS181];
+    Grid171 grid[GRIDS171];
+    Row181 next181[SPAN171],mask181[SPAN171];
+    uint16_t filled181[SPAN171];int distances[SEARCHES][SPAN171];} Frame;
+
+static void reset171(Frame *f);
 /* Keep the directory out of the large distance tables. Ownership is
  * acquired per planning pass and released only after all pointers clear. */
 static Frame frames[THREADS];
@@ -112,26 +188,20 @@ static Frame *current(unsigned tid){
     }
     return 0;
 }
-_Static_assert(THREATS==256,"byte-sized threat slot");
+_Static_assert(THREATS==1024,"threat slot range");
 static void forget145(Frame *f){
-    unsigned n=f->touched_count;
-    if(n>=64){
-        for(unsigned j=0;j<THREATS;j++){
-            Threat *t=f->threats+j;t->valid=0;t->country=0;t->system=0;
-        }
-    }else{
-        for(unsigned j=0;j<n;j++){
-            Threat *t=&f->threats[f->touched[j]];
-            t->valid=0;t->country=0;t->system=0;
-        }
+    /* Each active slot is registered once when first used in this pass. */
+    for(unsigned j=0;j<f->touched_count;j++){
+        Threat *t=f->threats+f->refs181[j];t->valid=0;t->country=0;t->system=0;
     }
-    f->touched_count=0;
+    f->touched_count=0;f->miss_threat=0;
 }
+
 API void military_pass(B *planner){
     unsigned tid=thread_id();Frame *f=current(tid);
     if(!tid){FN(0xd1f510,void (*)(B *))(planner);return;}
     if(f){
-        f->depth++;FN(0xd1f510,void (*)(B *))(planner);f->depth--;f->entries=0;
+        f->nested=1;f->depth++;FN(0xd1f510,void (*)(B *))(planner);f->depth--;reset171(f);
         forget145(f);
         return;
     }
@@ -141,11 +211,10 @@ API void military_pass(B *planner){
         if(__atomic_compare_exchange_n(&a145_owners[j].tid,&idle,tid,0,__ATOMIC_ACQUIRE,__ATOMIC_RELAXED)){f=&frames[j];break;}
     }
     if(!f){FN(0xd1f510,void (*)(B *))(planner);return;}
-    f->depth=1;f->busy=0;f->n=0;f->entries=0;f->next=0;f->threat_busy=0;
+    f->depth=1;f->busy=0;f->nested=0;f->cold=0;f->threat_busy=0;
     FN(0xd1f510,void (*)(B *))(planner);
-    for(unsigned i=0;i<SEARCHES;i++){f->searches[i].key.country=0;f->searches[i].key.exception=0;f->searches[i].key.start=0;}
-    forget145(f);
-    f->entries=0;f->n=0;f->depth=0;__atomic_store_n(&a145_owners[f-frames].tid,0,__ATOMIC_RELEASE);
+    reset171(f);forget145(f);
+f->depth=0;__atomic_store_n(&a145_owners[f-frames].tid,0,__ATOMIC_RELEASE);
 }
 typedef B (*ThreatFn)(B *,int64_t *,int,B *,B);
 static B threat_original(B *country,int64_t *power,int cloak,B *system,B force){
@@ -154,25 +223,49 @@ static B threat_original(B *country,int64_t *power,int cloak,B *system,B force){
 /* For strictly positive power the original query either accepts independent of
    power, or compares it with the SAME hostile sum. Zero has a separate branch.
    Reuse only proven sides of that threshold; unknown intervals call the engine. */
+static inline int threat_key181(const Threat *t,B *country,B *system,int cloak,B force){
+    return t->valid&&t->country==country&&t->system==system&&t->cloak==cloak&&t->force==force;
+}
 API B system_threat(B *country,int64_t *power,int cloak,B *system,B force){
-    Frame *f=current(thread_id());int64_t value=*power;
-    if(!f || f->depth!=1 || f->threat_busy || value<=0)return threat_original(country,power,cloak,system,force);
-    uint64_t h=mix(mix((uintptr_t)country>>4,(uintptr_t)system>>4),(uint32_t)cloak);
-    unsigned slot=(unsigned)(h^(h>>32)^force)&(THREATS-1);
-    Threat *t=&f->threats[slot];
-    if(!t->valid || t->country!=country || t->system!=system || t->cloak!=cloak || t->force!=(unsigned)(force!=0)){
-        /* Each valid slot occurs at most once until forget145. With dense
-           traffic switch to clearing the complete fixed-size table. */
-        if(!t->valid&&f->touched_count<64)f->touched[f->touched_count++]=(B)slot;
-        t->country=country;t->system=system;t->cloak=cloak;t->force=force!=0;
-        t->has_true=0;t->has_false=0;t->valid=1;
+    Frame *f=current(thread_id());
+    if(!f||f->depth!=1||f->threat_busy||f->nested||!power||*power<=0)
+        return threat_original(country,power,cloak,system,force);
+    if(f->miss_threat>=1024){
+        /* Sustained scan with no key reuse. Try again after a bounded
+           interval and block nested callbacks throughout the native call. */
+        if(++f->miss_threat==4096)f->miss_threat=0;
+        f->threat_busy=1;B result=threat_original(country,power,cloak,system,force);f->threat_busy=0;
+        return result;
     }
-    if(t->has_true && value>=t->min_true)return 1;
-    if(t->has_false && value<=t->max_false)return 0;
+    int64_t value=*power;
+    /* Regular strides between systems need good dispersion. Ten mixed bits
+       select a candidate. Only exact identity and a proven threshold authorize reuse. */
+    unsigned h=(unsigned)(((uintptr_t)system>>4)+((uintptr_t)country>>6));
+    unsigned bin=(h+((unsigned)cloak*31u+force))*UINT32_C(2654435761)>>22;
+    Threat *t=f->threats+bin;
+    if(!threat_key181(t,country,system,cloak,force)){
+        /* Probe the adjacent lane once. On a third collision preserve the
+           first occupant rather than letting a cyclic walk erase both. */
+        if(t->valid){
+            bin^=1u;t=f->threats+bin;
+            if(threat_key181(t,country,system,cloak,force)){f->miss_threat=0;goto accepted;}
+        }
+        if(!t->valid)f->refs181[f->touched_count++]=(uint16_t)bin;
+        t->country=country;t->system=system;t->cloak=cloak;t->force=force;
+        t->has_true=0;t->has_false=0;t->valid=1;
+        f->miss_threat++;
+    }else{
+        f->miss_threat=0;
+    }
+accepted:
+    if(t->has_true&&value>=t->min_true)return 1;
+    if(t->has_false&&value<=t->max_false)return 0;
     f->threat_busy=1;B result=threat_original(country,power,cloak,system,force);f->threat_busy=0;
+    if(f->nested)return result;
     if(result){t->min_true=value;t->has_true=1;}else{t->max_false=value;t->has_false=1;}
     return result;
 }
+
 typedef int (*DistanceFn)(B *,B *,int64_t *,unsigned,B *,int);
 static int distance_original(B *ctx,B *start,int64_t *power,unsigned cloak,B *map,int maximum){
     MISS(1);return FN(0xf82320,DistanceFn)(ctx,start,power,cloak,map,maximum);
@@ -182,30 +275,180 @@ static unsigned same_key(const Key *a,const Key *b){
         a->power==b->power && a->special==b->special && a->flags==b->flags &&
         a->cloak==b->cloak && a->maximum==b->maximum;
 }
-API int target_distances(B *ctx,B *start,int64_t *power,unsigned cloak,B *map,int maximum){
-    Frame *f=current(thread_id());uint64_t extent=(uint64_t)U(map,20)+map[24]+1;
-    if(!f || f->depth!=1 || f->busy || (U(ctx,28)&~63u) || extent>TARGETS || I(map,16)<1)
+/* Strict input image for a *complete* search. Occupied rows require the
+   original marker byte, the full target ID and an unset (-1) destination.
+   Padding and the ID/result of empty rows have no meaning. The index hash
+   below may miss an old layout but can never authorize a cached result. */
+static inline unsigned probe181(const B *p){return p[0]?U(p,4):UINT32_MAX;}
+static inline unsigned tag181(const B *rows,unsigned n,unsigned count){
+    unsigned h=n*65537u+count;
+    h=h*31u+probe181(rows);
+    h=h*31u+probe181(rows+12*(n>>1));
+    h=h*31u+probe181(rows+12*(n-1));
+    return h*UINT32_C(2654435761);
+}
+static inline __m128i diff181(const B *x,const B *y,const B *mask){
+    __m128i a=_mm_loadu_si128((const __m128i *)x);
+    __m128i b=_mm_loadu_si128((const __m128i *)y);
+    __m128i m=_mm_loadu_si128((const __m128i *)mask);
+    return _mm_and_si128(_mm_xor_si128(a,b),m);
+}
+static inline int single181(const Row181 *want,const B *row){
+    if(row[0]!=want->present)return 0;
+    if(!row[0])return 1;
+    uint64_t payload;
+    __builtin_memcpy(&payload,row+4,sizeof(payload));
+    return payload==(UINT64_C(0xffffffff00000000)|want->id);
+}
+static inline int layout181(const Frame *f,const Grid171 *g,const B *rows,unsigned n){
+    const Row181 *expected=f->next181+g->base;
+    if(n<=2)return single181(expected,rows)&&(n==1||single181(expected+1,rows+12));
+    unsigned i=0;
+    for(;n-i>=4;i+=4){
+        const B *p=rows+12*i,*a=(const B *)(expected+i),*m=(const B *)(f->mask181+g->base+i);
+        __m128i d=_mm_or_si128(diff181(p,a,m),_mm_or_si128(diff181(p+16,a+16,m+16),diff181(p+32,a+32,m+32)));
+        if(_mm_movemask_epi8(_mm_cmpeq_epi8(d,_mm_setzero_si128()))!=65535)return 0;
+    }
+    for(;i<n;i++){
+        if(!single181(expected+i,rows+12*i))return 0;
+    }
+    return 1;
+}
+
+static void retire171(Grid171 *g){
+    for(unsigned i=0;i<g->entries;i++){
+        Key *k=&g->searches[i].key;k->country=0;k->exception=0;k->start=0;g->searches[i].subject181=0;g->searches[i].owner181=0;g->searches[i].origin181=0;
+    }
+    g->entries=0;g->next=0;g->n=0;g->base=0;g->count=0;g->tag=0;g->probe=0;
+}
+static void reset171(Frame *f){
+    for(unsigned a=0;a<f->used;a++)retire171(f->grid+a);
+    f->hot=0;f->victim=0;f->cursor=0;f->used=0;f->pressure172=0;
+}
+/* Strictly disjoint intervals. Invalidate aliases before writing even
+ * the first new ID. No object addresses in the storage allocator. */
+static Grid171 *assign171(Frame *f,unsigned n){
+    unsigned lo=f->cursor<=SPAN171-n?f->cursor:0,hi=lo+n;
+    unsigned use=f->used;
+    for(unsigned a=0;a<f->used;a++){
+        Grid171 *g=f->grid+a;
+        if(g->n&&g->base<hi&&lo<g->base+g->n)retire171(g);
+        if(!g->n)use=a;
+    }
+    if(use==GRIDS171){
+        use=f->victim;f->victim=(use+1)%GRIDS171;
+        retire171(f->grid+use);
+    }else if(use==f->used)f->used++;
+    Grid171 *g=f->grid+use;
+    f->cursor=hi;f->hot=use;g->n=n;g->base=lo;
+    return g;
+}
+static inline Key key171(B *ctx,B *start,int64_t *power,unsigned cloak,int maximum){
+    return (Key){P(ctx,8),P(ctx,16),start,*power,U(ctx,24),U(ctx,28),cloak,maximum};
+}
+static inline int fits181(const Grid171 *g,unsigned n,unsigned count,unsigned probe){
+    return g->n==n&&g->count==count&&g->probe==probe;
+}
+static Grid171 *select181(Frame *f,B *rows,unsigned n,unsigned count,unsigned probe){
+    unsigned tag=tag181(rows,n,count),bucket=tag>>24;
+    unsigned slot=f->aliases[bucket];
+    if(slot<f->used&&slot!=f->hot){
+        Grid171 *g=f->grid+slot;
+        if(g->tag==tag&&fits181(g,n,count,probe)&&layout181(f,g,rows,n)){
+            f->hot=slot;return g;
+        }
+    }
+    for(unsigned i=0;i<f->used;i++){
+        Grid171 *g=f->grid+i;
+        if(i!=slot&&i!=f->hot&&g->tag==tag&&fits181(g,n,count,probe)&&layout181(f,g,rows,n)){
+            f->hot=i;f->aliases[bucket]=(B)i;return g;
+        }
+    }
+    unsigned filled=0;
+    for(unsigned j=0;j<n;j++){
+        B *p=rows+12*j;
+        if(p[0]){
+            if(I(p,8)!=-1)return 0;
+            filled++;
+        }
+    }
+    if(filled!=count)return 0;
+    if(f->used==GRIDS171&&f->cursor<=SPAN171-n&&((++f->pressure172&7u)!=0)){
+        f->cold++;return 0;
+    }
+    Grid171 *g=assign171(f,n);
+    f->aliases[bucket]=(B)f->hot;g->tag=tag;g->probe=probe;g->count=count;
+    filled=0;
+    for(unsigned j=0;j<n;j++){
+        const B *p=rows+12*j;
+        unsigned active=p[0]?UINT32_MAX:0;
+        f->next181[g->base+j]=(Row181){p[0],active?U(p,4):0,UINT32_MAX};
+        f->mask181[g->base+j]=(Row181){255,active,active};
+        if(active)f->filled181[g->base+filled++]=(uint16_t)j;
+    }
+    return g;
+}
+static inline __attribute__((always_inline)) int distances181(B *ctx,B *start,int64_t *power,unsigned cloak,B *map,int maximum,
+                        unsigned subject,unsigned owner,unsigned origin){
+    Frame *f=current(thread_id());
+    if(!f||f->depth!=1||f->busy||f->nested||!map||!ctx||!power||
+       (U(ctx,28)&~63u)||I(map,16)<1||!P(map,8))
         return distance_original(ctx,start,power,cloak,map,maximum);
-    unsigned n=(unsigned)extent;B *rows=P(map,8);unsigned same=f->n==n,count=0;
-    for(unsigned i=0;i<n;i++){
-        B *p=rows+i*12;unsigned present=p[0]!=0;
-        if(present){count++;if(I(p,8)!=-1)return distance_original(ctx,start,power,cloak,map,maximum);}
-        if(f->occupied[i]!=present || (present && f->ids[i]!=U(p,4)))same=0;
+    uint64_t extent=(uint64_t)U(map,20)+map[24]+1;
+    unsigned count=U(map,16),probe=map[24];
+    if(extent>TARGETS||count>extent)return distance_original(ctx,start,power,cloak,map,maximum);
+    /* Keep short probation for scans of a single table with one-off keys.
+       Allow one complete rotation of the directory when grids alternate. */
+    unsigned cutoff=f->used>=16?GRIDS171+8:(f->used>=8?20:12);
+    if(f->cold>=cutoff){
+        if(++f->cold>=cutoff+32)f->cold=0;
+        return distance_original(ctx,start,power,cloak,map,maximum);
     }
-    if(count!=U(map,16))return distance_original(ctx,start,power,cloak,map,maximum);
-    if(!same){
-        f->entries=0;f->n=n;f->next=0;
-        for(unsigned i=0;i<n;i++){f->occupied[i]=rows[i*12]!=0;if(f->occupied[i])f->ids[i]=U(rows,i*12+4);}
+    unsigned n=(unsigned)extent;B *rows=P(map,8);
+    Grid171 *g=f->grid+f->hot;
+    if(!fits181(g,n,count,probe)||!layout181(f,g,rows,n)){
+        g=select181(f,rows,n,count,probe);
+        if(!g)return distance_original(ctx,start,power,cloak,map,maximum);
     }
-    Key key={P(ctx,8),P(ctx,16),start,*power,U(ctx,24),U(ctx,28),cloak,maximum};
-    for(unsigned i=0;i<f->entries;i++)if(same_key(&f->searches[i].key,&key)){
-        Search *s=&f->searches[i];for(unsigned j=0;j<n;j++)if(f->occupied[j])I(rows,j*12+8)=s->distance[j];return s->result;
+    /* m_search already verifies these full IDs. Keep only the numbers.
+       The original export has its own separate, untagged namespace. */
+    Key key=key171(ctx,start,power,cloak,maximum);
+    for(unsigned i=0;i<g->entries;i++){
+        Search *s=&g->searches[i];
+        if(s->subject181!=subject||s->owner181!=owner||s->origin181!=origin||!same_key(&s->key,&key))continue;
+        f->cold=0;
+        const int *distance=f->distances[i]+g->base;
+        if(count==n){
+            for(unsigned j=0;j<n;j++)I(rows,12*j+8)=distance[j];
+        }else{
+            const uint16_t *slots=f->filled181+g->base;
+            for(unsigned j=0;j<count;j++)I(rows,12*slots[j]+8)=distance[j];
+        }
+        return s->result;
     }
+    ++f->cold;
     f->busy=1;int result=distance_original(ctx,start,power,cloak,map,maximum);f->busy=0;
-    unsigned at=f->entries<SEARCHES?f->entries++:f->next++%SEARCHES;
-    Search *s=&f->searches[at];s->key=key;s->result=result;
-    for(unsigned j=0;j<n;j++)if(f->occupied[j])s->distance[j]=I(rows,j*12+8);
+    if(f->nested)return result;
+    Key after=key171(ctx,start,power,cloak,maximum);
+    if(rows!=P(map,8)||count!=U(map,16)||probe!=map[24]||(uint64_t)U(map,20)+probe+1!=n||
+       !same_key(&key,&after)){
+        reset171(f);f->nested=1;return result;
+    }
+    unsigned at=g->entries<SEARCHES?g->entries:g->next%SEARCHES;
+    Search *s=&g->searches[at];unsigned filled=0;
+    for(unsigned j=0;j<n;j++){
+        B *p=rows+12*j;const Row181 *expected=f->next181+g->base+j;
+        if(p[0]!=expected->present||(p[0]&&U(p,4)!=expected->id)){
+            reset171(f);f->nested=1;return result;
+        }
+        if(p[0])f->distances[at][g->base+filled++]=I(p,8);
+    }
+    s->key=key;s->subject181=subject;s->owner181=owner;s->origin181=origin;s->result=result;
+    if(g->entries<SEARCHES)g->entries++;else g->next++;
     return result;
+}
+API int target_distances(B *ctx,B *start,int64_t *power,unsigned cloak,B *map,int maximum){
+    return distances181(ctx,start,power,cloak,map,maximum,UINT32_MAX,UINT32_MAX,UINT32_MAX);
 }
 
 /* AI unity opt-out. Live ownership is checked at each boundary; no saved flag,
@@ -226,10 +469,11 @@ static B *unity_country(unsigned id){
  B *c=P(P(db,0x18),8+(size_t)at*16);
  return c&&U(c,0x20)==id?c:0;
 }
-static unsigned unity_ai(B *c){
+static unsigned owner169(B *c){
  B *w=P(image,0x3359b98);
  return w&&w[0xa0]==1&&c&&unity_country(U(c,0x20))==c&&!c[0x361c];
 }
+static unsigned unity_ai(B *c){return !OFF41&&owner169(c);}
 static B *unity_resource(void){B *db=P(image,0x3357ad8);return db?P(db,0xe8):0;}
 static unsigned unity_ignored(B *r,B *c){return r&&r==unity_resource()&&unity_ai(c);}
 static int unity_index(void){B *r=unity_resource();return r?I(r,8):-1;}
@@ -416,7 +660,7 @@ static B *campaign_resolve128(unsigned rva,unsigned id,unsigned off){
  B *p=P(P(db,24),(size_t)at*16+8);return p&&U(p,off)==id?p:0;
 }
 static unsigned campaign_ai128(B *c){
- if(!unity_ai(c))return 0;
+ if(!owner169(c))return 0;
  B *d=P(c,0x2f28);if(!d)return 0;
  B *s=d+32;const B *v=Q(s,24)>15?P(s,0):s;
  return Q(s,16)==7&&v&&v[0]=='d'&&v[1]=='e'&&v[2]=='f'&&v[3]=='a'&&v[4]=='u'&&v[5]=='l'&&v[6]=='t';
@@ -618,7 +862,7 @@ static void civilian_station_event129(unsigned kind,B *ship,B *planet){
  * event scope, regardless of location. If none exists, the completed station
  * is the ship scope; no temporary construction fleet is manufactured. */
 API unsigned civilian129_station(B *c,B *p,unsigned kind){
- if(!civilian_enabled129(c)||!p||(kind!=5&&kind!=6)||!civilian_owned_system129(p,c)||!civilian_unowned129(p))return 0;
+ if(OFF43||!civilian_enabled129(c)||!p||(kind!=5&&kind!=6)||!civilian_owned_system129(p,c)||!civilian_unowned129(p))return 0;
  B *carrier=p+0x20;if(FN(0xeba160,B (*)(B *))(carrier)||!FN(0xeba9a0,B (*)(B *,B *,unsigned))(carrier,c,kind))return 0;
  B impl[0x540];B *d=civilian_design129(c,kind,carrier,impl);if(!d)return 0;
  CivilianTable129 price;unsigned done=0;
@@ -665,7 +909,7 @@ static B *civilian_existing_colonizer129(B *c,B *species){
  }return 0;
 }
 API unsigned civilian129_colony(B *c,B *p,B *species){
- if(!civilian_enabled129(c)||!p||!civilian_owned_system129(p,c)||!civilian_unowned129(p)||
+ if(OFF42||!civilian_enabled129(c)||!p||!civilian_owned_system129(p,c)||!civilian_unowned129(p)||
   !FN(0xf2a6d0,B (*)(B *,B *,B *))(p,c,0)||!civilian_species129(c,p,species))return 0;
  B impl[0x540];B *d=civilian_design129(c,2,p+0x20,impl);if(!d)return 0;
  B *old_ship=civilian_existing_colonizer129(c,species);unsigned old_id=old_ship?U(old_ship,0x18):~0u;
@@ -706,10 +950,10 @@ static int civilian_shape129(B *c){
  return list&&U(list,0x14)<=C129_TARGETS;
 }
 API unsigned civilian129_service(B *c){
- if(!civilian_enabled129(c)||!civilian_shape129(c)||!image[0x335a3a0])return 0;
+ if((OFF42&&OFF43)||!civilian_enabled129(c)||!civilian_shape129(c)||!image[0x335a3a0])return 0;
  unsigned idle=0;if(!__atomic_compare_exchange_n(&civilian_busy129,&idle,1,0,__ATOMIC_ACQUIRE,__ATOMIC_RELAXED))return 0;
  unsigned cid=U(c,0x20),count=0,systems[C129_TARGETS];
- unsigned ns=U(c,0x337c);B *ids=P(c,0x3370);
+ unsigned ns=OFF43?0:U(c,0x337c);B *ids=P(c,0x3370);
  if(ns&&!ids)goto end;
  for(unsigned i=0;i<ns;i++)systems[i]=U(ids,(size_t)i*4);
  for(unsigned i=0;i<ns;i++){
@@ -728,6 +972,7 @@ API unsigned civilian129_service(B *c){
  }
  c=campaign_resolve128(0x335a1e8,cid,0x20);if(!civilian_enabled129(c)||!civilian_shape129(c))goto end;
  {
+  if(OFF42)goto end;
   B *list=CV(P(c,0x1fa8),0x28,B *(*)(B *,unsigned))(P(c,0x1fa8),1),*rows=P(list,8);
   unsigned n=U(list,0x14),species[C129_TARGETS],planets[C129_TARGETS];
   if(n&&!rows)goto end;
@@ -747,11 +992,216 @@ API uint64_t civilian129_on_action(B *a,B *action,B *ctx,unsigned seed,B *extra)
 API uint64_t civilian129_colonizer(B *minister){
  B *c=FN(0xcc0650,B *(*)(B *))(minister);
  B *capital=c?civilian_capital129(c):0;
- if(civilian_enabled129(c)&&civilian_shape129(c)&&capital&&capital[0x10fc]==0&&civilian_planet129(U(capital,0x10f8)))return 0;
+ if(!OFF42&&civilian_enabled129(c)&&civilian_shape129(c)&&capital&&capital[0x10fc]==0&&civilian_planet129(U(capital,0x10f8)))return 0;
  return CORIG(C129_COLONIZER,uint64_t (*)(B *))(minister);
 }
 API B *civilian129_station_selection(B *minister,B *fleet,B *assigned,B *extra){
  B *c=fleet?campaign_resolve128(0x335a1e8,U(fleet,0x448),0x20):0;
- if(civilian_enabled129(c)&&civilian_shape129(c))return P(image,0x33584a0);
+ if(!OFF43&&civilian_enabled129(c)&&civilian_shape129(c))return P(image,0x33584a0);
  return CORIG(C129_STATION,B *(*)(B *,B *,B *,B *))(minister,fleet,assigned,extra);
+}
+
+/* Only the D1FF09 military planning query. Caller ignores the return value.
+   The original plan still owns the set of candidates, scoring and orders.
+   Missing candidates keep the game's -1. No forecast address is dereferenced. */
+#define M_CAP 1024
+enum { MTargets=384, MBins=1024 };
+typedef struct {
+    MU fleet,country,source,cloak,flags,count,ids[MTargets];int dist[MTargets],result;
+    uint16_t at[MBins];
+} MRow;
+static int m_prepare(MRow *r,MU day){
+    (void)day;
+    for(MU j=0;j<MBins;j++)r->at[j]=0;
+    for(MU j=0;j<r->count;j++){
+        MU i=m_hash(r->ids[j])&(MBins-1);
+        while(r->at[i]){
+            if(r->ids[r->at[i]-1]==r->ids[j])return 0;
+            i=(i+1)&(MBins-1);
+        }
+        r->at[i]=(uint16_t)(j+1);
+    }
+    return r->count>0;
+}
+/* MRow contains only copied data. Slots cannot be reused until the old
+   callback relinquishes ownership. Empty -> filling -> queued -> working
+   -> published -> leased -> published. No wait on simulation threads. */
+enum { MFree=0, MUse=1, MQueued=2, MReady=3, MBanks=M_CAP*2, MLanes=4 };
+_Static_assert(M_CAP>=128 && !(M_CAP&(M_CAP-1)) && M_CAP<=8192,"monthly bounds");
+typedef struct {
+    _Alignas(64) MU state,month,tag,day;
+    MQ world,epoch;
+    MRow row;
+} MCell;
+typedef struct { _Alignas(64) MQ dirty,parts[MBanks/(64*MLanes)]; MU running; } MLane;
+static MCell m_cells[MBanks];
+static MLane m_lanes[MLanes];
+static inline int m_take(MU *p,MU expected){
+    return __atomic_compare_exchange_n(p,&expected,MUse,0,__ATOMIC_ACQUIRE,__ATOMIC_RELAXED);
+}
+static inline MCell *m_at(MU month,MU hash){
+    return m_cells+(month&1)*M_CAP+(hash&(M_CAP-1));
+}
+#define WINDOW174 180u
+/* 174. Only M148, M151 and M152. A slot never extends its own life.
+   The publisher uses alternate banks; a reader can use either one.
+   Both read and fill lease the row before inspecting non-atomic fields.
+   The clock is in absolute game days. No elapsed time across a reload.
+   Counters 6..11: queries, no ready row, rejected identity/window,
+   rejected caller, uses aged >30 days, uses aged >90 days. */
+static inline MCell *m_read(const MNow *n,MU hash){
+    MCell *best=0;
+    MU seen=0;
+    m_inc(6);
+    for(MU i=0;i<2;++i){
+        MCell *c=m_at(n->month+i,hash);
+        if(MLOAD(c->state)!=MReady||!m_take(&c->state,MReady))continue;
+        seen=1;
+        if(c->epoch!=n->epoch||c->world!=n->world||c->tag!=hash||
+           c->day>=n->day||n->day-c->day>WINDOW174||
+           (best&&c->day<=best->day)){
+            MSTORE(c->state,MReady);
+            continue;
+        }
+        if(best)MSTORE(best->state,MReady);
+        best=c;
+    }
+    if(!best)m_inc(seen?8:7);
+    return best;
+}
+static inline void m_drop(MCell *c){m_inc(9);MSTORE(c->state,MReady);}
+static inline void used174(MCell *c,const MNow *n){
+    MU age=n->day-c->day;
+    if(age>30)m_inc(10);
+    if(age>90)m_inc(11);
+    m_inc(3);
+    MSTORE(c->state,MReady);
+}
+static inline MCell *m_offer(const MNow *n,MU hash){
+    MCell *c=m_at(n->month+1,hash);
+    MU state=MLOAD(c->state);
+    if((state!=MFree&&state!=MReady)||!m_take(&c->state,state))return 0;
+    if(state==MReady&&c->world==n->world&&c->epoch==n->epoch&&
+       c->month==n->month+1&&c->day<=n->day){
+        /* First complete owner wins collisions, not the most recent writer. */
+        MSTORE(c->state,MReady);return 0;
+    }
+    c->month=n->month+1;c->world=n->world;c->epoch=n->epoch;c->day=n->day;c->tag=hash;
+    return c;
+}
+static void m_drain(void *opaque,void *arg){
+    (void)opaque;MLane *lane=(MLane *)arg;
+    for(;;){
+        MQ map=__atomic_exchange_n(&lane->dirty,0,__ATOMIC_ACQ_REL);
+        while(map){
+            MU page=__builtin_ctzll(map);map&=map-1;
+            MQ tasks=__atomic_exchange_n(lane->parts+page,0,__ATOMIC_ACQ_REL);
+            while(tasks){
+                MU bit=__builtin_ctzll(tasks);tasks&=tasks-1;
+                MCell *c=m_cells+((page*MLanes+(MU)(lane-m_lanes))*64+bit);
+                if(!m_take(&c->state,MQueued))continue;
+                int ok=m_prepare(&c->row,c->day);
+                m_inc(ok?1:2);
+                MSTORE(c->state,ok?MReady:MFree);
+            }
+        }
+        if(MLOAD(lane->dirty))continue;
+        __atomic_exchange_n(&lane->running,0,__ATOMIC_ACQ_REL);
+        if(!MLOAD(lane->dirty)||!m_take(&lane->running,0))return;
+    }
+}
+static inline void m_send(MCell *c){
+    MU idx=(MU)(c-m_cells),page=idx/64/MLanes;
+    MLane *lane=m_lanes+((idx/64)%MLanes);
+    m_inc(0);MSTORE(c->state,MQueued);
+    __atomic_fetch_or(&lane->parts[page],UINT64_C(1)<<(idx%64),__ATOMIC_RELEASE);
+    __atomic_fetch_or(&lane->dirty,UINT64_C(1)<<page,__ATOMIC_RELEASE);
+    if(!__atomic_exchange_n(&lane->running,1,__ATOMIC_ACQ_REL)){
+        m_inc(4);
+        if(!m_submit(m_drain,lane,0)){
+            /* No accepted callback, no game work displaced. Drop queued
+               work on that lane. A later offer can submit again. */
+            m_inc(5);
+            for(;;){
+                MQ map=__atomic_exchange_n(&lane->dirty,0,__ATOMIC_ACQ_REL);
+                while(map){
+                    MU p=__builtin_ctzll(map);map&=map-1;
+                    MQ pending=__atomic_exchange_n(lane->parts+p,0,__ATOMIC_ACQ_REL);
+                    while(pending){
+                        MU b=__builtin_ctzll(pending);pending&=pending-1;
+                        MCell *v=m_cells+((p*MLanes+(MU)(lane-m_lanes))*64+b);
+                        if(m_take(&v->state,MQueued))MSTORE(v->state,MFree);
+                    }
+                }
+                __atomic_exchange_n(&lane->running,0,__ATOMIC_ACQ_REL);
+                if(!MLOAD(lane->dirty)||!m_take(&lane->running,0))break;
+            }
+        }
+    }
+}
+
+static int m_search(Frame *owner_frame,B *ctx,B *start,int64_t *power,unsigned cloak,B *map,int maximum){
+    MNow n;
+    if(!m_now(&n)||!ctx||!map||!start||!power||!P(ctx,0)||!P(ctx,8)||!P(map,8)||
+       (U(ctx,28)&~63u)||!U(map,16)||U(map,16)>MTargets||
+       (MQ)U(map,20)+map[24]+1>TARGETS)
+        return distance_original(ctx,start,power,cloak,map,maximum);
+    B *fleet=P(ctx,0),*owner=P(ctx,8),*rows=P(map,8);
+    MU id=U(fleet,0x30),who=U(owner,0x20),origin=U(start,8),flags=U(ctx,28);
+    MU size=U(map,20)+map[24]+1,count=U(map,16);
+    if(m_resolve(0x3357ba0,id,0x30)!=fleet||m_ai(who)!=owner||U(fleet,0x448)!=who||
+       U(fleet,0x44c)!=who||m_resolve(0x335a398,origin,8)!=start)
+        return distance_original(ctx,start,power,cloak,map,maximum);
+    /* Origin may change between AI planning passes. Identity and control
+       of the current fleet and system are still resolved by full ID. */
+    MU hash=m_hash(((MQ)who<<32)|id);
+    MCell *c=m_read(&n,hash);
+    if(c){
+        const MRow *r=&c->row;
+        if(r->fleet==id&&r->country==who&&r->cloak==cloak&&r->flags==flags){
+            MU found=0,j=0;uint16_t slots[MTargets],look[MTargets];
+            for(MU i=0;i<size;i++){
+                B *p=rows+12*i;if(!p[0])continue;
+                if(j>=count||I(p,8)!=-1){j=count+1;break;}
+                MU key=U(p,4),b=m_hash(key)&(MBins-1);
+                while(r->at[b]&&r->ids[r->at[b]-1]!=key)b=(b+1)&(MBins-1);
+                if(r->at[b])found++;
+                slots[j]=(uint16_t)i;look[j++]=r->at[b];
+            }
+            if(j==count&&found){
+                for(j=0;j<count;j++)if(look[j])I(rows,12*slots[j]+8)=r->dist[look[j]-1];
+                int result=r->result;used174(c,&n);return result;
+            }
+        }
+        m_drop(c);
+    }
+    MU seen=0;
+    for(MU i=0;i<size;i++)if(rows[12*i]){
+        if(I(rows,12*i+8)!=-1)return distance_original(ctx,start,power,cloak,map,maximum);
+        ++seen;
+    }
+    if(seen!=count)return distance_original(ctx,start,power,cloak,map,maximum);
+    int val=distances181(ctx,start,power,cloak,map,maximum,id,who,origin);
+    if(n.epoch!=MLOAD(*m_epoch)||rows!=P(map,8)||count!=U(map,16)||
+       (MQ)U(map,20)+map[24]+1!=size||m_ai(who)!=owner||
+       m_resolve(0x3357ba0,id,0x30)!=fleet||U(fleet,0x448)!=who||U(fleet,0x44c)!=who||owner_frame->nested){
+        /* Do not reuse the output of a call that changed its owner or world. */
+        reset171(owner_frame);owner_frame->nested=1;
+        return val;
+    }
+    c=m_offer(&n,hash);if(!c)return val;
+    MRow *r=&c->row;r->fleet=id;r->country=who;r->source=origin;r->flags=flags;r->cloak=cloak;
+    r->result=val;r->count=0;
+    for(MU i=0;i<size;i++)if(rows[12*i]){
+        if(r->count>=count){MSTORE(c->state,MFree);return val;}
+        r->ids[r->count]=U(rows,12*i+4);r->dist[r->count++]=I(rows,12*i+8);
+    }
+    if(r->count==count)m_send(c);else MSTORE(c->state,MFree);
+    return val;
+}
+MX int month173_targets(B *ctx,B *start,int64_t *power,unsigned cloak,B *map,int maximum){
+    if(!m_base)return distance_original(ctx,start,power,cloak,map,maximum);
+    Frame *f=current(thread_id());
+    if(!f||f->depth!=1||f->busy||f->nested)return distance_original(ctx,start,power,cloak,map,maximum);
+    return m_search(f,ctx,start,power,cloak,map,maximum);
 }

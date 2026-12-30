@@ -1,0 +1,6 @@
+﻿l_french:
+ pop_cat_mlopt122_transition_buffer:0 "Population IA regroupée"
+ pop_cat_mlopt122_transition_buffer_desc:0 "Économie simplifiée de l’IA."
+ mlopt122_recovery_title:0 "MyLitleOPT · Récupération de la population"
+ mlopt122_recovery_done:0 "Population IA rétablie. Économie simplifiée désactivée pour cette partie. Sauvegardez dans un NOUVEAU fichier et fermez Stellaris avant la désinstallation. Les anciennes sauvegardes converties exigent encore MyLitleOPT."
+ mlopt122_recovery_failed:0 "Récupération incomplète. Gardez MyLitleOPT installé. Vérifiez la version du composant natif et réessayez."

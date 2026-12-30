@@ -1,0 +1,6 @@
+﻿l_spanish:
+ pop_cat_mlopt122_transition_buffer:0 "Población de IA agrupada"
+ pop_cat_mlopt122_transition_buffer_desc:0 "Economía simplificada de la IA."
+ mlopt122_recovery_title:0 "MyLitleOPT · Recuperación de población"
+ mlopt122_recovery_done:0 "Se restauró la población de IA. La economía simplificada está desactivada en esta partida. Guarda en un archivo NUEVO y cierra Stellaris antes de desinstalar. Las partidas convertidas anteriores aún necesitan MyLitleOPT."
+ mlopt122_recovery_failed:0 "Recuperación incompleta. Mantén MyLitleOPT instalado. Comprueba que se haya cargado la versión nativa correcta y vuelve a intentarlo."

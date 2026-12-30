@@ -18,9 +18,9 @@ def folded(paths):
 
 def prepare(profile,rel,runtime,game,dest,plan):
     require(plan.enabled(NODE) and plan.enabled('_core'),'optional stage unavailable')
-    require(plan.image_mode=='exact' and plan.game_hash==GAME and plan.policy['baseline']==GAME,
+    require(plan.build178(GAME),
             'unsupported game image')
-    require(plan.package_version=='165.3' and plan.package_build==content.read(runtime/'edition.json')['build'],'unsupported package')
+    require(plan.package_version=='183.0' and plan.package_build==content.read(runtime/'edition.json')['build'],'unsupported package')
     node=plan.policy['nodes'][NODE]
     require(node['kind']=='optional' and node['requires']==['_core'],'invalid ownership')
     rows,ours=selection.inventory(profile,dest)
@@ -94,6 +94,9 @@ def projection(profile,rel,runtime,game,plan):
                     for key,data in outputs.items():
                         path=content.child(dest,key)
                         require(path.parent==(dest/'interface').resolve(),'unexpected projection path')
+                        # The optional vivarium layout may not have created interface/.
+                        require(path.parent.parent==dest.resolve(),'foreign interface directory')
+                        path.parent.mkdir(exist_ok=True)
                         _exclusive(path,data)
                     state['files'].extend(outputs)
                     content.atomic(journal,json.dumps(state).encode())

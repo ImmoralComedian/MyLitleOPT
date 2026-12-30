@@ -151,10 +151,10 @@
   ],
   "native": {
     "path": {
-      "$dll": "links165_9e60a1279a93c1ba.dll"
+      "$dll": "links165v168_ab167548bcb4d737.dll"
     },
-    "dll_sha256": "c9f1947dec46be7fbeb12c53cff659a5770cf6bad7fce7d19fa09e715c6f5d52",
-    "source_sha256": "9e60a1279a93c1ba7efcf65a161595146b53e698ce06d6c136701f8526339634",
+    "dll_sha256": "0d3867f43bc33c403733e1558790e18d0ca93e45e8243259f39a793ae17a62d2",
+    "source_sha256": "ab167548bcb4d737af979d4716822b99941f1044fac611f34305d755bf2cc57c",
     "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
     "flags": [
       "cc",
@@ -175,6 +175,10 @@
       "exports": [
         "configure165",
         "country165",
+        "mlo168_bind",
+        "mlo168_publish",
+        "mlo168_status",
+        "mlo168_word",
         "repairLifetime165",
         "ship165"
       ],
@@ -182,8 +186,8 @@
         "country165",
         "ship165"
       ],
-      "sections": 5,
-      "size": 200704,
+      "sections": 6,
+      "size": 204800,
       "imports": []
     }
   },

@@ -49,7 +49,7 @@ function machineInstall(base){
  const add=new NativeFunction(Module.getGlobalExportByName('RtlAddFunctionTable'),'uint8',['pointer','uint','pointer']);
  if(!add(table,2,page))throw Error('Machine51 unwind');
  const done=[];
- try{for(const p of patches){done.push(p);Memory.patchCode(base.add(p.site),p.after.length,q=>q.writeByteArray(p.after));bytesCheck(base.add(p.site),p.after);}}
+ try{if(!cfg.omit169.includes(32))for(const p of patches){done.push(p);Memory.patchCode(base.add(p.site),p.after.length,q=>q.writeByteArray(p.after));bytesCheck(base.add(p.site),p.after);}}
  catch(e){for(const p of done.reverse())Memory.patchCode(base.add(p.site),p.before.length,q=>q.writeByteArray(p.before));new NativeFunction(Module.getGlobalExportByName('RtlDeleteFunctionTable'),'uint8',['pointer'])(table);throw e;}
  return {dll,page,table,patches,codes};
 }

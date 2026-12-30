@@ -1,0 +1,60 @@
+{
+  "world": 53844888,
+  "guards": [
+    {
+      "rva": 29621760,
+      "bytes": {
+        "$bytes": [
+          29618688,
+          204,
+          "c2e2ec4c97ff97a1c4b60b5456c61029fa28aee4d7851b6c7337dd0d8ffeaf89"
+        ]
+      }
+    }
+  ],
+  "native": {
+    "path": {
+      "$dll": "expiry172173_209f497db5df9b82.dll"
+    },
+    "dll_sha256": "62de254156eef2ccd5cfe2eb465deea53a00750d19ebbcb661b8afe58504c54c",
+    "source_sha256": "209f497db5df9b82231861ec2f7fa24f6a7706cbf3779339aa60b5597530bc43",
+    "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "binary": {
+      "exports": {
+        "bind172": 4224,
+        "invoke172": 4272,
+        "month173_bind": 4128,
+        "month173_empire": 4560,
+        "month173_fleet": 6784,
+        "month173_stats": 4096
+      },
+      "imports": [],
+      "image_size": 7368704,
+      "unwind_entries": 4
+    },
+    "exports": {
+      "bind172": 4224,
+      "invoke172": 4272,
+      "month173_bind": 4128,
+      "month173_empire": 4560,
+      "month173_fleet": 6784,
+      "month173_stats": 4096
+    },
+    "source_revision": 173
+  }
+}

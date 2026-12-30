@@ -36,7 +36,7 @@ function preparationInstall(base){
   }
  }
  const module=Module.load(cfg.native.path);
- if(cfg.days!==360||cfg.materialMask!==0x3fe07||cfg.grantMonth!==1||cfg.groups.length!==23||cfg.sites.length!==69)throw Error('Production contract');
+ if(cfg.days!==360||cfg.namedResources.join(',')!=='energy,minerals,food,consumer_goods,alloys,volatile_motes,exotic_gases,rare_crystals,sr_living_metal,sr_zro,sr_dark_matter,nanites,unity'||cfg.grantMonth!==1||cfg.groups.length!==23||cfg.sites.length!==69)throw Error('Production contract');
  const raw=Memory.alloc(16*cfg.groups.length);
  for(let i=0;i<cfg.groups.length;i++){
   const group=cfg.groups[i];

@@ -1,3 +1,10 @@
+/* Immutable after private preflight, before workers. */
+static unsigned omit169,chosen169;
+__declspec(dllexport) unsigned choices169(unsigned mask) {
+    if(chosen169||mask>=2u)return 0;
+    omit169=mask;chosen169=1;return 1;
+}
+#define OFF27 (omit169 & 1u)
 /* Own adapters. No telemetry, new workers, or changes to saved-game data. */
 #include <stdint.h>
 #include <stddef.h>
@@ -491,6 +498,7 @@ done:
 static void economy(Byte *object,Byte *out,int64_t scale,Byte *tooltip,unsigned kind) {
     const uintptr_t targets[4]={0x45c3c0,0x45d2e0,0xb18a90,0xb19960};
     EconomyFn original=FN(targets[kind],EconomyFn);
+    if(OFF27){original(object,out,scale,tooltip);return;}
     Byte *world=PTR(image,0x3359b98);
     if(tooltip || !object || !world || world[0xa0]!=1 || image[0x339b42b]) {
         original(object,out,scale,tooltip);return;

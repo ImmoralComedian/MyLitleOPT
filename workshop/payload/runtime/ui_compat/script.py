@@ -1,14 +1,10 @@
 """Span-preserving reader for the small Clausewitz data subset used by adapters."""
-from dataclasses import dataclass
+from collections import namedtuple
 import re
 
 LEX = re.compile(r'#[^\n]*|"(?:\\.|[^"\\])*"|[{}=]|[^\s{}="#]+')
 
-@dataclass(frozen=True)
-class Token:
-    value: str
-    start: int
-    end: int
+Token=namedtuple('Token',('value','start','end'))
 
 def tokenize(text):
     result=[]; end=0
@@ -49,9 +45,15 @@ class Block:
             i=end+1
 
     def property(self,key):
-        found=[(start,end) for name,start,end in self.properties() if name==key]
-        if len(found)>1: raise ValueError('Duplicate property '+key)
-        return found[0] if found else None
+        table=getattr(self,'_properties180',None)
+        if table is None:
+            table={}
+            for field,start,end in self.properties():
+                table[field]=False if field in table else (start,end)
+            self._properties180=table
+        found=table.get(key)
+        if found is False:raise ValueError('Duplicate property '+key)
+        return found
 
     def scalar(self,key,default=None):
         span=self.property(key)
@@ -68,11 +70,31 @@ class Block:
 class Document:
     def __init__(self,text):
         self.text=text; self.tokens=tokenize(text); self.mates=pairs(self.tokens)
-        self.blocks=[Block(self,a,b) for a,b in sorted(self.mates.items())]
+        # Tokens never change. Edits are queued separately and applied to the
+        # original text only by result(). No name/position lives past this document.
+        self._blocks180=None
+        self._names180={}
         self.edits=[]
 
+    @property
+    def blocks(self):
+        if self._blocks180 is None:
+            self._blocks180=[Block(self,a,b) for a,b in sorted(self.mates.items())]
+        return self._blocks180
+
     def named(self,name,kind=None):
-        return [b for b in self.blocks if (kind is None or b.key==kind) and b.scalar('name')==name]
+        # A query restricted to a widget kind must not inspect other kinds.
+        # Build privately, so an exception cannot publish a partial index.
+        if kind not in self._names180:
+            by_name={}
+            for b in self.blocks:
+                if kind is None or b.key==kind:
+                    by_name.setdefault(b.scalar("name"),[]).append(b)
+            if len(self._names180)<16:
+                self._names180[kind]=by_name
+        else:
+            by_name=self._names180[kind]
+        return list(by_name.get(name,()))
 
     def one(self,name,kind):
         found=self.named(name,kind)
@@ -99,4 +121,6 @@ class Document:
         return ''.join([*pieces,self.text[previous:]])
 
     def top_keys(self):
-        return {key for key,_,_ in Block(self,-1,len(self.tokens)).properties() if not key.startswith('@')}
+        if not hasattr(self,'_keys180'):
+            self._keys180=frozenset(key for key,_,_ in Block(self,-1,len(self.tokens)).properties() if not key.startswith('@'))
+        return set(self._keys180)

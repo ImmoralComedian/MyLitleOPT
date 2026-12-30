@@ -1,4 +1,4 @@
-// Runs from a private temporary directory after the old launcher exits.
+﻿// Runs from a private temporary directory after the old launcher exits.
 using System;
 using System.IO;
 using System.Text;
@@ -89,7 +89,18 @@ class UpdateRunner {
         }catch(Exception error){
             if(profile!=null)try{Status(profile,"failed",new Dict{{"error",error.Message}});}catch{}
             bool ru=request!=null&&Convert.ToString(request["language"])=="l_russian";
-            if(!quiet)MessageBox.Show((ru?"Не удалось автоматически обновить MyLitleOPT. Закройте лаунчер и запустите Install.cmd из папки обновлённого мода. Если Windows запрещает запись, используйте «Запуск от имени администратора».\n\n":"MyLitleOPT could not update automatically. Close the launcher and run Install.cmd from the updated mod folder. If Windows denies write access, use Run as administrator.\n\n")+error.Message,"MyLitleOPT",MessageBoxButtons.OK,MessageBoxIcon.Error);
+            string failure=(ru?"Не удалось автоматически обновить MyLitleOPT. Закройте лаунчер и запустите Install.cmd из папки обновлённого мода. Если Windows запрещает запись, используйте «Запуск от имени администратора».\n\n":"MyLitleOPT could not update automatically. Close the launcher and run Install.cmd from the updated mod folder. If Windows denies write access, use Run as administrator.\n\n");
+            if(request!=null) switch(Convert.ToString(request["language"])) {
+                case "l_simp_chinese":failure="自动更新失败。请等待Steam下载完成，再运行Install.cmd。若组件损坏，请使用Repair.cmd。\n\n";break;
+                case "l_german":failure="Update fehlgeschlagen. Steam-Download abwarten, dann Install.cmd starten. Beschädigte Dateien mit Repair.cmd reparieren.\n\n";break;
+                case "l_french":failure="Échec de la mise à jour. Attendez la fin du téléchargement Steam et lancez Install.cmd. Utilisez Repair.cmd si des fichiers sont endommagés.\n\n";break;
+                case "l_spanish":failure="Error de actualización. Espera a que Steam termine y ejecuta Install.cmd. Usa Repair.cmd si hay archivos dañados.\n\n";break;
+                case "l_braz_por":failure="Falha ao atualizar. Aguarde o download do Steam e execute Install.cmd. Use Repair.cmd se houver arquivos danificados.\n\n";break;
+                case "l_japanese":failure="更新失敗。Steamのダウンロード後、Install.cmdを実行してください。破損時はRepair.cmdを使います。\n\n";break;
+                case "l_korean":failure="업데이트 실패. Steam 다운로드를 마친 뒤 Install.cmd를 실행하세요. 손상된 파일은 Repair.cmd로 복구하세요.\n\n";break;
+                case "l_polish":failure="Błąd aktualizacji. Poczekaj na pobranie ze Steam i uruchom Install.cmd. W razie uszkodzenia plików użyj Repair.cmd.\n\n";break;
+            }
+            if(!quiet)MessageBox.Show(failure+error.Message,"MyLitleOPT",MessageBoxButtons.OK,MessageBoxIcon.Error);
             Console.Error.WriteLine(error.Message);return 1;
         }finally{if(locked)mutex.ReleaseMutex();}
     }

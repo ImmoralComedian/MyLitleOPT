@@ -8,7 +8,7 @@ function scheduleInstall(base){
  for(const g of cfg.guards)scheduleCheck(base.add(g.rva),g.bytes);
  for(const s of cfg.sites)scheduleCheck(base.add(s.site),s.before);
  const module=Module.load(cfg.native.path);
- if(new NativeFunction(module.getExportByName('configure'),'uint',['pointer'])(base)!==1)throw Error('Schedule configuration');
+ if(typeof cfg.ordinary169!=='boolean'||typeof cfg.politics169!=='boolean'||new NativeFunction(module.getExportByName('configure169'),'uint',['pointer','uint'])(base,Number(cfg.ordinary169)+2*Number(cfg.politics169))!==1)throw Error('Schedule configuration');
  const tx=Memory.alloc(7*Process.pointerSize);
  ['InitializeCriticalSectionEx','EnterCriticalSection','LeaveCriticalSection','GetProcessHeap','HeapAlloc','HeapFree','GetCurrentThreadId'].forEach((name,i)=>tx.add(i*Process.pointerSize).writePointer(Module.getGlobalExportByName(name)));
  if(new NativeFunction(module.getExportByName('configure_transactions'),'uint',['pointer'])(tx)!==1)throw Error('Population transaction configuration');
@@ -43,5 +43,5 @@ let scheduleKeep;
 if(!cfg.fixture){
  if(Process.arch!=='x64')throw Error('Population schedule requires x64');
  scheduleKeep=scheduleInstall(Process.getModuleByName('stellaris.exe').base);
- rpc.exports={ready(){return {installed:true,telemetry:false,sites:cfg.sites.length,demography_days:180,politics_jobs_days:90,faction_membership_days:360,ai_faction_membership:false,ai_ideology_transfer:true,ai_population_days:360,ai_budget_days:720};}};
+ rpc.exports={ready(){return {installed:true,telemetry:false,sites:cfg.sites.length,recovery_only:cfg.ordinary169,demography_days:cfg.ordinary169?30:180,politics_jobs_days:cfg.ordinary169?null:90,faction_membership_days:cfg.politics169?null:360,ai_faction_membership:cfg.politics169,ai_ideology_transfer:true,ai_population_days:cfg.ordinary169?null:360,ai_budget_days:cfg.ordinary169?null:720};}};
 }

@@ -1,0 +1,8 @@
+﻿l_japanese:
+ FRONT_START: "開始 · Install.cmd"
+ mlopt_setup_title: "MyLitleOPTの導入"
+ mlopt_setup_heading: "§HMyLitleOPTの導入§!"
+ mlopt_setup_bulletin: "1. Stellarisを終了し、ランチャーのMyLitleOPTメニューで§Yフォルダーに表示§!を選びます。\n\n2. ランチャーを閉じ、§YInstall.cmd§!を実行します。90.1からの更新時も一度必要です。以後は起動時に自動更新します。\n\n3. プレイセットでMyLitleOPTを有効にし、Steamから起動します。バージョン横に§G(+MLOPT)§!が表示されます。"
+ mlopt_setup_workshop_page: "§Hワークショップで開く§!"
+ mlopt_setup_body: "$mlopt_setup_bulletin$"
+ mlopt_setup_ok: "確認"

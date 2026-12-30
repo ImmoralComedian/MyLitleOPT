@@ -173,10 +173,10 @@
   ],
   "native": {
     "path": {
-      "$dll": "regen1652_51ef84d1577062b4.dll"
+      "$dll": "regen1652v168_18d5f8df717d7d17.dll"
     },
-    "dll_sha256": "7cd78afd7a54d08d44f4af3dfc87d9cf6d6caea5f156d5341d147c89434d1754",
-    "source_sha256": "51ef84d1577062b4163c4c8d62fb46425db156aad953fcaedd3187941c871931",
+    "dll_sha256": "2b26ccb82ce853e723b91291a1132b61e5f7fc68f06c86fc2860d8a856258312",
+    "source_sha256": "18d5f8df717d7d17520dbb7cdb189ec668b17bfba998adc13f1e38c6da63ae1d",
     "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
     "flags": [
       "cc",
@@ -196,14 +196,18 @@
     "binary": {
       "exports": [
         "configure165",
+        "mlo168_bind",
+        "mlo168_publish",
+        "mlo168_status",
+        "mlo168_word",
         "rates1652",
         "reset1652"
       ],
       "unwind": [
         "rates1652"
       ],
-      "sections": 5,
-      "size": 3694592,
+      "sections": 6,
+      "size": 4222976,
       "imports": []
     }
   }

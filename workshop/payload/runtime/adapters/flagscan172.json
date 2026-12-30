@@ -1,0 +1,47 @@
+{
+  "world": 53844888,
+  "guards": [
+    {
+      "rva": 28379328,
+      "bytes": {
+        "$bytes": [
+          28376256,
+          164,
+          "f632b1a484c200fc32860b015be9149705642b7784d7e185b8054ccc669f7fcb"
+        ]
+      }
+    }
+  ],
+  "native": {
+    "path": {
+      "$dll": "flagscan172181_9c8e79762ee0898d.dll"
+    },
+    "dll_sha256": "7942db55a540c980240d2e7cbfff2a38ff55fea0fcc8f2cf6e66599e51397571",
+    "source_sha256": "9c8e79762ee0898d96a5674f5cfde55d130fd187437d6522a63b523510dff3eb",
+    "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "binary": {
+      "exports": {
+        "bind172": 4112,
+        "invoke172": 4160
+      },
+      "imports": [],
+      "image_size": 155648,
+      "unwind_entries": 1
+    }
+  }
+}

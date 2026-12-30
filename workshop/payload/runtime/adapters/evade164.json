@@ -108,10 +108,10 @@
   ],
   "native": {
     "path": {
-      "$dll": "evade164_06c3bbdfb99299cc.dll"
+      "$dll": "evade164v168_ba0d3331e615c2b9.dll"
     },
-    "dll_sha256": "d03d5083c1017e56a590728452e909f722384a984ad7b7d3c03739b7e3719025",
-    "source_sha256": "06c3bbdfb99299cc6352b29195f1b97a310c624ddc470d0c2390dd7dd9ae3b00",
+    "dll_sha256": "b246e4abd7f2173004d4324d6fcdfae97c63c6dbea0c52f845b043cbad050c58",
+    "source_sha256": "ba0d3331e615c2b9fe88cecd6ded3ae3dd868f4459d765e63724fe26145ec6c8",
     "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
     "flags": [
       "cc",
@@ -131,13 +131,17 @@
     "binary": {
       "exports": [
         "configure164",
-        "evade164"
+        "evade164",
+        "mlo168_bind",
+        "mlo168_publish",
+        "mlo168_status",
+        "mlo168_word"
       ],
       "unwind": [
         "evade164"
       ],
-      "sections": 5,
-      "size": 24576,
+      "sections": 6,
+      "size": 28672,
       "imports": []
     }
   }

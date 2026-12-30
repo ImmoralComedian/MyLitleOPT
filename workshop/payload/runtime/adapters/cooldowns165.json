@@ -71,10 +71,10 @@
   ],
   "native": {
     "path": {
-      "$dll": "cooldowns165_09d6d633cf0faa57.dll"
+      "$dll": "cooldowns165v168_e566904f98a43ec6.dll"
     },
-    "dll_sha256": "cba50ba3403b50b157c0a9d150dce4150eb3599b859d7e7d090e8d21a183d3f2",
-    "source_sha256": "09d6d633cf0faa577701437be394aa872105b93560226021cf6435615ca27f29",
+    "dll_sha256": "fbb8024bd984560ad8d588a3a96d655fe1f454ea229c4369740e95a1e292379d",
+    "source_sha256": "e566904f98a43ec67b85d5a1335d9e865500ef611eae08216111040656827002",
     "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
     "flags": [
       "cc",
@@ -94,13 +94,17 @@
     "binary": {
       "exports": [
         "configure165",
-        "cooldowns165"
+        "cooldowns165",
+        "mlo168_bind",
+        "mlo168_publish",
+        "mlo168_status",
+        "mlo168_word"
       ],
       "unwind": [
         "cooldowns165"
       ],
-      "sections": 5,
-      "size": 24576,
+      "sections": 6,
+      "size": 28672,
       "imports": []
     }
   }

@@ -192,10 +192,10 @@
   ],
   "native": {
     "path": {
-      "$dll": "station163_369645e36d5fdc73.dll"
+      "$dll": "station163v168_b1ddace0e012ec01.dll"
     },
-    "dll_sha256": "1cab6a33e83450b368a671a1f73c105c660fa2adbdc629be7a9aa0aad7ea65d4",
-    "source_sha256": "369645e36d5fdc735989c24707f0d2586804d465a448da5532ae4b31b34362fc",
+    "dll_sha256": "e37fd5d8de8570f3dcc00adfc690e68407c1d3b49cf819f51f17d1e2943c239b",
+    "source_sha256": "b1ddace0e012ec0185bf7398f80e3e4a74eb5590c4621d2495e066049a1907f1",
     "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
     "flags": [
       "cc",
@@ -215,13 +215,17 @@
     "binary": {
       "exports": [
         "configure163",
+        "mlo168_bind",
+        "mlo168_publish",
+        "mlo168_status",
+        "mlo168_word",
         "prepare163"
       ],
       "unwind": [
         "prepare163"
       ],
-      "sections": 5,
-      "size": 24576,
+      "sections": 6,
+      "size": 28672,
       "imports": []
     }
   }

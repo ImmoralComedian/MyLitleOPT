@@ -130,10 +130,10 @@
   ],
   "native": {
     "path": {
-      "$dll": "event1631_10e3bf71afa70eeb.dll"
+      "$dll": "event1631v168_4adf86d8b996a4c1.dll"
     },
-    "dll_sha256": "a5d48c89dddd8931b5a876d5276fc22403ad327b00886d9927de8c06921cc63d",
-    "source_sha256": "10e3bf71afa70eeb2e161d7018583e388487f4ca3a2512d5cb669ac298be94b3",
+    "dll_sha256": "705ef0ee063fd9b8e505409eda3b52799685ae1c2efee58c69ca6497b6de4344",
+    "source_sha256": "4adf86d8b996a4c1216ad7fdaa1bc9b8c717f7e80bec75a90fc6ee906cfe0e2c",
     "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
     "flags": [
       "cc",
@@ -153,13 +153,17 @@
     "binary": {
       "exports": [
         "abort1631",
-        "configure1631"
+        "configure1631",
+        "mlo168_bind",
+        "mlo168_publish",
+        "mlo168_status",
+        "mlo168_word"
       ],
       "unwind": [
         "abort1631"
       ],
-      "sections": 5,
-      "size": 24576,
+      "sections": 6,
+      "size": 28672,
       "imports": []
     }
   }

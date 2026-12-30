@@ -1,3 +1,33 @@
+/* 168. Settings for already admitted code. The optional settings adapter binds
+ * one aligned word owned by a process-lifetime DLL before simulation starts.
+ * The word is published with one store. No worker calls JS, IO or the UI.
+ * Without that adapter the launcher's ordinary filtered selection still applies. */
+#include <stdint.h>
+#define MLO168_ALL 0xfffffu
+static _Alignas(8) uint64_t local168=UINT64_C(0x1000fffff);
+static uint64_t *word168=&local168;
+static unsigned limit168=MLO168_ALL;
+static unsigned bound168;
+static inline uint64_t read168(void){return __atomic_load_n(word168,__ATOMIC_ACQUIRE);}
+static inline unsigned on168(unsigned n){return (unsigned)(read168()>>n)&1u;}
+__declspec(dllexport) uint64_t *mlo168_word(void){return &local168;}
+__declspec(dllexport) unsigned mlo168_bind(uint64_t *addr,unsigned mask){
+    if(bound168||!addr||((uintptr_t)addr&7u)||mask>MLO168_ALL)return 0;
+    word168=addr;limit168=mask;bound168=1;
+    return 168;
+}
+__declspec(dllexport) unsigned mlo168_publish(unsigned mask){
+    if(!bound168||word168!=&local168||(mask&~limit168)||
+       ((mask&(1u<<12))&&!(mask&(1u<<9))))return 0;
+    uint64_t v=read168();
+    if((unsigned)v!=mask){
+        if((v>>32)==UINT32_MAX)return 0;
+        __atomic_store_n(word168,((v>>32)+1)*UINT64_C(0x100000000)+mask,__ATOMIC_RELEASE);
+    }
+    return 168;
+}
+__declspec(dllexport) unsigned mlo168_status(void){return (unsigned)read168();}
+
 /* 165.2. Read only the current registry, including full ID generation. */
 #include <stdint.h>
 #include <stdatomic.h>
@@ -48,7 +78,7 @@ static Unit165 mockRates;
 #define CAP1652 65536u
 typedef struct {
     _Atomic unsigned locked;
-    unsigned ship,fleet,owner,control,day;
+    unsigned ship,fleet,owner,control,day,revision;
     uint64_t epoch,world,countries,ships;
 } RateStamp;
 static RateStamp rate1652[CAP1652];
@@ -85,7 +115,7 @@ static inline B *eligible1652(B *s,B *b,unsigned id){
 EXP void rates1652(B *ship){
     B *b=base165;
     unsigned id=u(ship,0x18),slot=id&0xffffff;
-    if(slot>=CAP1652)goto stock;
+    if(!on168(19)||slot>=CAP1652)goto stock;
     RateStamp *s=&rate1652[slot];
     unsigned expected=0;
     if(!atomic_compare_exchange_strong_explicit(&s->locked,&expected,1,memory_order_acquire,memory_order_relaxed))goto stock;
@@ -99,7 +129,8 @@ EXP void rates1652(B *ship){
     unsigned day=(u(world,0xc0)-43800000u)/24u,owner=u(c,0x20),control=u(c,0x361c);
     unsigned fleet=u(ship,0xa58),period=control?30u:360u;
     uint64_t countries=(uintptr_t)p(b,0x335a1e8),ships=(uintptr_t)p(b,0x335a1c8);
-    int reuse=s->epoch==epoch&&s->world==(uintptr_t)world&&s->countries==countries&&s->ships==ships&&
+    unsigned rev=(unsigned)(read168()>>32);
+    int reuse=s->revision==rev&&s->epoch==epoch&&s->world==(uintptr_t)world&&s->countries==countries&&s->ships==ships&&
         s->ship==id&&s->fleet==fleet&&s->owner==owner&&s->control==control&&s->day+1u==day&&
         day%period!=id%period;
     if(!reuse){
@@ -110,7 +141,7 @@ EXP void rates1652(B *ship){
         s->ship=id;s->fleet=fleet;s->owner=owner;s->control=control;
         s->world=(uintptr_t)world;s->countries=countries;s->ships=ships;s->epoch=epoch;
     }
-    s->day=day;
+    s->revision=rev;s->day=day;
     atomic_store_explicit(&s->locked,0,memory_order_release);
     return;
 stock:

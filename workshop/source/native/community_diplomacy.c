@@ -1,3 +1,124 @@
+#define M_CHANNEL 146
+/* 173.0. Shared by nine independent DLLs. Initialization only before game
+   start. No game address from a previous call is ever dereferenced.
+   The worker owns a static record, never calls the engine or reads its clock.
+   Only the foreground admission code below touches live objects. */
+#include <stdint.h>
+typedef unsigned char MByte;
+typedef uint32_t MU;
+typedef uint64_t MQ;
+#define MX __declspec(dllexport)
+#define MP(x,i) (*(MByte**)((MByte*)(x)+(i)))
+#define MD(x,i) (*(MU*)((MByte*)(x)+(i)))
+#define MLOAD(x) __atomic_load_n(&(x),__ATOMIC_ACQUIRE)
+#define MSTORE(x,y) __atomic_store_n(&(x),(y),__ATOMIC_RELEASE)
+typedef void (*MTask)(void *,void *);
+typedef int (*MSubmit)(MTask,void *,void *);
+typedef struct {MQ epoch,world;MU day,month;} MNow;
+static MQ *m_epoch;
+static MByte *m_base;
+static MSubmit m_submit;
+static _Alignas(64) MQ m_count[12];
+static inline void m_inc(MU i){__atomic_fetch_add(m_count+i,1,__ATOMIC_RELAXED);}
+MX MQ month173_stats(MU i){return i<12?MLOAD(m_count[i]):0;}
+MX MU month173_bind(MByte *base_,MQ *epoch_,MSubmit queue_,MU channel){
+    if(m_base||!base_||!epoch_||((uintptr_t)epoch_&7)||!queue_||channel!=M_CHANNEL)return 0;
+    m_epoch=epoch_;m_submit=queue_;m_base=base_;return 173;
+}
+static inline MU m_hash(MQ a){a^=a>>29;a*=UINT64_C(0x9e3779b97f4a7c15);return (MU)(a^(a>>32));}
+static inline int m_now(MNow *n){
+    MByte *b=m_base;
+    if(!b)return 0;
+    MByte *w=MP(b,0x3359b98),*app=MP(b,0x335a3d8);
+    if(!w||!app||app[0x180]||w[0xa0]!=1||MD(w,8)>=10||b[0x339b42b]||b[0x33502e0]||
+       b[0x2a43207]||b[0x2a431f3]||b[0x2a43205]||!b[0x2a431f2])return 0;
+    MU hour=MD(w,0xc0);
+    if(hour<43800000u||hour>INT32_MAX)return 0;
+    n->world=(uintptr_t)w;n->epoch=MLOAD(*m_epoch);
+    n->day=(hour-43800000u)/24;n->month=n->day/30;
+    return n->epoch!=0;
+}
+static inline MByte *m_resolve(MU db,MU id,MU off){
+    MByte *reg=MP(m_base,db);MU slot=id&0xffffff;
+    if(!reg||id==UINT32_MAX||!MP(reg,24)||MD(reg,32)>0x1000000||slot>=MD(reg,32))return 0;
+    MByte *v=MP(MP(reg,24),16ull*slot+8);return v&&MD(v,off)==id?v:0;
+}
+static inline MByte *m_ai(MU id){
+    MByte *c=m_resolve(0x335a1e8,id,0x20);
+    return c&&c!=MP(m_base,0x3358118)&&!MD(c,0x361c)&&MP(c,0)==m_base+0x258c188?c:0;
+}
+
+/* 168. Settings for already admitted code. The optional settings adapter binds
+ * one aligned word owned by a process-lifetime DLL before simulation starts.
+ * The word is published with one store. No worker calls JS, IO or the UI.
+ * Without that adapter the launcher's ordinary filtered selection still applies. */
+#include <stdint.h>
+#define MLO168_ALL 0xfffffu
+static _Alignas(8) uint64_t local168=UINT64_C(0x1000fffff);
+static uint64_t *word168=&local168;
+static unsigned limit168=MLO168_ALL;
+static unsigned bound168;
+static inline uint64_t read168(void){return __atomic_load_n(word168,__ATOMIC_ACQUIRE);}
+static inline unsigned on168(unsigned n){return (unsigned)(read168()>>n)&1u;}
+__declspec(dllexport) uint64_t *mlo168_word(void){return &local168;}
+__declspec(dllexport) unsigned mlo168_bind(uint64_t *addr,unsigned mask){
+    if(bound168||!addr||((uintptr_t)addr&7u)||mask>MLO168_ALL)return 0;
+    word168=addr;limit168=mask;bound168=1;
+    return 168;
+}
+__declspec(dllexport) unsigned mlo168_publish(unsigned mask){
+    if(!bound168||word168!=&local168||(mask&~limit168)||
+       ((mask&(1u<<12))&&!(mask&(1u<<9))))return 0;
+    uint64_t v=read168();
+    if((unsigned)v!=mask){
+        if((v>>32)==UINT32_MAX)return 0;
+        __atomic_store_n(word168,((v>>32)+1)*UINT64_C(0x100000000)+mask,__ATOMIC_RELEASE);
+    }
+    return 168;
+}
+__declspec(dllexport) unsigned mlo168_status(void){return (unsigned)read168();}
+
+/* Preset policy is immutable once the pre-simulation owner has bound it.
+ * A sight change only publishes one bit. The owner latches it between
+ * complete joined knowledge phases, before its workers access the new bank. */
+static unsigned long active169=1,requested169=1,plain169,started169;
+__declspec(dllexport) unsigned selection169_start(unsigned ordinary,unsigned sight){
+    if(ordinary>=8192||sight>1||started169)return 0;
+    plain169=ordinary;
+    requested169=active169=sight;started169=1;
+    return 1;
+}
+__declspec(dllexport) unsigned selection169_sight(unsigned enabled){
+    if(!started169||enabled>1)return 0;
+    __atomic_store_n(&requested169,enabled,__ATOMIC_RELEASE);
+    return 1;
+}
+static unsigned sight169(void){return __atomic_load_n(&active169,__ATOMIC_ACQUIRE);}
+__declspec(dllexport) unsigned selection169_status(void){
+    return sight169()|(__atomic_load_n(&requested169,__ATOMIC_ACQUIRE)<<1)|((plain169&1u)<<2)|(started169<<3);
+}
+static unsigned boundary169(void){
+    unsigned next=__atomic_load_n(&requested169,__ATOMIC_ACQUIRE);
+    if(next==sight169())return 0;
+    __atomic_store_n(&active169,next,__ATOMIC_RELEASE);
+    return 1;
+}
+
+#define OFF50 (plain169 & 1u)
+#define OFF51 (plain169 & 2u)
+#define OFF59 (plain169 & 4u)
+#define OFF61 (plain169 & 8u)
+#define OFF62 (plain169 & 16u)
+#define OFF72 (plain169 & 32u)
+#define OFF76 (plain169 & 64u)
+#define OFF79 (plain169 & 128u)
+#define OFF81 (plain169 & 256u)
+#define OFF85 (plain169 & 512u)
+#define OFF37 (plain169 & 1024u)
+#define OFF38 (plain169 & 2048u)
+#define OFF39 (plain169 & 4096u)
+#define OFFBIT37 1024u
+
 /* Own cadence adapter. The engine remains owner of country+33f8. */
 #include <stdint.h>
 static void economy138_control(uint32_t,uint32_t);
@@ -155,7 +276,7 @@ __declspec(dllexport) void opinion_reset(void *context){
 }
 __declspec(dllexport) uint64_t opinion_evaluate(OpByte *from,OpByte *to,OpByte *scope,OpByte *tooltip){
     OpKey key;uint64_t value;uint32_t hint;
-    if(!op_key(from,to,scope,tooltip,&key))return op_binding.original(from,to,scope,tooltip);
+    if(OFF76||!op_key(from,to,scope,tooltip,&key))return op_binding.original(from,to,scope,tooltip);
     if(op_lookup(&key,&value,&hint))return value;
     /* No lock is held across an engine callback, including recursive script evaluation. */
     value=op_binding.original(from,to,scope,tooltip);
@@ -426,7 +547,7 @@ typedef struct {
 } VsCountry;
 static VsBindings vs_b;
 static uint32_t vs_configured,vs_busy,vs_front;
-static uint64_t vs_serial=1,vs_version=1,vs_epoch,vs_bytes;
+static uint64_t vs_serial=1,vs_epoch,vs_bytes;
 static VsBuffer vs_buffers[2];
 static VsFleet vs_sort[VS_FLEETS];
 static VsMap vs_map[VS_MAP];
@@ -472,15 +593,7 @@ static void vs_clear(void){
     vs_map_count=0;vs_token=0;
     vs_buffers[0].serial=0;vs_buffers[1].serial=0;vs_bytes=0;
 }
-static int vs_group_equal(const VsBuffer *a,const VsGroup *x,const VsBuffer *b,const VsGroup *y){
-    if(x->count!=y->count)return 0;
-    uint32_t p=x->head,q=y->head;
-    while(p!=VS_NONE&&q!=VS_NONE){
-        if(a->fleets[p].id!=b->fleets[q].id)return 0;
-        p=a->fleets[p].next;q=b->fleets[q].next;
-    }
-    return p==q;
-}
+
 static int vs_prepare(VsBuffer *dst,const VsBuffer *prev){
     VsByte *base=vs_b.base,*world=vs_ptr(base+0x3359b98),*reg=vs_ptr(base+0x3357ba0);
     if(!world||world[0xa0]!=1||base[0x339b42b]||!reg)return 0;
@@ -494,18 +607,9 @@ static int vs_prepare(VsBuffer *dst,const VsBuffer *prev){
     if(n<0||n>cap||n>VS_FLEETS||(n&&!ids))return 0;
     dst->world=world;dst->registry=reg;dst->epoch=epoch;
     dst->serial=++vs_serial;dst->count=0;dst->groups=0;
-    /* Rehash only the immediately preceding live groups. Historical movement
-       cannot fill the table. Previous and next groups together use at most
-       half its slots; stable group tokens are independent of hash positions. */
+    /* No retained per-country hash entries. Reset only occupied slots. */
     for(uint32_t i=0;i<vs_map_count;i++)vs_map[vs_map_used[i]].seen=0;
     vs_map_count=0;
-    if(prev&&prev->serial)for(uint32_t i=0;i<prev->groups;i++){
-        const VsGroup *q=&prev->group[i];
-        uint32_t slot=vs_hash(q->key^((uint64_t)q->kind<<63))&(VS_MAP-1);
-        while(vs_map[slot].seen)slot=(slot+1)&(VS_MAP-1);
-        vs_map[slot]=(VsMap){q->key,prev->serial,q->kind,i};
-        vs_map_used[vs_map_count++]=slot;
-    }
     VsByte *owners=vs_ptr(base+0x335a1e8),*systems=vs_ptr(base+0x335a398);
     for(int32_t i=0;i<n;i++){
         VsByte *f=vs_resolve(reg,ids[i],0x30);
@@ -530,26 +634,12 @@ static int vs_prepare(VsBuffer *dst,const VsBuffer *prev){
         }
         VsMap *m=&vs_map[slot];uint32_t g;
         if(m->seen!=dst->serial){
-            uint64_t version=0;uint32_t token;
-            if(prev&&prev->serial&&m->seen==prev->serial){
-                version=prev->group[m->index].version;token=prev->group[m->index].slot;
-            }else token=++vs_token;
             g=dst->groups++;
-            dst->group[g]=(VsGroup){key,version,kind,token,VS_NONE,VS_NONE,0,o,s};
-            /* Previous group index is retained in padding until comparison. */
-            r->pad=(m->seen==(prev?prev->serial:0))?m->index:VS_NONE;
-            if(!m->seen)vs_map_used[vs_map_count++]=slot;
+            dst->group[g]=(VsGroup){key,0,kind,0,i,0,0,o,s};
+            vs_map_used[vs_map_count++]=slot;
             m->key=key;m->kind=kind;m->seen=dst->serial;m->index=g;
         }else g=m->index;
-        VsGroup *q=&dst->group[g];r->group=g;
-        if(q->tail!=VS_NONE)dst->fleets[q->tail].next=i;
-        else q->head=i;
-        q->tail=i;q->count++;
-    }
-    for(uint32_t g=0;g<dst->groups;g++){
-        VsGroup *q=&dst->group[g];uint32_t old=dst->fleets[q->head].pad;
-        if(!q->version||!prev||old>=prev->groups||!vs_group_equal(dst,q,prev,&prev->group[old]))
-            q->version=++vs_version;
+        r->group=g;
     }
     return world==vs_ptr(base+0x3359b98)&&reg==vs_ptr(base+0x3357ba0)&&
            epoch==__atomic_load_n(&op_epoch,__ATOMIC_ACQUIRE)&&n==vs_i32(world+0x2fc)&&
@@ -592,93 +682,67 @@ static int vs_answer(VsBuffer *b,VsGroup *g,VsByte *country,uint32_t cid){
     VsByte *knowledge=vs_ptr(country+0x60);
     return knowledge?knowledge[index]>2:-1;
 }
-static int vs_allocate(VsCountry *c,uint32_t n,uint32_t groups){
-    uint32_t cap=64,tcap=64;
+/* Private per-reader storage. Input groups are already resolved once for
+   each country. The final roster is sorted in exactly the engine order.
+   Compare it directly instead of maintaining a hash table per country.
+   No engine-owned writes before all capacities and old IDs are validated. */
+static int vs_allocate(VsCountry *c,uint32_t n){
+    uint32_t cap=64;
     while(cap<n)cap*=2;
-    while(tcap<groups*4)tcap*=2;
-    if(c->memory&&cap<=c->capacity&&tcap<=c->table_capacity)return 1;
-    size_t bytes=(size_t)tcap*sizeof(VsSeen)+(size_t)cap*9;
+    if(c->memory&&cap<=c->capacity)return 1;
+    size_t bytes=(size_t)cap*(sizeof(uint32_t)+sizeof(uint8_t));
     uint64_t before=__atomic_fetch_add(&vs_bytes,bytes,__ATOMIC_RELAXED);
     if(before+bytes>VS_BYTES_LIMIT){__atomic_fetch_sub(&vs_bytes,bytes,__ATOMIC_RELAXED);return 0;}
     void *memory=vs_b.alloc(0,bytes,0x3000,4);
     if(!memory){__atomic_fetch_sub(&vs_bytes,bytes,__ATOMIC_RELAXED);return 0;}
     if(c->memory){vs_b.release(c->memory,0,0x8000);__atomic_fetch_sub(&vs_bytes,c->bytes,__ATOMIC_RELAXED);}
-    c->memory=memory;c->bytes=bytes;c->capacity=cap;c->table_capacity=tcap;
-    c->table=(VsSeen *)memory;c->front=(uint32_t *)(c->table+tcap);
-    c->back=c->front+cap;c->answers=(uint8_t *)(c->back+cap);c->valid=0;
-    return 1;
-}
-static int vs_old_roster(VsBuffer *b,uint32_t *old,uint32_t n){
-    uint32_t j=0;
-    for(uint32_t i=0;i<n;i++){
-        if(i&&old[i-1]>=old[i])return 0;
-        while(j<b->count&&b->fleets[j].id<old[i])j++;
-        if(j==b->count||b->fleets[j].id!=old[i])return 0;
-    }
+    c->memory=memory;c->bytes=bytes;c->capacity=cap;
+    c->back=(uint32_t *)memory;c->answers=(uint8_t *)(c->back+cap);c->valid=0;
     return 1;
 }
 static int vs_update_locked(VsBuffer *b,VsCountry *c,VsByte *country,uint32_t cid){
     int32_t oldn=vs_i32(country+0x1f84),oldcap=vs_i32(country+0x1f80),newcap=vs_i32(country+0x3798);
     uint32_t *old=(uint32_t *)vs_ptr(country+0x1f78),*added=(uint32_t *)vs_ptr(country+0x3790);
-    if(oldn<0||oldn>oldcap||oldn>VS_FLEETS||newcap<0||(oldn&&!old))return 0;
-    if(!vs_allocate(c,b->count,b->groups))return 0;
-    int dirty=!c->valid||c->id!=cid||c->country!=country||c->epoch!=b->epoch||c->last_count!=(uint32_t)oldn;
-    if(!c->valid)for(uint32_t i=0;i<c->table_capacity;i++)c->table[i].used=0;
-    if(!dirty)for(uint32_t i=0;i<c->last_count;i++)if(c->front[i]!=old[i]){dirty=1;break;}
-    if(dirty&&!vs_old_roster(b,old,(uint32_t)oldn))return 0;
+    if(oldn<0||oldn>oldcap||oldn>VS_FLEETS||newcap<0||(oldn&&!old)||b->groups>b->count)return 0;
+    if(!vs_allocate(c,b->count))return 0;
+    /* Match retained full IDs against the current roster. Previous valid
+       output may contain a now retired ID. Let the original handle it. */
+    uint32_t j=0;
+    for(uint32_t i=0;i<(uint32_t)oldn;i++){
+        if(i&&old[i-1]>=old[i])return 0;
+        while(j<b->count&&b->fleets[j].id<old[i])j++;
+        if(j==b->count||b->fleets[j].id!=old[i])return 0;
+    }
     for(uint32_t g=0;g<b->groups;g++){
-        VsGroup *q=&b->group[g];int answer=vs_answer(b,q,country,cid);
+        int answer=vs_answer(b,&b->group[g],country,cid);
         if(answer<0)return 0;
         c->answers[g]=(uint8_t)answer;
-        uint32_t slot=vs_hash(q->slot)&(c->table_capacity-1),tries=0;
-        while(c->table[slot].used&&c->table[slot].slot!=q->slot){
-            slot=(slot+1)&(c->table_capacity-1);if(++tries==c->table_capacity)return 0;
-        }
-        VsSeen *s=&c->table[slot];
-        if(!s->used){if(answer)dirty=1;}
-        else if((s->answer||answer)&&(s->answer!=answer||s->version!=q->version))dirty=1;
-        *s=(VsSeen){q->version,b->serial,q->slot,(uint8_t)answer,1,0};
     }
-    /* Removed groups invalidate only empires which used to see them. Reclaim
-       retired hash entries with a complete rehash after an output rebuild. */
-    int retired=0;
-    for(uint32_t i=0;i<c->table_capacity;i++)if(c->table[i].used&&c->table[i].seen!=b->serial){
-        retired=1;if(c->table[i].answer)dirty=1;
+    uint32_t count=0,extra=0;j=0;
+    for(uint32_t i=0;i<b->count;i++){
+        VsFleet *r=&b->fleets[i];
+        if(r->group==VS_NONE||!c->answers[r->group])continue;
+        c->back[count++]=r->id;
+        while(j<(uint32_t)oldn&&old[j]<r->id)j++;
+        extra+=(j==(uint32_t)oldn||old[j]!=r->id);
     }
-    if(dirty){
-        if(!vs_old_roster(b,old,(uint32_t)oldn))return 0;
-        uint32_t count=0,extra=0,j=0;
-        for(uint32_t i=0;i<b->count;i++){
-            VsFleet *r=&b->fleets[i];
-            if(r->group!=VS_NONE&&c->answers[r->group]){
-                c->back[count++]=r->id;
-                while(j<(uint32_t)oldn&&old[j]<r->id)j++;
-                if(j==(uint32_t)oldn||old[j]!=r->id)extra++;
-            }
-        }
-        if(count>(uint32_t)oldcap||extra>(uint32_t)newcap||(count&&!old)||(extra&&!added))return 0;
-        /* Commit only a complete, capacity-checked representation. No engine
-           callback or allocation can run between these writes. */
+    if(count>(uint32_t)oldcap||extra>(uint32_t)newcap||(count&&!old)||(extra&&!added))return 0;
+    if(extra||count!=(uint32_t)oldn){
+        /* Sorted unique vectors of the same length and no additions are
+           identical. If they differ, commit new IDs in original order. */
         j=0;extra=0;
         for(uint32_t i=0;i<count;i++){
             while(j<(uint32_t)oldn&&old[j]<c->back[i])j++;
             if(j==(uint32_t)oldn||old[j]!=c->back[i])added[extra++]=c->back[i];
         }
         for(uint32_t i=0;i<count;i++)old[i]=c->back[i];
-        *(uint32_t *)(country+0x1f84)=count;*(uint32_t *)(country+0x379c)=extra;
-        uint32_t *swap=c->front;c->front=c->back;c->back=swap;c->last_count=count;
-    }else *(uint32_t *)(country+0x379c)=0;
-    if(retired){
-        for(uint32_t i=0;i<c->table_capacity;i++)c->table[i].used=0;
-        for(uint32_t g=0;g<b->groups;g++){
-            VsGroup *q=&b->group[g];uint32_t slot=vs_hash(q->slot)&(c->table_capacity-1);
-            while(c->table[slot].used)slot=(slot+1)&(c->table_capacity-1);
-            c->table[slot]=(VsSeen){q->version,b->serial,q->slot,c->answers[g],1,0};
-        }
+        *(uint32_t *)(country+0x1f84)=count;
     }
+    *(uint32_t *)(country+0x379c)=extra;
     c->id=cid;c->country=country;c->epoch=b->epoch;c->serial=b->serial;c->valid=1;
     return 1;
 }
+
 __declspec(dllexport) unsigned visibility_configure(const VsBindings *b){
     if(vs_configured||!b||b->version!=1||b->size!=sizeof(*b)||!b->base||!b->phase||
        !b->predicate||!b->alloc||!b->release)return 0;
@@ -956,7 +1020,7 @@ static int f99_registered(F99Byte *r,F99Byte *p,uint32_t id){
     return r&&id!=UINT32_MAX&&i<F99_U(r,0x20)&&F99_P(r,0x18)&&F99_P(F99_P(r,0x18),(size_t)i*16+8)==p;
 }
 static int f99_key(F99Byte *object,F99Byte *subject,uint32_t kind,F99Key *k){
-    if(!f99_configured||!object||f99.base[0x339b42b])return 0;
+    if(OFF79||!f99_configured||!object||f99.base[0x339b42b])return 0;
     F99Byte *w=F99_P(f99.base,0x3359b98),*r=F99_P(f99.base,0x335a210),*countries=F99_P(f99.base,0x335a1e8),*country;
     if(!w||w[0xa0]!=1||!countries)return 0;
     uint32_t id,owner;
@@ -1021,7 +1085,7 @@ __declspec(dllexport) unsigned faction_configure(const F99Bindings *b){
 }
 static int64_t *f99_number(F99Byte *p,int64_t *out,F99Byte *tip,unsigned kind,F99Number original){
     F99Key k;int64_t v[2]={0,0};uint32_t hint;
-    if(out&&i130_faction_ai(p)){if(kind==1)return i130_support(p,out);*out=50000;return out;}
+    if(out&&(kind!=1||!OFF81)&&i130_faction_ai(p)){if(kind==1)return i130_support(p,out);*out=50000;return out;}
     if(!out||tip||!f99_key(p,0,kind,&k))return original(p,out,tip);
     if(!f99_lookup(&k,v,&hint)){
         int64_t *r=original(p,v,0);v[0]=r[0];if(kind==1)v[1]=r[1];
@@ -1081,7 +1145,7 @@ __declspec(dllexport) int64_t *faction_demand(F99Byte *d,int64_t *out,F99Byte *p
 __declspec(dllexport) void faction_prepare(F99Byte *p,uint32_t seed){
     F99Key k;int64_t v[2]={0,0};uint32_t hint;
     if(f155_unavailable(f99.base,p))return;
-    if(i130_module_ai(p))return;
+    if(!OFF79&&i130_module_ai(p))return;
     if(!f99_key(p,0,6,&k)){f99.prepare(p,seed);return;}
     if(f99_lookup(&k,v,&hint))return;
     f99.prepare(p,seed);f99_publish(&k,hint,v);
@@ -1244,24 +1308,7 @@ __declspec(dllexport) int64_t *willpower_affinity(WByte *p,int64_t *out,uint32_t
     int64_t *result=w101.affinity(p,out,id);if(valid&&result==out)wpublish(&k,hint,*out);return result;
 }
 __declspec(dllexport) int64_t *willpower_strength(WByte *type,int64_t *out,WByte *scope){
-    WKey k;uint32_t hint=UINT32_MAX;int64_t value=0;
-    int valid=type&&out&&scope&&wbase(&k,7);
-    if(valid){
-        WByte *from=WP(scope,0x38);uint32_t owner=WU(scope,0x10);
-        WByte *country=wresolve((WByte *)(uintptr_t)k.countries,owner,0x20);
-        valid=WP(scope,0)==w101.base+0x255ddb8&&WQ(scope,8)==4&&from&&
-            WP(from,0)==w101.base+0x255ddb8&&WQ(from,8)==(UINT64_C(1)<<42)&&country;
-        if(valid){
-            uint32_t id=WU(from,0x10);WByte *ideology=wresolve((WByte *)(uintptr_t)k.ideologies,id,8);
-            valid=ideology&&!ideology[0x318]&&WP(ideology,0x18)==type&&wmodule(&k,WP(country,0x2f88))&&k.id==id;
-            k.definition=(uintptr_t)type;
-        }
-    }
-    if(valid&&i130_ai((WByte *)(uintptr_t)k.subject)&&i130_get((WByte *)(uintptr_t)k.subject+0x1f18,"mlopt130_enabled")==100000){
-        *out=i130_get((WByte *)(uintptr_t)k.subject+0x1f18,"mlopt130_strength");return out;
-    }
-    if(valid&&wlookup(&k,&value,&hint)){*out=value;return out;}
-    int64_t *result=w101.strength(type,out,scope);if(valid&&result==out)wpublish(&k,hint,*out);return result;
+    return w101.strength(type,out,scope);
 }
 __declspec(dllexport) int64_t *willpower_resistance(WByte *p,int64_t *out,uint32_t system,uint32_t owner){
     WKey k;uint32_t hint=UINT32_MAX;int64_t value=0;int valid=out&&wbase(&k,8)&&wideology(&k,p);
@@ -1601,7 +1648,7 @@ static int fixed124_country(PByte *c){
     return w&&w[0xa0]==1&&c&&uresolve(UP(p103.base,0x335a1e8),UU(c,0x20),0x20)==c&&!c[0x361c];
 }
 static int fixed124_leader(PByte *leader){
-    return p103_configured&&pleader(leader)&&fixed124_country(uresolve(UP(p103.base,0x335a1e8),UU(leader,0xd8),0x20));
+    return !OFF51&&p103_configured&&pleader(leader)&&fixed124_country(uresolve(UP(p103.base,0x335a1e8),UU(leader,0xd8),0x20));
 }
 __declspec(dllexport) unsigned fixed124_configure(const F124 *b,unsigned count){
     if(f124_ready||!b||count!=15||!p103_configured)return 0;
@@ -1609,7 +1656,7 @@ __declspec(dllexport) unsigned fixed124_configure(const F124 *b,unsigned count){
     f124=*b;f124_ready=1;return 1;
 }
 __declspec(dllexport) void fixed124_rights(PByte *ai){
-    PByte *c=ai?p103.country(ai):0;if(!fixed124_country(c))f124.rights(ai);
+    PByte *c=ai?p103.country(ai):0;if(OFF50||!fixed124_country(c))f124.rights(ai);
 }
 __declspec(dllexport) void fixed124_level(PByte *p,uint8_t a,uint8_t b){if(!fixed124_leader(p))f124.level(p,a,b);}
 __declspec(dllexport) void fixed124_bulk(PByte *p,uint32_t n,uint8_t a,uint8_t b){if(!fixed124_leader(p))f124.bulk(p,n,a,b);}
@@ -1641,7 +1688,7 @@ __declspec(dllexport) void fixed124_control(PByte *player,PByte *country){
     f124.control(player,country);
     PByte *world=UP(p103.base,0x3359b98);
     if(!world||world[0xa0]!=1||!player||UU(player,0x5c)==before)return;
-    fixed124_refresh(before);fixed124_refresh(UU(player,0x5c));
+    if(!OFF51){fixed124_refresh(before);fixed124_refresh(UU(player,0x5c));}
     omni136_control(before,UU(player,0x5c));
     economy138_control(before,UU(player,0x5c));
 }
@@ -1858,12 +1905,12 @@ static void pai(PByte *ai,PAi *table,UOne original,unsigned allow_five){
     }
     original(ai);
 }
-__declspec(dllexport) void paragons_ai(PByte *ai){pai(ai,p103_ai,p103.ai,0);}
-__declspec(dllexport) void paragons_agenda_ai(PByte *ai){pai(ai,p103_agenda,p103.agenda,0);}
+__declspec(dllexport) void paragons_ai(PByte *ai){if(OFF85){p103.ai(ai);return;}pai(ai,p103_ai,p103.ai,0);}
+__declspec(dllexport) void paragons_agenda_ai(PByte *ai){if(OFF85){p103.agenda(ai);return;}pai(ai,p103_agenda,p103.agenda,0);}
 __declspec(dllexport) void paragons_own(PByte *leader,PByte *node){
     PKey k;PSlot *s=0;unsigned f=0;PPacket *p=0;unsigned fixed=fixed124_leader(leader);
     if(!fixed){
-        if(!node||!pkey(&k,leader,0,0)||UU(leader,0x9dc)>65536){p103.own(leader,node);return;}
+        if(OFF85||!node||!pkey(&k,leader,0,0)||UU(leader,0x9dc)>65536){p103.own(leader,node);return;}
         k.extra[7]=UU(node,0xf8);if(!(p=pprepare(&k,&s,&f,0))){p103.own(leader,node);return;}
     }
     PByte *c=uresolve(UP(p103.base,0x335a1e8),UU(leader,0xd8),0x20);if(!c)c=UP(p103.base,0x3358118);
@@ -1883,7 +1930,7 @@ __declspec(dllexport) void paragons_own(PByte *leader,PByte *node){
 }
 __declspec(dllexport) void paragons_transfer(PByte *leader,PByte **node,PByte *scope){
     PKey k;PSlot *s;unsigned f;PPacket *p;
-    if(!node||!*node||!scope||!pkey(&k,leader,1,0)){fixed124_transfer_fallback(leader,node,scope);return;}
+    if(OFF85||!node||!*node||!scope||!pkey(&k,leader,1,0)){fixed124_transfer_fallback(leader,node,scope);return;}
     k.extra[7]=UU(*node,0xf8);
     PByte *colony=uresolve(UP(p103.base,0x335a388),leader[0x110]==1?UU(leader,0x118):UINT32_MAX,0x10);
     if(!colony)colony=UP(p103.base,0x3359b88);
@@ -1907,6 +1954,7 @@ static int psimple_scope(PByte *s){
 __declspec(dllexport) void paragons_conditional(PByte *trait,PByte *dst,PByte *sources,PByte *scope,PByte *list,PByte *label){
     PKey k;PSlot *s;unsigned f;PPacket *p;PByte *leader=0,*from=0;
     if(scope&&UQ(scope,8)==0x100&&fixed124_leader(uresolve(UP(p103.base,0x335a358),UU(scope,0x10),0x20)))return;
+    if(OFF85)goto native;
     if(!list||!UU(list,0x14))return;
     if(!pworld()||!dst||!scope||UP(scope,0)!=p103.base+0x255ddb8||UQ(scope,8)!=0x100||
        UQ(scope,0x14)||UQ(scope,0x1c)||UP(scope,0x30)!=scope||UP(scope,0x40)!=scope)goto native;
@@ -1943,6 +1991,7 @@ static int64_t pxp_value(PByte *leader,uint32_t id,unsigned count){
 }
 __declspec(dllexport) void paragons_experience(PByte *leader,int64_t amount){
     if(fixed124_leader(leader))return;
+    if(OFF85){p103.experience(leader,amount);return;}
     if(!amount)return;
     if(amount<0){*(uint64_t *)(leader+0xf0)+=(uint64_t)amount;return;}
     int32_t count=(int32_t)UU(leader,0x304);
@@ -1973,7 +2022,7 @@ __declspec(dllexport) void paragons_experience(PByte *leader,int64_t amount){
 /* Legitimacy already uses annual faction inputs from system99. Read the same
  * current values directly instead of allocating/copying the ID list per query. */
 __declspec(dllexport) int64_t *paragons_legitimacy(PByte *government,int64_t *out,PByte *tooltip){
-    if(!government||!out||tooltip)return p103.legitimacy(government,out,tooltip);
+    if(OFF85||!government||!out||tooltip)return p103.legitimacy(government,out,tooltip);
     PByte *country=UP(government,8);
     uint32_t cid=country?UU(country,0x20):UINT32_MAX;
     PByte *module=country?f155_manager(p103.base,country,cid):0;
@@ -1998,7 +2047,7 @@ __declspec(dllexport) int64_t *paragons_legitimacy(PByte *government,int64_t *ou
  * stockpiles and actual transfers stay native; only prepared recipe output is
  * retained for up to a year. Tooltips and unknown output containers delegate. */
 static void presource(PByte *subject,PByte *out,int64_t scale,PByte *tooltip,unsigned kind){
-    PResource original=kind==3?p103.produce:p103.upkeep;PKey k;PSlot *s;unsigned f;PPacket *p;
+    PResource original=kind==3?p103.produce:p103.upkeep;if(OFF85){original(subject,out,scale,tooltip);return;}PKey k;PSlot *s;unsigned f;PPacket *p;
     PByte *db=UP(p103.base,0x3357ad8),*array=out?UP(out,0):0;
     if(!subject||tooltip||!db||!array||!pkey(&k,subject-0x28,kind,0))goto native;
     uint32_t count=UU(db,0x64),mods=UU(subject-0x28,0x304);PByte *leader=subject-0x28;
@@ -2549,7 +2598,7 @@ static DCalendar *dcalendar(DByte *c,DByte *list,unsigned kind,DByte *w){
  }return 0;
 }
 __declspec(dllexport) void design_build(DByte *country,unsigned mode,uint8_t force,unsigned kind){
- DByte *w=dworld();if(!w||!dcountry(country)||kind>2){d107.build(country,mode,force,kind);return;}
+ DByte *w=dworld();if(OFF61||!w||!dcountry(country)||kind>2){d107.build(country,mode,force,kind);return;}
  int owned=0;DThread *t=dthread(d107.thread(),1,&owned);
  if(!t){d107.build(country,mode,force,kind);return;}
  if(t->depth>=2){unsigned saved=t->active;t->active=0;d107.build(country,mode,force,kind);t->active=saved;drelease(t,owned);return;}
@@ -2817,6 +2866,7 @@ static void l119_rebuild(void **args,const L119Key *key){
     l119_api.free(l119_api.heap,0,capture.memory);
 }
 L119_API void levy119_phase(void **args){
+    if(OFF62){l119_api.original(args);return;}
     uint32_t unlocked=0;
     if(!__atomic_compare_exchange_n(&l119_busy,&unlocked,1,0,__ATOMIC_ACQUIRE,__ATOMIC_RELAXED)){
         l119_api.original(args);return;
@@ -2884,7 +2934,7 @@ static int r127_personal(R127Byte *fleet){
     return project&&UU(project,0x12c)==0;
 }
 R127_API uint8_t refit127_needed(R127Byte *fleet){
-    if(r127_live()&&r127_owner(fleet)&&r127_personal(fleet))return 0;
+    if(!OFF59&&r127_live()&&r127_owner(fleet)&&r127_personal(fleet))return 0;
     return DCALL(0xd33220,uint8_t (*)(R127Byte *))(fleet);
 }
 static int r127_ship(R127Byte *ship,R127Byte *country,uint32_t promoted){
@@ -2942,7 +2992,7 @@ R127_API void refit127_command(R127Byte *map,uint16_t key,int64_t value){
         }
         return;
     }
-    if((value!=100000&&value!=200000)||!r127_equal(r127_key(key),"mlopt127_refit_command")||!r127_live())return;
+    if(OFF59||(value!=100000&&value!=200000)||!r127_equal(r127_key(key),"mlopt127_refit_command")||!r127_live())return;
     R127Byte *db=UP(d107.base,0x335a1e8),*country=0;
     if(!db||UU(db,0x20)>65536)return;
     for(unsigned i=0;i<UU(db,0x20);i++){
@@ -2974,7 +3024,7 @@ typedef R127Byte IByte;
 typedef struct {uint32_t group,colony,owner,total,published;uint64_t before;uint32_t counts[I130_MAX_IDEOLOGIES+1];} IPlan;
 static void *i130_original[2];
 static unsigned i130_configured,i130_busy;
-static int i130_ai(IByte *country){return r127_live()&&r127_ai(country);}
+static int i130_ai(IByte *country){return !OFF81&&r127_live()&&r127_ai(country);}
 typedef struct {IByte *world,*country;uint64_t epoch;uint32_t cid;} I155Scope;
 static I155Scope i155_scope(IByte *country,uint32_t cid){
     return (I155Scope){UP(d107.base,0x3359b98),country,__atomic_load_n(&op_epoch,__ATOMIC_ACQUIRE),cid};
@@ -2992,7 +3042,7 @@ static int i155_registry(void){
 static int i130_dlc(void){return d107_configured&&(UQ(d107.base,0x3350420)&(UINT64_C(1)<<35));}
 static int64_t i130_get(IByte *map,const char *name){
     static struct {const char *name;uint32_t key;} keys[]={
-        {"mlopt130_population",UINT32_MAX},{"mlopt130_strength",UINT32_MAX},
+        {"mlopt130_population",UINT32_MAX},
         {"mlopt130_enabled",UINT32_MAX},{"mlopt130_day",UINT32_MAX},
         {"mlopt130_owner",UINT32_MAX},{"mlopt130_reach",UINT32_MAX}};
     for(unsigned i=0;i<sizeof(keys)/sizeof(keys[0]);i++)if(r127_equal(keys[i].name,name)){
@@ -3018,9 +3068,9 @@ static int i130_due(IByte *map,uint32_t day){
      * January and postpone the next update for almost two years. */
     return last<0||day<(uint64_t)last||day/360u>(uint64_t)last/360u;
 }
-static int i130_faction_ai(IByte *f){
+static int i130_faction_ai(IByte *f){if(OFF79)return 0;
     return f&&r127_resolve(0x335a210,UU(f,8),8)==f&&!f[0x18]&&
-        i130_ai(r127_resolve(0x335a1e8,UU(f,0x28),0x20));
+        r127_live()&&r127_ai(r127_resolve(0x335a1e8,UU(f,0x28),0x20));
 }
 static int i130_module_ai(IByte *m){return m&&UP(m,0x10)&&UP(UP(m,0x10),0x2f60)==m&&i130_ai(UP(m,0x10));}
 static int64_t *i130_support(IByte *f,int64_t *out){
@@ -3073,20 +3123,57 @@ static uint64_t i130_membership_stamp(IByte *g){
     }
     return h;
 }
+/* Fold a group's membership once, using the same ordered fields for the
+ * publication stamp and its faction census. Nothing survives this pulse.
+ * Fresh publication still calls i130_membership_stamp after callbacks.
+ * The caller owns i130_busy: only compare COMPLETE numeric inputs within
+ * that read-only pulse. Handles, owner checks and plans are never reused. */
+typedef struct {
+    uint32_t size,total;
+    uint32_t old[I130_MAX_IDEOLOGIES+1],weight[I130_MAX_IDEOLOGIES+1],counts[I130_MAX_IDEOLOGIES+1];
+} I180Entry;
+typedef struct {I180Entry slot[8];} I180Groups;
+static I180Groups groups180;
+static void i180_open_groups(void){
+    for(unsigned i=0;i<8;i++)groups180.slot[i].size=0;
+}
+static unsigned i180_blend(uint32_t total,const uint32_t *old,const uint32_t *weight,unsigned size,uint32_t *out){
+    if(!size||size>I130_MAX_IDEOLOGIES+1)return 0;
+    I180Entry *e=groups180.slot+((total*2654435761u)>>29);
+    if(e->size==size&&e->total==total){
+        unsigned i=0;
+        for(;i<size;i++)if(e->old[i]!=old[i]||e->weight[i]!=weight[i])break;
+        if(i==size){
+            for(i=0;i<size;i++)out[i]=e->counts[i];
+            return 1;
+        }
+    }
+    if(!ideology130_blend(total,old,weight,size,out))return 0;
+    for(unsigned i=0;i<size;i++){e->old[i]=old[i];e->weight[i]=weight[i];e->counts[i]=out[i];}
+    e->total=total;e->size=size;
+    return 1;
+}
 static int i130_snapshot_group(IByte *g,IPlan *p,const uint32_t *ids,unsigned n,const uint32_t *weight){
     unsigned rows=UU(g,0x22c);IByte *keys=UP(g,0x220),*values=UP(g,0x200);
-    if(rows>4096||UU(g,0x20c)!=rows||(rows&&(!keys||!values))||UU(g,0x3d0)>INT32_MAX)return 0;
-    uint32_t old[I130_MAX_IDEOLOGIES+1]={0};uint64_t sum=0;
+    uint32_t total=UU(g,0x3d0);
+    if(n>I130_MAX_IDEOLOGIES||rows>4096||UU(g,0x20c)!=rows||(rows&&(!keys||!values))||total>INT32_MAX)return 0;
+    uint32_t old[I130_MAX_IDEOLOGIES+1];
+    for(unsigned i=0;i<=n;i++)old[i]=0;
+    uint64_t sum=0,h=UINT64_C(0xcbf29ce484222325);
+    int valid=1;
     for(unsigned j=0;j<rows;j++){
-        int32_t count=(int32_t)UU(values,4*j);if(count<0)return 0;
-        IByte *f=r127_resolve(0x335a210,UU(keys,4*j),8);
-        unsigned i=f&&!f[0x18]?i130_slot(ids,n,UU(f,0x2c)):n;
-        old[i]+=(uint32_t)count;sum+=(uint32_t)count;
-        if(sum>UU(g,0x3d0))return 0;
+        uint32_t count=UU(values,4*j);sum+=count;if(sum>total)return 0;
+        uint32_t id=UU(keys,4*j);
+        IByte *f=id!=UINT32_MAX?r127_resolve(0x335a210,id,8):0;
+        unsigned slot=n;
+        if(f&&!f[0x18])slot=i130_slot(ids,n,UU(f,0x2c));
+        else if(id!=UINT32_MAX)valid=0; /* Preserve rejection at publication. */
+        old[slot]+=count;
+        h=(h^id)*UINT64_C(0x100000001b3);h=(h^count)*UINT64_C(0x100000001b3);
     }
-    old[n]+=(uint32_t)(UU(g,0x3d0)-sum);p->total=UU(g,0x3d0);p->group=UU(g,0x10);p->colony=UU(g,0x1a8);
-    p->before=i130_membership_stamp(g);
-    return ideology130_blend(p->total,old,weight,n+1,p->counts);
+    old[n]+=(uint32_t)(total-sum);p->total=total;p->group=UU(g,0x10);p->colony=UU(g,0x1a8);
+    p->before=valid?h:0;
+    return i180_blend(total,old,weight,n+1,p->counts);
 }
 /* Use actual native registrations. Faction politics stays disabled for AI;
  * these minimal records let DLC, saves and population transfers see followers.
@@ -3187,7 +3274,7 @@ static int i130_totals(IByte *country){
     if(!country||!r127_live())return 0;
     I155Scope scope=i155_scope(country,UU(country,0x20));
     if(!i155_current(&scope))return 0;
-    uint64_t total=0,followers=0;unsigned n=UU(country,0x2b8c);IByte *ids=UP(country,0x2b80);
+    uint64_t total=0;unsigned n=UU(country,0x2b8c);IByte *ids=UP(country,0x2b80);
     if(n>65536||(n&&!ids))return 0;IByte *m=UP(country,0x2f88);uint32_t adopted=m?UU(m,0x20):UINT32_MAX;
     for(unsigned i=0;i<n;i++){
         if(!i155_current(&scope)||UU(country,0x2b8c)!=n||UP(country,0x2b80)!=ids)return 0;
@@ -3201,7 +3288,7 @@ static int i130_totals(IByte *country){
             local+=UU(g,0x3d0);
             if(adopted!=UINT32_MAX)follow+=DCALL(0x74a190,unsigned (*)(IByte *,uint32_t))(g,adopted);
         }
-        total+=local;followers+=follow;IByte *carrier=i130_carrier(c);if(!carrier)continue;
+        total+=local;IByte *carrier=i130_carrier(c);if(!carrier)continue;
         int64_t reach=(int64_t)follow*2500+i130_infrastructure(c);
         if(!i155_current(&scope)||i130_colony(colony_id)!=c||i130_carrier(c)!=carrier)return 0;
         r127_write(carrier+0x238,"mlopt130_reach",reach);
@@ -3210,29 +3297,84 @@ static int i130_totals(IByte *country){
         r127_write(carrier+0x238,"mlopt130_owner",((int64_t)scope.cid+1)*100000);
     }
     if(!i155_current(&scope))return 0;
+    if(OFF79)return 1;
     r127_write(country+0x1f18,"mlopt130_population",(int64_t)total*100000);
-    if(!i155_current(&scope))return 0;
-    r127_write(country+0x1f18,"mlopt130_strength",adopted==UINT32_MAX?0:100000+(int64_t)followers*100);
     /* Required DLC history/galaxy counters, once after publication. Not politics. */
     if(!i155_current(&scope))return 0;
     IByte *module=f155_manager(d107.base,country,scope.cid);
     if(module&&i130_original[1])((void (*)(IByte *))i130_original[1])(module);
     return i155_current(&scope);
 }
+/* Private to the existing, read-only annual planning pass. Fill alongside
+ * its country scan. No answers from this table may reach publication.
+ * Re-resolve the carrier, owner and AI status for every population. */
+enum { I171_SLOTS=128 };
+typedef struct {IByte *object;uint32_t id,eligible;} Owner171;
+static inline int eligible171(IByte *country,uint32_t day){
+    return i130_get(country+0x1f18,"mlopt130_enabled")==100000&&i130_due(country+0x1f18,day);
+}
+static inline int record171(Owner171 *owners,unsigned slot,IByte *c,uint32_t day,unsigned covered){
+    int allowed=i130_ai(c);
+    int answer=allowed&&eligible171(c,day);
+    if(slot<covered){
+        Owner171 *v=owners+slot;
+        v->object=allowed?c:0;v->id=allowed?UU(c,0x20):UINT32_MAX;v->eligible=answer;
+    }
+    return answer;
+}
+static inline int lookup171(const Owner171 *owners,unsigned n,IByte *c,uint32_t day){
+    uint32_t id=UU(c,0x20),slot=id&0xffffffu;
+    if(slot<n){
+        const Owner171 *v=owners+slot;
+        if(v->object==c&&v->id==id)return v->eligible;
+    }
+    return eligible171(c,day);
+}
+
+/* Read-only after membership publication. This set only rules out misses.
+ * A slot or generation collision always runs the exact comparison. */
+typedef struct { uint64_t bits[64]; } Failed171;
+static inline void pending171(Failed171 *fail,const IPlan *p,unsigned used,unsigned published){
+    if(used==published)return;
+    for(unsigned i=0;i<64;i++)fail->bits[i]=0;
+    for(unsigned i=0;i<used;i++)if(!p[i].published){
+        uint32_t owner=p[i].owner;
+        fail->bits[(owner>>6)&63]|=UINT64_C(1)<<(owner&63);
+    }
+}
+static inline int blocked171(const Failed171 *fail,const IPlan *p,unsigned used,unsigned published,uint32_t id){
+    if(used==published||!(fail->bits[(id>>6)&63]&(UINT64_C(1)<<(id&63))))return 0;
+    for(unsigned i=0;i<used;i++)if(p[i].owner==id&&!p[i].published)return 1;
+    return 0;
+}
+
 R127_API unsigned ideology130_annual(void){
     if(!i130_configured||!i130_dlc()||!r127_live()||!l119_api.alloc||!l119_api.free)return 0;
     unsigned zero=0;if(!__atomic_compare_exchange_n(&i130_busy,&zero,1,0,__ATOMIC_ACQUIRE,__ATOMIC_RELAXED))return 0;
+    i180_open_groups();
+    union { Owner171 owners[I171_SLOTS]; Failed171 failure; } local171;
+    Owner171 *expanded171=0;
     unsigned done=0,n=0,used=0;IPlan *plans=0;uint32_t *reach_map=0,ids[I130_MAX_IDEOLOGIES];
     IByte *world=UP(d107.base,0x3359b98),*db=UP(d107.base,0x335a390),*groups=UP(d107.base,0x335a1d0);
     if(!db||!groups||!UP(db,0x18)||!UP(groups,0x18)||UU(db,0x20)>65536||UU(groups,0x20)>I130_MAX_GROUPS)goto end;
     uint32_t day=UU(world,0xc4);if(day>UINT32_MAX-360)goto end;
     IByte *countries=UP(d107.base,0x335a1e8);unsigned due=0;
     if(!countries||!UP(countries,0x18)||UU(countries,0x20)>65536)goto end;
-    for(unsigned i=0;i<UU(countries,0x20);i++){
+    unsigned owner_count=UU(countries,0x20);
+    unsigned covered=owner_count>2048?2048:owner_count;
+    if(covered>I171_SLOTS&&!OFF79)
+        expanded171=l119_api.alloc(l119_api.heap,0,(size_t)covered*sizeof(*expanded171));
+    if(!expanded171&&covered>I171_SLOTS)covered=I171_SLOTS;
+    Owner171 *owners=expanded171?expanded171:local171.owners;
+    IByte *owner_data=UP(countries,0x18);
+    for(unsigned i=0;i<owner_count;i++){
+        if(UP(d107.base,0x335a1e8)!=countries||UP(countries,0x18)!=owner_data||
+           UU(countries,0x20)!=owner_count)goto end;
         IByte *c=UP(UP(countries,0x18),(size_t)i*16+8);
-        if(i130_ai(c)&&i130_get(c+0x1f18,"mlopt130_enabled")==100000&&i130_due(c+0x1f18,day))due++;
+        due+=record171(owners,i,c,day,covered);
     }
     if(!due)goto end;
+    if(!OFF79){
     for(unsigned i=0;i<UU(db,0x20);i++){
         IByte *p=UP(UP(db,0x18),(size_t)i*16+8);if(!p||(UU(p,8)&0xffffff)!=i||p[0x318])continue;
         if(n==I130_MAX_IDEOLOGIES)goto end;ids[n++]=UU(p,8);
@@ -3258,17 +3400,20 @@ R127_API unsigned ideology130_annual(void){
     for(unsigned k=0;k<capacity;k++){
         IByte *g=UP(UP(groups,0x18),(size_t)k*16+8);if(!g||(UU(g,0x10)&0xffffff)!=k||!UU(g,0x3d0))continue;
         IByte *colony=i130_colony(UU(g,0x1a8)),*country=i130_owner(colony),*carrier=i130_carrier(colony);
-        if(!i130_ai(country)||!carrier||i130_get(country+0x1f18,"mlopt130_enabled")!=100000)continue;
-        if(!i130_due(country+0x1f18,day))continue;
+        if(!i130_ai(country)||!carrier)continue;
+        if(UP(d107.base,0x3359b98)!=world||UU(world,0xc4)!=day||UP(d107.base,0x335a1e8)!=countries||
+           UP(countries,0x18)!=owner_data||UU(countries,0x20)!=owner_count)goto end;
+        if(!lookup171(owners,covered,country,day))continue;
         if(!i130_due(g+0x490,day)&&i130_get(g+0x490,"mlopt130_owner")==((int64_t)UU(country,0x20)+1)*100000)continue;
         if(!DCALL(0x941320,unsigned char (*)(IByte *))(country))continue; /* native gestalt affiliation */
         uint32_t weights[I130_MAX_IDEOLOGIES+1]={0};weights[n]=100;
         IByte *module=UP(country,0x2f88);uint32_t own=module?UU(module,0x20):UINT32_MAX;
         IByte *system=((IByte *(*)(IByte *))UP(UP(carrier,0),0x80))(carrier);
         uint32_t sid=system?UU(system,8):UINT32_MAX;
+        int mapped=n&&reach_map&&(sid&0xffffff)<system_n&&r127_resolve(0x335a398,sid,8)==system;
         for(unsigned i=0;i<n;i++){
             weights[i]=ids[i]==own?200:0;
-            if(reach_map&&(sid&0xffffff)<system_n&&r127_resolve(0x335a398,sid,8)==system)
+            if(mapped)
                 weights[i]+=reach_map[(size_t)i*system_n+(sid&0xffffff)];
         }
         plans[used].owner=UU(country,0x20);plans[used].published=0;
@@ -3289,13 +3434,13 @@ R127_API unsigned ideology130_annual(void){
         r127_write(g+0x490,"mlopt130_owner",((int64_t)plans[i].owner+1)*100000);
         plans[i].published=1;done++;
     }
+    } /* joint 79 + 81 membership only */
+    pending171(&local171.failure,plans,used,done);
     db=UP(d107.base,0x335a1e8);
     if(db&&UP(db,0x18)&&UU(db,0x20)<=65536)for(unsigned i=0;i<UU(db,0x20);i++){
         IByte *country=UP(UP(db,0x18),(size_t)i*16+8);
         if(!i130_ai(country)||i130_get(country+0x1f18,"mlopt130_enabled")!=100000||!i130_due(country+0x1f18,day))continue;
-        unsigned failed=0;
-        for(unsigned j=0;j<used;j++)if(plans[j].owner==UU(country,0x20)&&!plans[j].published)failed=1;
-        if(failed)continue;
+        if(blocked171(&local171.failure,plans,used,done,UU(country,0x20)))continue;
         uint32_t cid=UU(country,0x20);
         int totals_ok=i130_totals(country);
         if(UP(d107.base,0x3359b98)!=world||UP(d107.base,0x335a1e8)!=db||
@@ -3304,7 +3449,8 @@ R127_API unsigned ideology130_annual(void){
         r127_write(country+0x1f18,"mlopt130_day",((int64_t)day+1)*100000);
         __atomic_add_fetch(&i130_generation,1,__ATOMIC_RELEASE);
     }
-end:if(plans)l119_api.free(l119_api.heap,0,plans);if(reach_map)l119_api.free(l119_api.heap,0,reach_map);
+end:if(expanded171)l119_api.free(l119_api.heap,0,expanded171);
+    if(plans)l119_api.free(l119_api.heap,0,plans);if(reach_map)l119_api.free(l119_api.heap,0,reach_map);
     __atomic_store_n(&i130_busy,0,__ATOMIC_RELEASE);return done;
 }
 R127_API int64_t *ideology130_reach_value(IByte *type,int64_t *out,IByte *ctx,unsigned char preview){
@@ -3319,7 +3465,7 @@ R127_API int64_t *ideology130_reach_value(IByte *type,int64_t *out,IByte *ctx,un
 }
 R127_API void ideology130_faction_census(IByte *module){
     if(f155_unavailable(d107.base,module))return;
-    if(i130_module_ai(module))return;
+    if(!OFF79&&i130_module_ai(module))return;
     ((void (*)(IByte *))i130_original[1])(module);
 }
 R127_API unsigned ideology130_configure(void **originals,unsigned count){
@@ -3403,7 +3549,30 @@ static uint64_t kq(const void *p){return *(const uint64_t *)p;}
 static KByte *kp(const void *p){return *(KByte *const *)p;}
 static void kc(void *to,const void *from,size_t n){KByte *d=to;const KByte *s=from;for(size_t i=0;i<n;i++)d[i]=s[i];}
 static void kz(void *p,size_t n){KByte *d=p;for(size_t i=0;i<n;i++)d[i]=0;}
-static int ke(const void *a,const void *b,size_t n){const KByte *x=a,*y=b;for(size_t i=0;i<n;i++)if(x[i]!=y[i])return 0;return 1;}
+/* SSE2 is in the Windows x64 baseline. Never read over either vector's end.
+   These functions only compare captured bytes and merge the existing maps.
+   Sensor range, sharing, permissions and cloaking remain game-owned. */
+#include <emmintrin.h>
+static inline int ke(const void *a,const void *b,size_t n){
+ const KByte *x=a,*y=b;
+ while(n>=16){
+  __m128i p=_mm_loadu_si128((const __m128i *)x),q=_mm_loadu_si128((const __m128i *)y);
+  if(_mm_movemask_epi8(_mm_cmpeq_epi8(p,q))!=65535)return 0;
+  x+=16;y+=16;n-=16;
+ }
+ for(size_t i=0;i<n;i++)if(x[i]!=y[i])return 0;
+ return 1;
+}
+static inline void max_sensor180(KByte *dst,const KByte *src,uint32_t n){
+ uint32_t i=0;
+ for(;n-i>=16;i+=16){
+  __m128i p=_mm_loadu_si128((const __m128i *)(dst+i));
+  __m128i q=_mm_loadu_si128((const __m128i *)(src+i));
+  _mm_storeu_si128((__m128i *)(dst+i),_mm_max_epu8(p,q));
+ }
+ for(;i<n;i++)if(dst[i]<src[i])dst[i]=src[i];
+}
+
 static int k_reserve(KBlob *b,uint32_t n){
  if(n<=b->cap)return 1;if(n>K_KEY_MAX*32u)return 0;
  uint32_t cap=4096;while(cap<n)cap*=2;
@@ -3601,7 +3770,7 @@ static int k_merge(KBank *b,KCountry *c){
   if(slot>=K_COUNTRIES)return 0;KSensor *s=&b->sensors[slot];
   if(!s->valid||s->serial!=b->serial||s->id!=id||s->object!=(uintptr_t)p)return 0;
   uint32_t m=s->bytes.n<n?s->bytes.n:n;
-  for(uint32_t i=0;i<m;i++)if(out->p[i]<s->bytes.p[i])out->p[i]=s->bytes.p[i];
+  max_sensor180(out->p,s->bytes.p,m);
  }
  return 1;
 }
@@ -3632,6 +3801,7 @@ static void k_native_country(KCountry *c,KByte *p,KBank *b){
 }
 K134_API void knowledge134_country(KByte *country){
  if(omni136_try_country(country))return;
+ if(OFF72){k_b.country(country);return;}
  KBank *b=__atomic_load_n(&k_active,__ATOMIC_ACQUIRE);KCountry *c=k_country(b,country);uint32_t zero=0;
  if(!c||!__atomic_compare_exchange_n(&c->busy,&zero,1,0,__ATOMIC_ACQUIRE,__ATOMIC_RELAXED)){k_inc(&k_stats.fallback);k_b.country(country);return;}
  k_inc(&k_stats.countries);
@@ -3689,8 +3859,12 @@ K134_API void knowledge134_phase(void *a,void *b,uint32_t n){
  uint32_t zero=0;if(!__atomic_compare_exchange_n(&k_busy,&zero,1,0,__ATOMIC_ACQUIRE,__ATOMIC_RELAXED)){
   __atomic_store_n(&k_disabled,1,__ATOMIC_RELEASE);k_b.phase(a,b,n);return;
  }
+ if(boundary169()){
+  k_banks[0].serial=0;k_banks[1].serial=0;
+  for(unsigned i=0;i<K_COUNTRIES;i++)k_countries[i].valid=0;
+ }
  k_inc(&k_stats.phases);KBank *next=&k_banks[k_front^1],*old=&k_banks[k_front];
- int omitted=omni136_skip_snapshot();
+ int omitted=OFF72||omni136_skip_snapshot();
  int ready=!omitted&&!__atomic_load_n(&k_disabled,__ATOMIC_ACQUIRE)&&k_prepare(next,old);
  if(ready)__atomic_store_n(&k_active,next,__ATOMIC_RELEASE);else if(!omitted)k_inc(&k_stats.snapshot_failures);
  k_b.phase(a,b,n);__atomic_store_n(&k_active,0,__ATOMIC_RELEASE);
@@ -3740,7 +3914,7 @@ static int o_live_country(KByte *c){
   kr(kq(o_b.base+0x335a1e8),ku(c+0x20),0x20)==c&&
   vs_known(c,0x18,8);
 }
-static int omni136_ai(KByte *c){return o_ready&&o_live_country(c)&&!ku(c+0x361c);}
+static int omni136_ai(KByte *c){return o_ready&&sight169()&&o_live_country(c)&&!ku(c+0x361c);}
 static int omni136_try_country(KByte *c){
  if(!omni136_ai(c))return 0;
  KByte *def=kp(c+0x2f28),*w=kp(o_b.base+0x3359b98);
@@ -3755,7 +3929,7 @@ static int omni136_try_country(KByte *c){
  __atomic_add_fetch(&o_stats.country_skips,1,__ATOMIC_RELAXED);return 1;
 }
 static int omni136_skip_snapshot(void){
- if(!o_ready)return 0;KByte *w=kp(o_b.base+0x3359b98),*r=kp(o_b.base+0x335a1e8);
+ if(!o_ready||!sight169())return 0;KByte *w=kp(o_b.base+0x3359b98),*r=kp(o_b.base+0x335a1e8);
  if(!w||w[0xa0]!=1||o_b.base[0x339b42b]||!r||!kp(r+0x18)||ku(r+0x20)>K_COUNTRIES)return 0;
  /* Human control is checked each phase, including observe/play and reload.
   * Unknown types can still use the original method without the134 snapshot. */
@@ -3786,7 +3960,7 @@ __declspec(dllexport) unsigned char omniscience136_fleet(KByte *c,KByte *f,unsig
  return 1;
 }
 static void omni136_control(uint32_t before,uint32_t after){
- if(!o_ready)return;
+ if(!o_ready||!sight169())return;
  uint32_t ids[2]={before,after};
  for(unsigned i=0;i<2;i++){
   KByte *c=kr(kq(o_b.base+0x335a1e8),ids[i],0x20);if(!o_live_country(c))continue;
@@ -3812,18 +3986,18 @@ __declspec(dllexport) const OStats *omniscience136_stats(void){return &o_stats;}
 #include <stddef.h>
 #define E138_API __declspec(dllexport)
 #define E138_RESOURCES 128u
-#define E149_WIDE 4096u
+#define E149_WIDE 8192u
 /* One generation and one producer per slot. Months with repeated
  * AI production and upkeep keys should not evict the price working set. */
 #define PRICE153 16384u
 #define CARRY153 65536u
 #define E149_SMALL (PRICE153+CARRY153)
-#define E149_WAYS 2u
+#define E149_WAYS 4u
 #define E149_LIFE 30u
 #define E149_WINDOW 0u
 #define E138_SLOTS (E149_WIDE+E149_SMALL)
 _Static_assert((PRICE153&(PRICE153-1))==0 && (CARRY153&(CARRY153-1))==0 &&
-   E149_WAYS==2 && PRICE153%E149_WAYS==0 && CARRY153%E149_WAYS==0,"independent AI sets");
+   E149_WAYS==4 && PRICE153%E149_WAYS==0 && CARRY153%E149_WAYS==0,"independent AI sets");
 _Static_assert(E149_WINDOW<E149_LIFE && E149_LIFE<=360 && E149_WINDOW<=30,"lifetime");
 #define E138_PROBES 8u
 #define E138_LANES 64u
@@ -3855,7 +4029,7 @@ typedef struct {
 } E138Key;
 typedef struct {
     uint64_t present[E138_WORDS];
-    uint32_t first_day,count,ready,reserved;
+    uint32_t first_day,count,ready,nonzero172;
     uint64_t padding148;
 } E138Bank;
 _Static_assert(sizeof(E138Bank)==64,"bank mask metadata");
@@ -3870,11 +4044,12 @@ typedef struct {
 _Static_assert(sizeof(E138Entry)==64,"one header per cache line");
 typedef struct {E138Key key;uint32_t prepared_day,prepared_today;} E146Body;
 typedef struct E138Stats E138Stats;
+static const uint64_t zeros172[E138_CELLS];
 typedef struct E138Frame {
     struct E138Frame *outer,**slot146;
     E138Byte *category,*context,*modifier,*country,*resource_db;
     uint64_t epoch,control;
-    uint32_t count,cached,group,invalid148;
+    uint32_t count,cached,group,invalid148,nonzero172;const uint64_t *read172;MU *month_ref;
     int64_t scale;
     E138Entry *entry;
     const E138Key *key;
@@ -3908,7 +4083,7 @@ static _Alignas(64) E138Bank e138_banks[E149_WIDE][2];
  * sides or slots. Runs of eight never cross a mask word. */
 static _Alignas(64) uint64_t first148[2][E149_WIDE][64];
 /* Resource counts 1..31 only ever address cells 0..62. All other
- * supported counts use the original 4096 full-sized slots and masks. */
+ * supported counts use 8192 full-sized slots and masks. */
 static _Alignas(64) uint64_t rest148[2][E149_WIDE][E138_CELLS-64];
 static inline uint64_t *word148(const E138Bank *bank,unsigned w){
     size_t i=((uintptr_t)bank-(uintptr_t)e138_banks)/sizeof(E138Bank);
@@ -3960,11 +4135,11 @@ static void e138_inc(uint64_t *p){if(__atomic_load_n(&e138_diagnostics,__ATOMIC_
  * Contention never waits. Only the block containing the selected slot is
  * retained on exit. The caller releases it before every native callback. */
 typedef struct {_Alignas(64) uint32_t busy;uint64_t clock;} Block148;
-_Static_assert(E138_PROBES==8 && E149_WIDE==4096 && sizeof(Block148)==64,"block geometry");
-static Block148 blocks148[E149_WIDE/4+E149_SMALL/E149_WAYS];
+_Static_assert(E138_PROBES==8 && E149_WIDE==8192 && sizeof(Block148)==64,"block geometry");
+static Block148 blocks148[E149_WIDE/E138_PROBES+E149_SMALL/E149_WAYS];
 static inline Block148 *group148(E138Entry *e){
     size_t i=(size_t)(e-e138_entries);
-    return blocks148+(i<E149_WIDE ? i/4 : E149_WIDE/4+(i-E149_WIDE)/E149_WAYS);
+    return blocks148+(i<E149_WIDE ? i/E138_PROBES : E149_WIDE/E138_PROBES+(i-E149_WIDE)/E149_WAYS);
 }
 static inline int e138_lock(E138Entry *e){
     uint32_t zero=0;
@@ -3974,23 +4149,10 @@ static inline void e138_unlock(E138Entry *e){
     __atomic_store_n(&group148(e)->busy,0,__ATOMIC_RELEASE);
 }
 
-/* A future eviction can compare this slot only to other members of
- * an eight-wide window. Its four-slot block and at most two on either
- * side cover every such comparison, including the ring seam. The owner
- * of this block alone advances its clock. Readers of neighboring clocks
- * do not inspect any neighboring entry without its ordinary lock.
- * Overlapping updates can tie, resolved in normal probe order. */
-static inline void touch148(E138Entry *e){
-    unsigned b=(unsigned)(group148(e)-blocks148);
-    if(b>=E149_WIDE/4){e->used=++blocks148[b].clock;return;}
-    uint64_t top=0;
-    for(unsigned j=0;j<5;j++){
-        uint64_t value=__atomic_load_n(&blocks148[(b+j-2)&1023].clock,__ATOMIC_ACQUIRE);
-        if(value>top)top=value;
-    }
-    e->used=top+1;
-    __atomic_store_n(&blocks148[b].clock,top+1,__ATOMIC_RELEASE);
-}
+/* Disjoint eight-slot wide sets and four-slot small sets. A worker
+   leases only its own set. Recency is compared only inside that set.
+   Never wait for another worker and never observe a neighbor's clock. */
+static inline void touch148(E138Entry *e){e->used=++group148(e)->clock;}
 static uint64_t e138_mix(uint64_t x){x^=x>>30;x*=UINT64_C(0xbf58476d1ce4e5b9);x^=x>>27;x*=UINT64_C(0x94d049bb133111eb);return x^(x>>31);}
 static uint32_t e138_hash(const E138Key *k){
     if(k->kind==UINT64_C(0x8000000000)&&!k->object_id&&k->scale==100000&&k->group==0)
@@ -4144,7 +4306,7 @@ static int e138_fresh(const E138Bank *b,uint32_t day,unsigned life){return b->re
 static int e138_has(const uint64_t *bits,unsigned cell){return (bits[cell/64]>>(cell%64))&1u;}
 static void e138_mark(uint64_t *bits,unsigned cell){bits[cell/64]|=UINT64_C(1)<<(cell%64);}
 static void e138_clear(E138Bank *bank){
-    bank->count=bank->ready=0;
+    bank->count=bank->ready=bank->nonzero172=0;
     for(unsigned i=0;i<E138_WORDS;i++)bank->present[i]=0;
 }
 static int e138_covers(const uint64_t *next,const uint64_t *active){
@@ -4152,48 +4314,27 @@ static int e138_covers(const uint64_t *next,const uint64_t *active){
     return 1;
 }
 static E138Entry *chooseWide149(const E138Key *key,uint32_t day,E138Stats *stats,uint32_t hash,int *hit){
-    uint32_t start=hash&(E149_WIDE-1),tag=hash|1u;
-    E138Entry *first=e138_entries+start,*other=0,*last=0,*chosen=0;
-    unsigned split=4-(start&3);
+    uint32_t start=hash&(E149_WIDE-E138_PROBES),tag=hash|1u;
+    E138Entry *first=e138_entries+start,*chosen=0;
     if(!e138_lock(first)){e138_inc(&e138_stats.contention);return 0;}
     for(unsigned i=0;i<E138_PROBES;i++){
-        E138Entry *e=&e138_entries[(start+i)&(E149_WIDE-1)];
-        if(i==split){
-            if(!e138_lock(e)){
-                e138_unlock(first);e138_inc(&e138_stats.contention);return 0;
-            }
-            other=e;
-        }else if(i==split+4){
-            if(!e138_lock(e)){
-                e138_unlock(other);e138_unlock(first);
-                e138_inc(&e138_stats.contention);return 0;
-            }
-            last=e;
-        }
+        E138Entry *e=first+i;
         if(e->producer&&(e->epoch146!=key->epoch||e->control146!=key->control||e->producer_day!=day))e->producer=0;
         if(e->valid==tag&&e138_same(&detail146(e)->key,key)){
-            if(last)e138_unlock(other);
-            if(other)e138_unlock(first);
             if(day>=e->last_day&&day-e->last_day==E138_PREPARE)count148(stats,30);
             *hit=1;touch148(e);return e;
         }
     }
     for(unsigned i=0;i<E138_PROBES;i++){
-        E138Entry *e=&e138_entries[(start+i)&(E149_WIDE-1)];
+        E138Entry *e=first+i;
         if(e->producer)continue;
         if(!e->valid||e->epoch146!=key->epoch||e->control146!=key->control||day<e->last_day){chosen=e;break;}
         if(!chosen||e->used<chosen->used)chosen=e;
     }
-    if(!chosen){
-        if(last)e138_unlock(last);
-        if(other)e138_unlock(other);
-        e138_unlock(first);e138_inc(&e138_stats.contention);return 0;
-    }
-    if(group148(chosen)!=group148(first))e138_unlock(first);
-    if(group148(chosen)!=group148(other))e138_unlock(other);
-    if(last&&group148(chosen)!=group148(last))e138_unlock(last);
+    if(!chosen){e138_unlock(first);e138_inc(&e138_stats.contention);}
     return chosen;
 }
+
 /* Nonblocking single-set placement for small registries. A successful
  * hit touches the slot before returning it, as does the wide path. */
 static E138Entry *chooseSmall149(const E138Key *key,uint32_t day,E138Stats *stats,uint32_t hash,int *hit){
@@ -4249,6 +4390,10 @@ static E138Entry *find148(const E138Key *key,uint32_t day,E138Stats *stats){
 }
 static __attribute__((always_inline)) inline void e138_copy(E138Frame *frame,const E138Bank *bank,uint32_t n){
     if(bank->ready!=E148_VALUES||!bank->count)return;
+    if(!bank->nonzero172){
+        for(unsigned w=0;w<E138_WORDS;w++)frame->present[w]=bank->present[w];
+        frame->read172=zeros172;frame->cached=1;return;
+    }
     /* Scalar=0 and resources lie entirely within [0,2*n]. */
     frame->present[0]=bank->present[0];
     /* Scalar and a few resource adjustments form most price hits. */
@@ -4269,6 +4414,11 @@ static __attribute__((always_inline)) inline void e138_copy(E138Frame *frame,con
     for(unsigned i=1;i<E138_WORDS;i++)frame->present[i]=bank->present[i];
     for(unsigned w=0;w<=2*n/64;w++){
         uint64_t bits=bank->present[w];
+        if(bits==UINT64_MAX && w<4){
+            uint64_t *src=word148(bank,w);
+            for(unsigned a=0;a<64;a+=8)__builtin_memcpy(frame->values+64*w+a,src+a,64);
+            continue;
+        }
         while(bits){
             unsigned i=w*64+(unsigned)__builtin_ctzll(bits);
             if(((bits>>(i&63u))&255u)==255u){
@@ -4281,13 +4431,77 @@ static __attribute__((always_inline)) inline void e138_copy(E138Frame *frame,con
     }
     frame->cached=1;
 }
-/* Called while owning the two-way set. E138Entry.generation is never
+/* Called while owning the four-way set. E138Entry.generation is never
  * reset on eviction. A late commit must match both generation and key. */
 /* Only a complete, verified zero flat vector can use this tag.
  * The demand mask is still authoritative. No resource/scalar bit is
  * inferred and a published tag never extends itself on a reader hit. */
 enum { ZERO_FLAT150=3 };
 #define FLAT150 UINT64_C(0x7ffffff0000000)
+/* Each engine worker owns its E138Frame for the parent callback. No work
+   waits on another thread. Before taking a shared lease compact the native
+   observations into the private scratch (cold frames cannot serve old data).
+   A missing bit is not a zero. Discarding an unpublished draft is safe. */
+enum { ZERO_PACKET172=4 };
+/* 180: only contiguous demand is eligible for the bulk path. The shift
+ * is bounded by the validated small-class mask (highest valid cell 62).
+ * Entries keep the original mask, packing, freshness and ownership rules. */
+static inline unsigned dense180(uint64_t bits,unsigned *first){
+    if(!bits)return 0;
+    unsigned lo=(unsigned)__builtin_ctzll(bits);
+    uint64_t run=bits>>lo;
+    if(run<255 || (run&(run+1)) || (bits>>63))return 0;
+    *first=lo;
+    return 64u-(unsigned)__builtin_clzll(run);
+}
+/* Constant-sized chunks avoid a dependency on an external memcpy. Never
+ * read past the actual run, and never cross compact/tail packet storage. */
+static inline void copy180(uint64_t *to,const uint64_t *from,unsigned n){
+    while(n>=8){__builtin_memcpy(to,from,64);to+=8;from+=8;n-=8;}
+    if(n&4){__builtin_memcpy(to,from,32);to+=4;from+=4;}
+    if(n&2){__builtin_memcpy(to,from,16);to+=2;from+=2;}
+    if(n&1)*to=*from;
+}
+static inline unsigned prepare172(E138Frame *frame){
+    /* Each actual capture ORs nonzero172. Only a cold small packet ever
+     * reaches this code. An all-zero vector still publishes its exact mask. */
+    if(!frame->nonzero172)return 0;
+    uint64_t bits=frame->pending[0],any=0;
+    if(frame->group==2){
+        unsigned first,n=dense180(bits,&first);
+        if(n){copy180(frame->values,frame->captured_values+first,n);return n;}
+    }
+    unsigned n=0;
+    while(bits){
+        unsigned cell=(unsigned)__builtin_ctzll(bits);
+        uint64_t v=frame->captured_values[cell];
+        frame->values[n++]=v;any|=v;
+        bits&=bits-1;
+    }
+    return any ? n : 0;
+}
+static inline void publish172(E138Entry *e,E138Frame *frame,unsigned n){
+    size_t idx=(size_t)(e-e138_entries)-E149_WIDE;
+    Small151 *p=packets151+idx;
+    uint64_t bits=frame->pending[0];
+    const unsigned same=(p->ready==E148_VALUES && p->present==bits);
+    /* A valid token covers the whole key including generation, resource DB,
+       rule set and scale. Never compare stale cells on key or mask change. */
+    if(n){
+        unsigned i=0;
+        for(;i<n && i<E151_INLINE;i++)
+            if(!same || p->compact[i]!=frame->values[i])p->compact[i]=frame->values[i];
+        for(;i<n;i++){
+            uint64_t *to=values151[idx]+(i-E151_INLINE);
+            if(!same || *to!=frame->values[i])*to=frame->values[i];
+        }
+    }
+    p->present=bits;p->first_day=frame->day;
+    p->ready=n?E148_VALUES:(!bits?E148_NO_DEMAND:
+        ((bits==FLAT150 && frame->group && frame->count==27)?ZERO_FLAT150:ZERO_PACKET172));
+    inc147(&frame->stats147->published);
+}
+
 static inline void access151(E138Entry *e,uint32_t day,E138Frame *frame){
     size_t idx=(size_t)(e-e138_entries)-E149_WIDE;
     Small151 *packet=packets151+idx;
@@ -4306,15 +4520,33 @@ static inline void access151(E138Entry *e,uint32_t day,E138Frame *frame){
     if(packet->ready&&day>=packet->first_day&&day-packet->first_day<deadline){
         if(packet->ready==E148_NO_DEMAND){e138_unlock(e);return;}
         uint64_t bits=packet->present;
+        if(packet->ready==ZERO_PACKET172){
+            frame->present[0]=bits;
+            e138_unlock(e);
+            /* Only the copied mask is used after release. */
+            frame->read172=zeros172;
+            frame->cached=1;return;
+        }
         if(packet->ready==ZERO_FLAT150){
             if(frame->count!=27||!frame->group||bits!=FLAT150){
                 packet->ready=0;e138_unlock(e);return;
             }
             frame->present[0]=bits;
-            for(unsigned k=28;k<55;k++)frame->values[k]=0;
+            frame->read172=zeros172;
             frame->cached=1;e138_unlock(e);return;
         }
         frame->present[0]=bits;
+        /* Dense upkeep snapshots are commonly one vector of flat cells.
+         * Copy directly from the packed representation while the same
+         * set is locked. No stale address survives the unlock. */
+        if(frame->group==2){
+            unsigned first,n=dense180(bits,&first);
+            if(n){
+                __builtin_memcpy(frame->values+first,packet->compact,sizeof(packet->compact));
+                copy180(frame->values+first+E151_INLINE,values151[idx],n-E151_INLINE);
+                frame->cached=1;e138_unlock(e);return;
+            }
+        }
         unsigned j=0;
         while(bits&&j<E151_INLINE){
             unsigned i=(unsigned)__builtin_ctzll(bits);
@@ -4340,43 +4572,323 @@ static inline void access151(E138Entry *e,uint32_t day,E138Frame *frame){
     }
     e138_unlock(e);
 }
-static inline void publish151(E138Entry *e,E138Frame *frame){
-    size_t idx=(size_t)(e-e138_entries)-E149_WIDE;
-    Small151 *packet=packets151+idx;
-    uint64_t bits=frame->pending[0];
-    packet->present=bits;
-    if(bits==FLAT150&&frame->group&&frame->count==27){
-        uint64_t any=0;
-        for(unsigned k=28;k<55;k++)any|=frame->captured_values[k];
-        if(!any){
-            packet->first_day=frame->day;
-            packet->ready=ZERO_FLAT150;
-            inc147(&frame->stats147->published);
-            return;
+
+/* Predict from actual AI price/production/upkeep observations only.
+   Values expire after their destination month. No forecast feeds another. */
+#define M_CAP 4096
+typedef struct {
+    E138Key key;
+    MQ bits[E138_WORDS],values[E138_CELLS];MU zero;
+} MRow;
+static int m_prepare(MRow *r,MU day){
+    (void)day;MU count=0;MQ any=0;uint16_t index[E138_CELLS];
+    /* Production and price vectors still use the same worker, ownership,
+       exact mask and original arithmetic. A single packed run can be
+       relocated in reverse without materializing a list of positions. */
+    if(r->key.resources_count<=31){
+        unsigned first,n=dense180(r->bits[0],&first);
+        if(n){
+            if(first+n>2*r->key.resources_count+1)return 0;
+            for(MU w=1;w<E138_WORDS;w++)if(r->bits[w])return 0;
+            for(MU j=n;j--;){
+                MQ value=r->values[j];any|=value;r->values[first+j]=value;
+            }
+            r->zero=(any==0);return 1;
         }
     }
-    unsigned j=0;
-    while(bits&&j<E151_INLINE){
-        unsigned i=(unsigned)__builtin_ctzll(bits);
-        packet->compact[j++]=frame->captured_values[i];bits&=bits-1;
+    /* A full wide upkeep request is already in final order. Keep the
+       background validation and zero detection, avoiding the index array
+       and the reverse self-copy. Only complete, in-range masks qualify. */
+    if(r->key.group==2&&r->key.resources_count>31&&r->key.resources_count<=E138_RESOURCES){
+        MU n=2*r->key.resources_count+1,w=n/64;
+        if(r->bits[w]==((UINT64_C(1)<<(n&63))-1)){
+            MU i=0;
+            while(i<w&&r->bits[i]==UINT64_MAX)i++;
+            if(i==w){
+                for(i=w+1;i<E138_WORDS;i++)if(r->bits[i])return 0;
+                for(i=0;i<n;i++)any|=r->values[i];
+                r->zero=(any==0);return 1;
+            }
+        }
     }
-    if(bits){
-        uint64_t *dest=values151[idx];
-        j=0;
-        do{
-            unsigned i=(unsigned)__builtin_ctzll(bits);
-            dest[j++]=frame->captured_values[i];bits&=bits-1;
-        }while(bits);
+    for(MU w=0;w<E138_WORDS;w++){
+        MQ bits=r->bits[w];
+        while(bits){
+            MU idx=w*64+__builtin_ctzll(bits);bits&=bits-1;
+            if(count>=E138_CELLS||idx>r->key.resources_count*2)return 0;
+            index[count]=(uint16_t)idx;any|=r->values[count++];
+        }
     }
-    packet->first_day=frame->day;
-    packet->ready=packet->present?E148_VALUES:E148_NO_DEMAND;
-    inc147(&frame->stats147->published);
+    r->zero=(any==0);
+    /* Unpack in reverse. The destination of element j is always >=j.
+       The presence bits are the only authority for absent resources. */
+    if(any)for(MU j=count;j--;)r->values[index[j]]=r->values[j];
+    return count!=0;
 }
+/* MRow contains only copied data. Slots cannot be reused until the old
+   callback relinquishes ownership. Empty -> filling -> queued -> working
+   -> published -> leased -> published. No wait on simulation threads. */
+enum { MFree=0, MUse=1, MQueued=2, MReady=3, MBanks=M_CAP*2, MLanes=4 };
+_Static_assert(M_CAP>=128 && !(M_CAP&(M_CAP-1)) && M_CAP<=8192,"monthly bounds");
+typedef struct {
+    /* Private row. Align the row, not each of its four scalar fields.
+       Keep the identity and the ownership word on the same cache line. */
+    _Alignas(64) MU state;
+    MU month,tag,day;
+    MQ world,epoch;
+    MRow row;
+} MCell;
+typedef struct { _Alignas(64) MQ dirty,parts[MBanks/(64*MLanes)]; MU running; } MLane;
+static MCell m_cells[MBanks];
+static MLane m_lanes[MLanes];
+/* 181. A compact, advisory directory avoids acquiring a large row when the
+ * requested month/hash is absent. A match is never authoritative. Readers
+ * still lease the row, compare the complete key and validate the generation.
+ * The tag is written before the Ready/Queued release and may outlive a
+ * declined submission. Such a stale match costs only a failed lookup. */
+static _Alignas(64) MQ m_index181[MBanks];
+static inline MQ m_stamp181(MU month,MU tag){return ((MQ)(month+1)<<32)|tag;}
+static inline int m_take(MU *p,MU expected){
+    return __atomic_compare_exchange_n(p,&expected,MUse,0,__ATOMIC_ACQUIRE,__ATOMIC_RELAXED);
+}
+static inline MCell *m_at(MU month,MU hash){
+    return m_cells+(month&1)*M_CAP+(hash&(M_CAP-1));
+}
+static inline MCell *m_read(const MNow *n,MU hash){
+    MCell *c=m_at(n->month,hash);
+    if(MLOAD(c->state)!=MReady||!m_take(&c->state,MReady))return 0;
+    if(c->month==n->month&&c->tag==hash&&c->epoch==n->epoch&&c->world==n->world&&c->day<n->day)return c;
+    MSTORE(c->state,MReady);return 0;
+}
+static inline void m_drop(MCell *c){MSTORE(c->state,MReady);}
+static inline void m_hit(MCell *c){m_inc(3);m_drop(c);}
+static inline MCell *m_offer(const MNow *n,MU hash){
+    MCell *c=m_at(n->month+1,hash);
+    MU state=MLOAD(c->state);
+    if((state!=MFree&&state!=MReady)||!m_take(&c->state,state))return 0;
+    if(state==MReady&&c->world==n->world&&c->epoch==n->epoch&&
+       c->month==n->month+1&&c->day<=n->day){
+        /* First complete owner wins collisions, not the most recent writer. */
+        m_drop(c);return 0;
+    }
+    c->month=n->month+1;c->world=n->world;c->epoch=n->epoch;c->day=n->day;c->tag=hash;
+    return c;
+}
+static void m_drain(void *opaque,void *arg){
+    (void)opaque;MLane *lane=(MLane *)arg;
+    for(;;){
+        MQ map=__atomic_exchange_n(&lane->dirty,0,__ATOMIC_ACQ_REL);
+        while(map){
+            MU page=__builtin_ctzll(map);map&=map-1;
+            MQ tasks=__atomic_exchange_n(lane->parts+page,0,__ATOMIC_ACQ_REL);
+            while(tasks){
+                MU bit=__builtin_ctzll(tasks);tasks&=tasks-1;
+                MCell *c=m_cells+((page*MLanes+(MU)(lane-m_lanes))*64+bit);
+                if(!m_take(&c->state,MQueued))continue;
+                int ok=m_prepare(&c->row,c->day);
+                m_inc(ok?1:2);
+                MSTORE(c->state,ok?MReady:MFree);
+            }
+        }
+        if(MLOAD(lane->dirty))continue;
+        __atomic_exchange_n(&lane->running,0,__ATOMIC_ACQ_REL);
+        if(!MLOAD(lane->dirty)||!m_take(&lane->running,0))return;
+    }
+}
+static inline void m_send(MCell *c){
+    MU idx=(MU)(c-m_cells),page=idx/64/MLanes;
+    MLane *lane=m_lanes+((idx/64)%MLanes);
+    m_inc(0);MSTORE(c->state,MQueued);
+    __atomic_fetch_or(&lane->parts[page],UINT64_C(1)<<(idx%64),__ATOMIC_RELEASE);
+    __atomic_fetch_or(&lane->dirty,UINT64_C(1)<<page,__ATOMIC_RELEASE);
+    if(!__atomic_exchange_n(&lane->running,1,__ATOMIC_ACQ_REL)){
+        m_inc(4);
+        if(!m_submit(m_drain,lane,0)){
+            /* No accepted callback, no game work displaced. Drop queued
+               work on that lane. A later offer can submit again. */
+            m_inc(5);
+            for(;;){
+                MQ map=__atomic_exchange_n(&lane->dirty,0,__ATOMIC_ACQ_REL);
+                while(map){
+                    MU p=__builtin_ctzll(map);map&=map-1;
+                    MQ pending=__atomic_exchange_n(lane->parts+p,0,__ATOMIC_ACQ_REL);
+                    while(pending){
+                        MU b=__builtin_ctzll(pending);pending&=pending-1;
+                        MCell *v=m_cells+((p*MLanes+(MU)(lane-m_lanes))*64+b);
+                        if(m_take(&v->state,MQueued))MSTORE(v->state,MFree);
+                    }
+                }
+                __atomic_exchange_n(&lane->running,0,__ATOMIC_ACQ_REL);
+                if(!MLOAD(lane->dirty)||!m_take(&lane->running,0))break;
+            }
+        }
+    }
+}
+
+MX MQ *month173_epoch(void){return op_configured?&op_epoch:0;}
+static inline MU m_ehash(const E138Key *k){
+    return m_hash(k->country_id^((MQ)k->object_id<<21)^k->category^(k->modifier<<7)^k->definition^((MQ)k->group<<53)^k->scale);
+}
+/* Hard's M146, M039 only. One independent secondary location for a small
+ * fully known packet rejected by a different primary owner. This is a
+ * bounded reserve. No price or production slot is ever displaced. All
+ * fields copied from a key are identity tokens, never dereferenced.
+ * A reserve hit expires with its original destination month. */
+enum { MReserve181=1024, MRest181=2*MReserve181 };
+typedef struct {
+    _Alignas(64) MU state;
+    MU month,tag,day;
+    E138Key key;
+    MQ bits,values[63];
+    MU zero;
+} MSaved181;
+static MSaved181 m_saved181[MRest181];
+static _Alignas(64) MQ m_hint181[MRest181];
+static inline MU m_slot181(MU month,MU tag){
+    return (month&1)*MReserve181+((tag>>12)&(MReserve181-1));
+}
+/* A contiguous vector needs no pack followed by a worker-side expansion.
+ * The case of a full flat vector plus sparse scalar/resource coefficients
+ * also has a known destination. Never read unrequested prefix cells. */
+static inline int m_direct181(const E138Frame *f,MU *first,MU *len){
+    if(f->group!=2 || f->count>31 || !f->count)return 0;
+    MQ bits=f->pending[0];
+    if(!bits || (bits>>(2*f->count+1)))return 0;
+    *first=*len=0;
+    if(!f->nonzero172)return 1;
+    *len=dense180(bits,first);
+    if(*len)return 1;
+    if(f->count<8 || (bits>>(f->count+1))!=((UINT64_C(1)<<f->count)-1))return 0;
+    *first=f->count+1;*len=f->count;
+    return 1;
+}
+static inline void m_copy181(MQ *out,const E138Frame *f,MU first,MU len){
+    if(!len)return;
+    copy180(out+first,f->captured_values+first,len);
+    MQ prefix=f->pending[0]&((UINT64_C(1)<<first)-1);
+    while(prefix){
+        MU i=__builtin_ctzll(prefix);prefix&=prefix-1;
+        out[i]=f->captured_values[i];
+    }
+}
+static void m_save181(const E138Frame *f,const MNow *n,MU tag,MU first,MU len){
+    MU month=n->month+1,idx=m_slot181(month,tag);
+    MSaved181 *p=m_saved181+idx;
+    MU state=MLOAD(p->state);
+    if((state!=MFree&&state!=MReady)||!m_take(&p->state,state))return;
+    if(state==MReady&&p->month==month&&p->key.epoch==n->epoch&&
+       p->key.world==n->world&&p->day<=n->day){
+        MSTORE(p->state,MReady);return;
+    }
+    p->month=month;p->day=n->day;p->tag=tag;p->key=*f->key;
+    p->bits=f->pending[0];p->zero=!len;
+    m_copy181(p->values,f,first,len);
+    MSTORE(m_hint181[idx],m_stamp181(month,tag));
+    m_inc(0);m_inc(1);MSTORE(p->state,MReady);
+}
+static int m_restore181(E138Frame *f,const E138Key *key,const MNow *n,MU tag){
+    MU idx=m_slot181(n->month,tag);
+    if(MLOAD(m_hint181[idx])!=m_stamp181(n->month,tag))return 0;
+    MSaved181 *p=m_saved181+idx;
+    MU state=MLOAD(p->state);
+    if(state<MReady||state>=MReady+1024||
+       !__atomic_compare_exchange_n(&p->state,&state,state+1,0,__ATOMIC_ACQUIRE,__ATOMIC_RELAXED))return 0;
+    if(p->month!=n->month||p->day>=n->day||p->tag!=tag||!e138_same(&p->key,key)){
+        __atomic_fetch_sub(&p->state,1,__ATOMIC_RELEASE);return 0;
+    }
+    f->present[0]=p->bits;
+    for(MU w=1;w<E138_WORDS;w++)f->present[w]=0;
+    if(p->zero){
+        f->read172=zeros172;__atomic_fetch_sub(&p->state,1,__ATOMIC_RELEASE);
+    }else{
+        f->read172=p->values;f->month_ref=&p->state;
+    }
+    f->cached=1;m_inc(3);return 1;
+}
+/* Ready + number of readers. No locks or waiting around a game call.
+   Nested reads are independent. Producers accept only unleased cells.
+   An interrupted parent can at worst lose the slot, never reuse live data. */
+static inline void m_eend(E138Frame *f){
+    if(f->month_ref){
+        __atomic_fetch_sub(f->month_ref,1,__ATOMIC_RELEASE);
+        f->month_ref=0;
+    }
+}
+static int m_eget(E138Key *k,E138Frame *f){
+    MNow n;if(!m_now(&n)||k->epoch!=n.epoch||k->world!=n.world)return 0;
+    MU tag=m_ehash(k);MCell *c=m_at(n.month,tag);
+    MQ stamp=MLOAD(m_index181[c-m_cells]);
+    if(stamp!=m_stamp181(n.month,tag)){
+        if(k->group==2&&k->resources_count<=31&&(MU)(stamp>>32)==n.month+1)
+            return m_restore181(f,k,&n,tag);
+        return 0;
+    }
+    MU state=MLOAD(c->state);
+    if(state<MReady||state>=MReady+1024||
+       !__atomic_compare_exchange_n(&c->state,&state,state+1,0,__ATOMIC_ACQUIRE,__ATOMIC_RELAXED))return 0;
+    f->month_ref=&c->state;
+    const MRow *r=&c->row;
+    if(c->month!=n.month||c->tag!=tag||c->epoch!=n.epoch||c->world!=n.world||
+       c->day>=n.day||!e138_same(&r->key,k)){m_eend(f);return 0;}
+    for(MU w=0;w<E138_WORDS;w++)f->present[w]=r->bits[w];
+    if(r->zero){f->read172=zeros172;m_eend(f);}
+    else f->read172=r->values;
+    m_inc(3);f->cached=1;return 1;
+}
+static void m_eput(const E138Frame *f){
+    const E138Key *k=f->key;MNow n;
+    if(!k->resources_count||k->resources_count>E138_RESOURCES||
+       k->resources_count!=f->count||k->group!=f->group||k->group>2)return;
+    if(!m_now(&n)||k->epoch!=n.epoch||k->world!=n.world)return;
+    MU tag=m_ehash(k),first,len;
+    MCell *c=m_offer(&n,tag);
+    if(!c){
+        if(m_direct181(f,&first,&len)){
+            MQ stamp=MLOAD(m_index181[m_at(n.month+1,tag)-m_cells]);
+            if((MU)(stamp>>32)==n.month+2&&(MU)stamp!=tag)
+                m_save181(f,&n,tag,first,len);
+        }
+        return;
+    }
+    MRow *r=&c->row;r->key=*k;MU count=0;
+    if(m_direct181(f,&first,&len)){
+        r->bits[0]=f->pending[0];r->zero=!len;
+        for(MU w=1;w<E138_WORDS;w++)r->bits[w]=0;
+        m_copy181(r->values,f,first,len);
+        MSTORE(m_index181[c-m_cells],m_stamp181(n.month+1,tag));
+        m_inc(0);m_inc(1);MSTORE(c->state,MReady);return;
+    }
+    if(k->resources_count<=31&&(len=dense180(f->pending[0],&first))!=0){
+        if(first+len>2*k->resources_count+1){MSTORE(c->state,MFree);return;}
+        r->bits[0]=f->pending[0];
+        for(MU w=1;w<E138_WORDS;w++)r->bits[w]=0;
+        copy180(r->values,f->captured_values+first,len);
+        MSTORE(m_index181[c-m_cells],m_stamp181(n.month+1,tag));
+        m_send(c);return;
+    }
+    for(MU w=0;w<E138_WORDS;w++){
+        MQ bits=r->bits[w]=(w<=2*k->resources_count/64?f->pending[w]:0);
+        if(k->group==2&&bits==UINT64_MAX&&(w+1)*64<=2*k->resources_count+1&&
+           count<=E138_CELLS-64&&w<E138_CELLS/64){
+            copy180(r->values+count,f->captured_values+w*64,64);count+=64;continue;
+        }
+        while(bits){
+            MU idx=w*64+__builtin_ctzll(bits);bits&=bits-1;
+            if(count==E138_CELLS||idx>2*k->resources_count){MSTORE(c->state,MFree);return;}
+            r->values[count++]=f->captured_values[idx];
+        }
+    }
+    if(count){
+        MSTORE(m_index181[c-m_cells],m_stamp181(n.month+1,tag));m_send(c);
+    }else MSTORE(c->state,MFree);
+}
+
 static void e138_table(E138Key *key,uint32_t day,E138Frame *frame){
     const unsigned life=key->resources_count<=31?E149_LIFE:E138_YEAR;
     const unsigned window=key->resources_count<=31?E149_WINDOW:E138_PREPARE;
-    frame->entry=0;frame->token=0;frame->key=key;frame->day=day;
-    frame->cold=frame->budget=frame->used_cache=frame->invalid148=0;
+    frame->month_ref=0;frame->entry=0;frame->token=0;frame->key=key;frame->day=day;
+    frame->read172=frame->values;frame->nonzero172=frame->cold=frame->budget=frame->used_cache=frame->invalid148=0;
+    if(m_base&&m_eget(key,frame))return;
     E138Entry *e=find148(key,day,frame->stats147);if(!e)return;
     /* find148 verified that the slot belongs to this resource class. */
     if(key->resources_count<=31){access151(e,day,frame);return;}
@@ -4445,16 +4957,21 @@ static void e138_table(E138Key *key,uint32_t day,E138Frame *frame){
 }
 static __attribute__((always_inline)) inline void e138_capture(E138Frame *frame,unsigned cell,uint64_t value,int extra){
     if(!frame||!frame->token||e138_has(frame->pending,cell))return;
-    frame->captured_values[cell]=value;e138_mark(frame->pending,cell);
+    frame->captured_values[cell]=value;frame->nonzero172|=value!=0;e138_mark(frame->pending,cell);
     if(!extra&&__atomic_load_n(&e138_diagnostics,__ATOMIC_RELAXED))frame->captures++;
 }
 static __attribute__((always_inline)) inline int e138_refresh(E138Frame *frame,unsigned cell){
     if(__builtin_expect(!frame->budget,1)||!frame->token||e138_has(frame->pending,cell))return 0;
+    if(!__atomic_load_n(&e138_mode,__ATOMIC_ACQUIRE))return 0;
     frame->budget--;inc147(&frame->stats147->prepared);return 1;
 }
 static void e138_commit(E138Frame *frame){
     E138Entry *e=frame->entry;
-    if(!e||!frame->token||!e138_lock(e))return;
+    if(!e||!frame->token)return;
+    unsigned prepared=0;
+    if(frame->count<=31 && frame->cold && !frame->invalid148)prepared=prepare172(frame);
+    if(!e138_lock(e))return;
+    int forecast=0;
     if(e->producer==frame->token){
         e->producer=0;
         const E138Key *k=frame->key;
@@ -4464,15 +4981,19 @@ static void e138_commit(E138Frame *frame){
            E138_Q(frame->context,0x1c)==k->definition&&
            E138_P(frame->context,0x38)&&E138_U(E138_P(frame->context,0x38),0x10)==k->country_id){
             if(frame->count<=31){
-                if(frame->cold)publish151(e,frame);
-                e138_unlock(e);return;
+                if(frame->cold)publish172(e,frame,prepared);
+                e138_unlock(e);
+                if(m_base&&frame->cold)m_eput(frame);
+                return;
             }
+            forecast=frame->cold;
             E138Bank *active=&e138_banks[e-e138_entries][e->active],*next=&e138_banks[e-e138_entries][e->active^1];
             for(unsigned w=0;w<=2*frame->count/64;w++){
                 /* Only this token could append to the inactive bank.
                  * Previously present bits have no value in this frame. */
                 uint64_t bits=frame->pending[w]&~next->present[w];
                 if(!bits)continue;
+                next->nonzero172|=frame->nonzero172;
                 next->count+=(unsigned)__builtin_popcountll(bits);
                 next->present[w]|=bits;
                 /* Copies only initialized cells. Each iteration copies a
@@ -4482,10 +5003,15 @@ static void e138_commit(E138Frame *frame){
                     unsigned shift=(unsigned)__builtin_ctzll(bits);
                     unsigned cell=w*64+shift;
                     if((bits>>shift&255u)==255u){
-                        __builtin_memcpy(word148(next,w)+shift,frame->captured_values+cell,8*sizeof(uint64_t));
+                        uint64_t *at=word148(next,w)+shift;
+                        const uint64_t *from=frame->captured_values+cell;
+                        uint64_t delta=0;
+                        for(unsigned u=0;u<8;u++)delta|=at[u]^from[u];
+                        if(delta)__builtin_memcpy(at,from,8*sizeof(uint64_t));
                         bits&=~(UINT64_C(255)<<shift);
                     }else{
-                        word148(next,w)[shift]=frame->captured_values[cell];
+                        uint64_t *at=word148(next,w)+shift;
+                        if(*at!=frame->captured_values[cell])*at=frame->captured_values[cell];
                         bits&=bits-1;
                     }
                 }
@@ -4501,6 +5027,7 @@ static void e138_commit(E138Frame *frame){
         }
     }
     e138_unlock(e);
+    if(m_base&&forecast)m_eput(frame);
 }
 E138_API unsigned economy138_configure(const E138Bindings *b){
     if(e138_configured||!b||b->version!=3||b->size!=sizeof(*b)||!b->base||!b->thread_id)return 0;
@@ -4528,16 +5055,16 @@ E138_API const E138Stats *economy138_stats(void){
 }
 E138_API const Row147 *economy147_rows(void){return rows147;}
 E138_API unsigned economy138_memory(void){return sizeof(packets151)+sizeof(values151)+sizeof(blocks148)+sizeof(rows147)+sizeof(aggregate147)+sizeof(e138_entries)+sizeof(details146)+sizeof(first148)+sizeof(rest148)+sizeof(e138_banks)+sizeof(e138_lanes);}
-static void e138_parent(unsigned group,uint64_t unused,void *category,void *context,void *modifier,
+static __attribute__((noinline)) void e138_active180(unsigned group,uint64_t unused,void *category,void *context,void *modifier,
                                int64_t scale,void *produced,void *multipliers,void *tooltip){
     E138Lane *lane=e138_configured?e138_lane():0;
     E138Stats *st=lane?&rows147[1+(lane-e138_lanes)].s:0;
     if(st){inc147(&st->parents);inc147(&st->by_group[group]);}
     else{e138_inc(&e138_stats.parents);e138_inc(&e138_stats.by_group[group]);}
-    E138Frame frame;frame.flats=frame.resources=frame.captures=0;frame.cached=0;frame.entry=0;frame.token=0;frame.outer=lane?lane->frame:0;
+    E138Frame frame;frame.month_ref=0;frame.flats=frame.resources=frame.captures=0;frame.cached=0;frame.entry=0;frame.token=0;frame.outer=lane?lane->frame:0;
     if(lane)lane->frame=0; /* Recursive unsupported parents cannot inherit a bank. */
     E138Key key;uint32_t day;
-    if(lane&&e138_key(group,scale,category,context,modifier,tooltip,&key,&day)){
+    if(!(plain169&(OFFBIT37<<group))&&lane&&e138_key(group,scale,category,context,modifier,tooltip,&key,&day)){
         frame.stats147=st;inc147(&st->eligible);inc147(&st->eligible_group[group]);
         frame.category=category;frame.context=context;frame.modifier=modifier;
         frame.country=(E138Byte *)key.country;frame.resource_db=(E138Byte *)key.resources;
@@ -4553,10 +5080,25 @@ static void e138_parent(unsigned group,uint64_t unused,void *category,void *cont
     if(frame.captures)add147(&st->captured,frame.captures);
     if(frame.flats)add147(&st->flat_hits,frame.flats);
     if(frame.resources)add147(&st->resource_hits,frame.resources);
+    m_eend(&frame);
     if(frame.entry)e138_commit(&frame);
 }
+/* Do not allocate an E138Frame, touch the lane registry, build keys, or
+ * queue any forecast while M036 is off. A reentrant toggle changes the
+ * control epoch before new readers can reuse a frame from the old mode.
+ * The active path still clears the outer frame for unsupported groups.
+ * The counter ABI is unchanged. Parent totals count active requests. */
+static inline void e138_parent(unsigned group,uint64_t unused,void *category,void *context,void *modifier,
+                               int64_t scale,void *produced,void *multipliers,void *tooltip){
+    if(!__atomic_load_n(&e138_mode,__ATOMIC_ACQUIRE)){
+        e138.group[group].parent(unused,category,context,modifier,scale,produced,multipliers,tooltip);
+        return;
+    }
+    e138_active180(group,unused,category,context,modifier,scale,produced,multipliers,tooltip);
+}
 static __attribute__((always_inline)) inline E138Frame *e138_frame(unsigned group,void *category,void *context,void *modifier,void *tooltip){
-    if(!e138_configured||tooltip)return 0;E138Lane *lane=e138_lane();E138Frame *f=lane?lane->frame:0;
+    if(!__atomic_load_n(&e138_mode,__ATOMIC_ACQUIRE)||!e138_configured||tooltip)return 0;
+    E138Lane *lane=e138_lane();E138Frame *f=lane?lane->frame:0;
     return f&&!f->invalid148&&f->group==group&&f->category==category&&f->context==context&&f->modifier==modifier&&
       f->epoch==__atomic_load_n(&op_epoch,__ATOMIC_ACQUIRE)&&
       f->control==__atomic_load_n(&e138_control_epoch,__ATOMIC_ACQUIRE)&&
@@ -4585,7 +5127,9 @@ static int renewed148(E138Frame *f){
     return 0;
 }
 static __attribute__((always_inline)) inline int e138_cached(E138Frame *f,unsigned cell){
-    return f&&f->cached&&e138_has(f->present,cell)&&__atomic_load_n(&e138_mode,__ATOMIC_ACQUIRE);
+    /* e138_frame already checked the mode on entry. Refreshes and all
+       three consumers check again just before use, including on reentry. */
+    return f&&f->cached&&e138_has(f->present,cell);
 }
 static __attribute__((always_inline)) inline void e138_hit(E138Frame *f,uint64_t *counter){
     if(__atomic_load_n(&e138_diagnostics,__ATOMIC_RELAXED)){
@@ -4605,7 +5149,7 @@ static __attribute__((always_inline)) inline void e138_scalar(unsigned group,uin
             if(renewed148(f))e138_capture(f,0,value,1);
         }
         if(same146(f)&&__atomic_load_n(&e138_mode,__ATOMIC_ACQUIRE)){
-            *out+=f->values[0];e138_hit(f,&e138_stats.scalar_hits);return;
+            *out+=f->read172[0];e138_hit(f,&e138_stats.scalar_hits);return;
         }
     }
     if(!f||!f->token){e138.group[group].scalar(unused,category,context,modifier,out,tooltip);return;}
@@ -4626,7 +5170,7 @@ static __attribute__((always_inline)) inline void e138_resource(unsigned group,u
             if(renewed148(f))e138_capture(f,cell,value,1);
         }
         if(same146(f)&&__atomic_load_n(&e138_mode,__ATOMIC_ACQUIRE)){
-            *out+=f->values[cell];e138_hit(f,&e138_stats.resource_hits);return;
+            *out+=f->read172[cell];e138_hit(f,&e138_stats.resource_hits);return;
         }
     }
     if(!f||!f->token){e138.group[group].resource(unused,category,context,resource,modifier,out,tooltip);return;}
@@ -4647,7 +5191,7 @@ static __attribute__((always_inline)) inline void e138_flat(unsigned group,uint6
             if(renewed148(f))e138_capture(f,cell,value,1);
         }
         if(same146(f)&&__atomic_load_n(&e138_mode,__ATOMIC_ACQUIRE)){
-            *out+=f->values[cell];e138_hit(f,&e138_stats.flat_hits);return;
+            *out+=f->read172[cell];e138_hit(f,&e138_stats.flat_hits);return;
         }
     }
     if(!f||!f->token){e138.group[group].flat(unused,category,context,resource,modifier,scale,out,tooltip);return;}
@@ -4787,27 +5331,83 @@ static int p160_rows(P160State *s,L119Vec *out,int hot){
 /* 161.0: the native monthly budget remains the only writer to inventory.
  * Signed per-channel contribution; never treat a calculation as a transfer.
  * Local state belongs to this implementation, never shared across segments. */
-#define A161_RESOURCES 27u
-#define A161_MATERIALS UINT32_C(0x3fe07)
-static inline int a161_material(unsigned r){
-    return r<A161_RESOURCES && ((A161_MATERIALS>>r)&1u);
+/* 167.0. The game freezes definitions before opening a world. Each channel
+ * owns its own mapping under P160State.busy. Never send game objects to pack.
+ * 27 is an allocation hint for the scratch arena, not the resource axis.
+ * 4.6.2: CStrategicResourceDatabase lookup uses +58/+64 and string +20,
+ * size +30, capacity +38, inactive +71. Caller checks the exact build. */
+#define A167_POOL_WIDTH 27u
+static const char *const names167[] = { "energy", "minerals", "food", "consumer_goods", "alloys", "volatile_motes", "exotic_gases", "rare_crystals", "sr_living_metal", "sr_zro", "sr_dark_matter", "nanites", "unity" };
+enum { N167=sizeof(names167)/sizeof(*names167) };
+_Static_assert(N167==13 && L119_MAX_AXIS<=65535,"resource schema");
+typedef struct {
+    UByte **items;
+    UByte *refs[L119_MAX_AXIS];
+    uint16_t slot[N167];
+    uint64_t bits[(L119_MAX_AXIS+63)/64];
+} Resources167;
+static Resources167 catalogs167[P160_GROUPS];
+static inline Resources167 *map167(P160State *s){return catalogs167+(s-p160_all);}
+static inline int a161_material(const Resources167 *map,unsigned r){
+    return r<L119_MAX_AXIS && ((map->bits[r>>6]>>(r&63u))&1u);
 }
 static inline int a161_due(uint32_t day){return day%360u<30u;}
-static int a161_schema(const L119Key *key){
-    /* Exact single-mod resource file and directory are part of admission.
-     * Check the runtime registry, full IDs and the known unity anchor too. */
-    if(key->resources_count!=A161_RESOURCES)return 0;
+static int name167(const UByte *item){
+    uint64_t len=UQ(item,0x30),cap=UQ(item,0x38);
+    if(!len||len>1024||cap<len||cap>1048576u||cap<15)return -1;
+    const UByte *p=cap<16?item+0x20:UP(item,0x20);
+    if(!p||p[len])return -1;
+    for(unsigned t=0;t<N167;t++){
+        const char *name=names167[t];
+        unsigned k=0;
+        while(k<len && name[k] && (UByte)name[k]==p[k])k++;
+        if(k==len&&!name[k])return item[0x71]?-1:(int)t;
+    }
+    return N167;
+}
+static int anchors167(const Resources167 *m,const UByte *db){
+    return m->items[m->slot[0]]==UP(db,0x98) && m->items[m->slot[1]]==UP(db,0xb0)
+        && m->items[m->slot[2]]==UP(db,0xa8) && m->items[m->slot[4]]==UP(db,0xb8)
+        && m->items[m->slot[N167-1]]==UP(db,0xe8);
+}
+static int schema167(P160State *s,const L119Key *key,int check){
+    Resources167 *m=map167(s);
+    uint32_t n=key->resources_count;
+    if(n<N167||n>L119_MAX_AXIS)return 0;
     UByte *db=(UByte *)key->resources;
     UByte **items=(UByte **)UP(db,0x58);
-    if(!items||!items[7]||items[7]!=UP(db,0xe8))return 0;
-    for(uint32_t i=0;i<A161_RESOURCES;i++)
-        if(!items[i]||UU(items[i],8)!=i)return 0;
-    return 1;
+    if(!items)return 0;
+    /* A same-epoch mutation rejects the current call. A subsequent cold
+     * request will resolve the complete catalogue before applying anything. */
+    if(check||(s->valid&&l119_same_world(key,&s->key)&&key->day>=s->last&&key->day/360u==s->key.day/360u)){
+        if(m->items!=items)return 0;
+        for(uint32_t i=0;i<n;i++)
+            if(items[i]!=m->refs[i]||UU(items[i],8)!=i)return 0;
+        for(unsigned t=0;t<N167;t++)if(items[m->slot[t]][0x71])return 0;
+        return anchors167(m,db);
+    }
+    m->items=items;
+    for(uint32_t i=0;i<(n+63u)/64u;i++)m->bits[i]=0;
+    unsigned seen=0;
+    for(uint32_t i=0;i<n;i++){
+        UByte *p=items[i];
+        if(!p||UU(p,8)!=i)return 0;
+        m->refs[i]=p;
+        int t=name167(p);
+        if(t<0)return 0;
+        if(t==N167)continue;
+        if(seen&(1u<<t))return 0;
+        seen|=1u<<t;
+        m->slot[t]=(uint16_t)i;
+        if(t!=N167-1)m->bits[i>>6]|=UINT64_C(1)<<(i&63u);
+    }
+    return seen==((1u<<N167)-1u)&&anchors167(m,db);
 }
+
 /* Work only on private numeric rows after join. Validate every value before
  * changing the first one. A rejected projection is published unscaled once.
  * Nonmaterial columns are untouched, including research and influence. */
-static int a161_project(L119Capture *capture,int due){
+static int a161_project(P160State *s,const L119Key *key,L119Capture *capture,int due){
     L119Accum *a=capture->header.data;
     const int64_t bound=INT64_MAX/(12*P160_GROUPS);
     for(int write=0;write<2;write++){
@@ -4815,9 +5415,9 @@ static int a161_project(L119Capture *capture,int due){
             if(capture->ids[i]==UINT32_MAX)continue;
             for(int32_t k=-1;k<a[i].categories.count;k++){
                 L119Vec *row=l119_row(a+i,k<0?UINT16_MAX:(uint16_t)k);
-                if(row->count<0||(uint32_t)row->count>A161_RESOURCES)return 0;
+                if(row->count<0||(uint32_t)row->count>key->resources_count)return 0;
                 uint64_t *v=row->data;
-                for(int32_t r=0;r<row->count;r++)if(a161_material((unsigned)r)&&v[r]){
+                for(int32_t r=0;r<row->count;r++)if(a161_material(map167(s),(unsigned)r)&&v[r]){
                     int64_t amount=(int64_t)v[r];
                     if(!write){
                         if(amount>bound||amount< -bound)return 0;
@@ -4836,7 +5436,7 @@ static void a161_retire(P160State *s){
     uint32_t kept=0;
     for(uint32_t k=0;k<j->n;k++){
         L119Cell v=j->cells[k];
-        if(!a161_material(v.resource))j->cells[kept++]=v;
+        if(!a161_material(map167(s),v.resource))j->cells[kept++]=v;
     }
     j->n=kept;
     s->valid=1;
@@ -4849,13 +5449,13 @@ static void a161_retire(P160State *s){
 typedef struct {
     uint32_t busy;
     L119Vec cats[A161_ROWS];
-    uint64_t numbers[A161_ROWS*A161_RESOURCES];
+    uint64_t numbers[A161_ROWS*A167_POOL_WIDTH];
 } A161Area;
 static A161Area a161_area;
 
-static inline int a161_store_row(A161Area *pool,L119Vec *dst,const L119Vec *src,uint32_t *next){
-    if(!l119_vector(src,A161_RESOURCES))return -1;
-    if((uint32_t)src->count>A161_ROWS*A161_RESOURCES-*next)return 0;
+static inline int a161_store_row(const L119Key *key,A161Area *pool,L119Vec *dst,const L119Vec *src,uint32_t *next){
+    if(!l119_vector(src,key->resources_count))return -1;
+    if((uint32_t)src->count>A161_ROWS*A167_POOL_WIDTH-*next)return 0;
     *dst=*src;
     dst->capacity=dst->count;
     dst->data=pool->numbers+*next;
@@ -4869,13 +5469,13 @@ static inline uint64_t a161_any27(const uint64_t *v){
     for(unsigned i=0;i<27u;i++)mask|=v[i];
     return mask;
 }
-static inline int a161_collect(P160Job *job,uint32_t id,uint16_t cat,const L119Vec *row){
+static inline int a161_collect(P160State *s,P160Job *job,uint32_t id,uint16_t cat,const L119Vec *row){
     const uint64_t *v=row->data;
     if(row->count==27&&!a161_any27(v))return 1;
     const int64_t bound=INT64_MAX/(12*P160_GROUPS);
     for(int32_t r=0;r<row->count;r++)if(v[r]){
         int64_t amount=(int64_t)v[r];
-        if(job->n>=P160_CELLS||(a161_material((uint32_t)r)&&(amount>bound||amount< -bound)))return 0;
+        if(job->n>=P160_CELLS||(a161_material(map167(s),(uint32_t)r)&&(amount>bound||amount< -bound)))return 0;
         job->cells[job->n++]=(L119Cell){id,cat,(uint16_t)r,v[r]};
     }
     return 1;
@@ -4894,13 +5494,13 @@ static int a161_fast(P160State *s,void *input,L119Vec *out,const L119Key *key){
         L119Vec *cats=&a[i].categories;
         if(!l119_vector(cats,L119_MAX_AXIS)){result=-1;goto release;}
         if((uint32_t)cats->count>A161_ROWS-rows){result=0;goto release;}
-        result=a161_store_row(pool,&v->general,&a[i].general,&used);
+        result=a161_store_row(key,pool,&v->general,&a[i].general,&used);
         if(result!=1)goto release;
         v->categories=*cats;v->categories.capacity=cats->count;
         v->categories.data=pool->cats+rows;
         L119Vec *src=cats->data;
         for(int32_t k=0;k<cats->count;k++){
-            result=a161_store_row(pool,pool->cats+rows,src+k,&used);
+            result=a161_store_row(key,pool,pool->cats+rows,src+k,&used);
             if(result!=1)goto release;
             rows++;
         }
@@ -4910,14 +5510,14 @@ static int a161_fast(P160State *s,void *input,L119Vec *out,const L119Key *key){
     s->phase(input,&filtered);s->cold++;
     L119Key end;
     result=1;
-    if(!p160_play(&end)||!l119_same_world(key,&end)||end.day!=key->day||!a161_schema(&end))goto raw;
+    if(!p160_play(&end)||!l119_same_world(key,&end)||end.day!=key->day||!schema167(s,&end,1))goto raw;
     for(uint32_t k=0;k<s->eligible_n;k++){
         uint32_t i=s->eligible[k];
         L119Accum *v=s->view+i;
-        if(!a161_collect(j,s->id[i],UINT16_MAX,&v->general))goto raw;
+        if(!a161_collect(s,j,s->id[i],UINT16_MAX,&v->general))goto raw;
         L119Vec *cs=v->categories.data;
         for(int32_t n=0;n<v->categories.count;n++)
-            if(!a161_collect(j,s->id[i],(uint16_t)n,cs+n))goto raw;
+            if(!a161_collect(s,j,s->id[i],(uint16_t)n,cs+n))goto raw;
     }
     /* Every row is private, all amounts preflighted. Only now touch the
      * destination. Restore the all-zero invariant by clearing dirty cells. */
@@ -4928,7 +5528,7 @@ static int a161_fast(P160State *s,void *input,L119Vec *out,const L119Key *key){
         uint32_t i=cell.country&0xffffffu;
         uint64_t *src=l119_row(s->view+i,cell.category)->data;
         src[cell.resource]=0;
-        if(a161_material(cell.resource)){
+        if(a161_material(map167(s),cell.resource)){
             if(!due)continue;
             cell.amount=(uint64_t)((int64_t)cell.amount*12);
         }
@@ -4990,7 +5590,7 @@ static int p160_capture(P160State *s,void *input,L119Vec *out,const L119Key *key
     L119Key end;
     int due=a161_due(key->day);
     if(!p160_play(&end)||!l119_same_world(key,&end)||end.day!=key->day||
-       !a161_schema(&end)||!a161_project(&j->copy,due)){
+       !schema167(s,&end,1)||!a161_project(s,key,&j->copy,due)){
         l119_dense_add(&j->copy,out);
         p160_release(j);s->rejected++;return 1;
     }
@@ -5040,11 +5640,33 @@ static int p160_apply(P160State *s,void *input,L119Vec *out){
     }
     s->paid+=paid;s->warm++;return 1;
 }
+/* The first production pass of a world / year seals a single mode across
+ * all 23 channels. A UI change must neither pay the same year twice nor
+ * suppress the remaining monthly income. No pointer or lock in this latch. */
+static _Alignas(8) uint64_t payment168;
+static unsigned annual168(uint64_t epoch,uint32_t day){
+    if(!epoch||epoch>=(UINT64_C(1)<<50)||day/360u>=8192u)return 0;
+    uint64_t key=epoch<<14|((uint64_t)(day/360u)<<1);
+    uint64_t prev=__atomic_load_n(&payment168,__ATOMIC_ACQUIRE);
+    for(;;){
+        if((prev&~UINT64_C(1))==key)return (unsigned)prev&1u;
+        if(prev>key)return 0;
+        uint64_t next=key|on168(5);
+        if(__atomic_compare_exchange_n(&payment168,&prev,next,0,__ATOMIC_ACQ_REL,__ATOMIC_ACQUIRE))
+            return (unsigned)next&1u;
+    }
+}
+__declspec(dllexport) unsigned mlo168_year(void){
+    uint64_t value=__atomic_load_n(&payment168,__ATOMIC_ACQUIRE);
+    if(!value||(value>>14)!=__atomic_load_n(&op_epoch,__ATOMIC_ACQUIRE))return 2;
+    return (unsigned)value&1u;
+}
+
 static void p160_run(P160State *s,void *input,L119Vec *out){
     if(!ulock(&s->busy)){s->phase(input,out);return;}
     L119Key key;
     uint32_t status=__atomic_load_n(&s->job.status,__ATOMIC_ACQUIRE);
-    int ok=input&&l119_vector(out,P160_LIMIT)&&out->count>0&&p160_play(&key)&&a161_schema(&key);
+    int ok=input&&l119_vector(out,P160_LIMIT)&&out->count>0&&p160_play(&key)&&annual168(key.epoch,key.day)&&schema167(s,&key,0);
     int fresh=ok&&s->valid&&l119_same_world(&key,&s->key)
         &&key.day>=s->last&&key.day/P160_DAYS==s->key.day/P160_DAYS&&key.day>=s->key.day;
     if(!fresh)s->valid=0;
@@ -5090,7 +5712,7 @@ P160_DECL(17) P160_DECL(18) P160_DECL(19) P160_DECL(20) P160_DECL(21) P160_DECL(
 typedef struct {
     uintptr_t world;
     uint64_t epoch;
-    uint32_t first,second,stamp_a,stamp_b,began,seen;
+    uint32_t first,second,stamp_a,stamp_b,began,seen,revision;
 } D161Record;
 typedef struct {uint32_t busy;D161Record ways[4];} D161Set;
 typedef uint8_t (*D161Science)(UByte *,void *,uintptr_t,uintptr_t);
@@ -5118,10 +5740,10 @@ static inline uint32_t d161_hash(uint32_t a,uint32_t b){
 }
 static int d161_wait(D161Set *set,L119Key *k,uint32_t a,uint32_t b,uint32_t h1,uint32_t h2,uint32_t age){
     if(!ulock(&set->busy))return 0;
-    D161Record *slot=0;int skip=0;
+    D161Record *slot=0;int skip=0;unsigned rev=(unsigned)(read168()>>32);
     for(unsigned i=0;i<4;i++){
         D161Record *r=set->ways+i;
-        int valid=k->world==r->world&&k->epoch==r->epoch&&k->day>=r->seen&&k->day-r->began<age;
+        int valid=r->revision==rev&&k->world==r->world&&k->epoch==r->epoch&&k->day>=r->seen&&k->day-r->began<age;
         if(r->first==a&&r->second==b){
             slot=r;
             skip=valid&&h1==r->stamp_a&&h2==r->stamp_b;
@@ -5131,7 +5753,7 @@ static int d161_wait(D161Set *set,L119Key *k,uint32_t a,uint32_t b,uint32_t h1,u
     }
     if(__atomic_load_n(&op_epoch,__ATOMIC_ACQUIRE)!=k->epoch)skip=0;
     else if(skip)slot->seen=k->day;
-    else if(slot)*slot=(D161Record){k->world,k->epoch,a,b,h1,h2,k->day,k->day};
+    else if(slot)*slot=(D161Record){k->world,k->epoch,a,b,h1,h2,k->day,k->day,rev};
     uunlock(&set->busy);
     return skip;
 }
@@ -5140,7 +5762,7 @@ static int d161_wait(D161Set *set,L119Key *k,uint32_t a,uint32_t b,uint32_t h1,u
  * The weekly iterator and the queue for existing proposals are untouched. */
 L119_API uint8_t science1601_visit(UByte *action,void *context,uintptr_t r8,uintptr_t r9){
     UByte *base=d161_sbase;L119Key k;
-    if(action&&!context&&UP(action,0)==base+0x25a9740&&shared_play161(base,&k)){
+    if(on168(6)&&action&&!context&&UP(action,0)==base+0x25a9740&&shared_play161(base,&k)){
         uint32_t a=UU(action,0x20),b=UU(action,0x24),now=UU(*l119_api.world,0xc0);
         uint32_t h1=shared_owner161(base,a,a&0xffffffu,now);
         uint32_t h2=h1&&a!=b?shared_owner161(base,b,b&0xffffffu,now):0;
@@ -5170,5 +5792,5 @@ static int d161_postpone(UByte *colony){
     return d161_wait(d161_sites+(d161_hash(id,planet)&4095u),&k,id,planet,owner,h,1800u);
 }
 L119_API void designation1601_visit(UByte *minister,UByte *colony){
-    if(!minister||!d161_postpone(colony))d161_colony(minister,colony);
+    if(!on168(7)||!minister||!d161_postpone(colony))d161_colony(minister,colony);
 }

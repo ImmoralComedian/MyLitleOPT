@@ -1,0 +1,98 @@
+{
+  "world": 53844888,
+  "guards": [
+    {
+      "rva": 3484032,
+      "bytes": {
+        "$bytes": [
+          3480960,
+          1232,
+          "4a0cf9267b7df284669af181e22e6d42fcaab98d27b259545378e79b56043310"
+        ]
+      }
+    },
+    {
+      "rva": 3077200,
+      "bytes": {
+        "$bytes": [
+          3074128,
+          765,
+          "30d2c5a6663e2529abca5131699557aeba250665437dfd950d43f3c47fb941e8"
+        ]
+      }
+    },
+    {
+      "rva": 3075584,
+      "bytes": {
+        "$bytes": [
+          3072512,
+          1360,
+          "00da680563c3f1bd6c154c248a1bd1602dd5c7f4b1cd51fe2c88e371b21b7255"
+        ]
+      }
+    },
+    {
+      "rva": 3800416,
+      "bytes": {
+        "$bytes": [
+          3797344,
+          101,
+          "fe96bb364f45332534fa8915b94f7cc4860aa2b0df52e456314af6618cf9855b"
+        ]
+      }
+    },
+    {
+      "rva": 3792657,
+      "bytes": {
+        "$bytes": [
+          3789585,
+          135,
+          "d98d67eec601aabeca0f26e72ae7653f750e2c3ef2ec65e1df9e6912cd09afa9"
+        ]
+      }
+    }
+  ],
+  "native": {
+    "path": {
+      "$dll": "shipload172180_92d8779847cee5d3.dll"
+    },
+    "dll_sha256": "05c514b8c036ad151089decfc0d32d182b33f18d21bbc782888d6304ed54d788",
+    "source_sha256": "92d8779847cee5d335c11fd641805e8b8cf39cf5c2aff127da2ea87c62d353e6",
+    "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
+    "flags": [
+      "cc",
+      "-target",
+      "x86_64-windows-gnu",
+      "-std=c11",
+      "-O2",
+      "-fomit-frame-pointer",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-strict-aliasing",
+      "-fno-stack-protector",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--entry,native_entry"
+    ],
+    "binary": {
+      "exports": {
+        "bind172": 4224,
+        "invoke172": 4304,
+        "month173_bind": 4128,
+        "month173_stats": 4096,
+        "snapshot172": 4272
+      },
+      "imports": [],
+      "image_size": 126976,
+      "unwind_entries": 4
+    },
+    "exports": {
+      "bind172": 4224,
+      "invoke172": 4304,
+      "month173_bind": 4128,
+      "month173_stats": 4096,
+      "snapshot172": 4272
+    },
+    "source_revision": 180
+  }
+}

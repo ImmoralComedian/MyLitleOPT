@@ -1,0 +1,6 @@
+﻿l_polish:
+ pop_cat_mlopt122_transition_buffer:0 "Scalona ludność SI"
+ pop_cat_mlopt122_transition_buffer_desc:0 "Uproszczona gospodarka SI."
+ mlopt122_recovery_title:0 "MyLitleOPT · Odzyskiwanie ludności"
+ mlopt122_recovery_done:0 "Przywrócono skład ludności SI. Wyłączono uproszczoną gospodarkę w tej kampanii. Zapisz grę w NOWYM pliku i zamknij Stellaris przed odinstalowaniem. Starsze przekształcone zapisy nadal wymagają MyLitleOPT."
+ mlopt122_recovery_failed:0 "Odzyskiwanie niepełne. Nie usuwaj MyLitleOPT. Sprawdź, czy wczytano właściwą wersję modułu natywnego, i spróbuj ponownie."

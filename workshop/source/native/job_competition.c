@@ -82,6 +82,10 @@ static int shape(B *w){
 /* Collect only numerical dependencies. Unknown virtual methods are never run
  * here: the original routine receives the completely unchanged workspace. */
 static int collect(Cache *c,B *w,uint64_t identity,int *rebuild){
+    /* A valid cache retains the last complete numerical frame. Reading
+       dependencies is mandatory even on a hit. Scratch changes are discarded
+       on every admission failure. A different topology forces a full rebuild. */
+    unsigned change=0;
     int g=I32(w,0x74),j=I32(w,0x8c),n=I32(w,0x5c)/2;
     *rebuild=!c->valid || c->identity!=identity || c->gcount!=g || c->jcount!=j || c->rcount!=n;
     for(int k=0;k<g;k++)c->groups[k].used=0;
@@ -90,27 +94,37 @@ static int collect(Cache *c,B *w,uint64_t identity,int *rebuild){
         job->input=I32(PTR(w,0x80),(intptr_t)k*8+4);job->dirty=*rebuild;
     }
     for(int k=0;k<n;k++){
-        B *row=PTR(w,0x50)+(intptr_t)k*48;Current *a=&c->now[k];Row *old=&c->rows[k];
-        a->g=I32(row,12);a->j=I32(row,16);a->assigned=I32(row,32);
-        if(a->assigned<1)a->assigned=0;
-        a->assignedJob=a->assigned?I32(row,40):0;
-        if(a->g<0 || a->g>=g || a->j<0 || a->j>=j || a->assignedJob<0 || a->assignedJob>=j)return 0;
-        a->active=I64(row,0)>=0 && !(row[22]&3);
-        if(a->active && !decode_job(&c->jobs[a->j],PTR(w,0x80)+(intptr_t)a->j*8))return 0;
-        a->active=a->active && c->jobs[a->j].enabled;
-        if(a->active)c->groups[a->g].used=1;
-        a->free=a->active?c->jobs[a->j].free:0;
-        if(old->g!=a->g || old->j!=a->j || old->assignedJob!=a->assignedJob)*rebuild=1;
+        B *row=PTR(w,0x50)+(intptr_t)k*48;Current *a=&c->now[k];
+        int gi=I32(row,12),ji=I32(row,16),assigned=I32(row,32);
+        if(assigned<1)assigned=0;
+        int target=assigned?I32(row,40):0;
+        if(gi<0 || gi>=g || ji<0 || ji>=j || target<0 || target>=j)return 0;
+        int active=I64(row,0)>=0 && !(row[22]&3);
+        Job *job=&c->jobs[ji];
+        if(active&&!job->prepared){
+            int prior=job->rank;
+            if(!decode_job(job,PTR(w,0x80)+(intptr_t)ji*8))return 0;
+            change|=(unsigned)(prior!=job->rank);
+        }
+        active=active && job->enabled;
+        if(active)c->groups[gi].used=1;
+        int64_t free=active?job->free:0;
+        *rebuild|=(gi!=a->g)|(ji!=a->j)|(target!=a->assignedJob);
+        change|=(unsigned)((assigned!=a->assigned)|(active!=a->active)|(free!=a->free));
+        *a=(Current){gi,ji,active,target,assigned,free};
     }
     for(int k=0;k<g;k++){
-        Group *a=&c->groups[k];a->people=0;a->rank=0;
+        Group *a=&c->groups[k];
+        int people=0,rank=0;
         if(a->used){
             B *p=resolve(0x335a1d0,0x3358888,U32(PTR(w,0x68),(intptr_t)k*8));
-            a->people=I32(p,0x3d0);a->rank=I32(PTR(p,0x1a0),0x9b8);
+            people=I32(p,0x3d0);rank=I32(PTR(p,0x1a0),0x9b8);
         }
+        change|=(unsigned)((a->people!=people)|(a->rank!=rank));
+        a->people=people;a->rank=rank;
     }
     c->gcount=g;c->jcount=j;c->rcount=n;c->identity=identity;
-    return 1;
+    return (*rebuild||change)?1:2;
 }
 static void rebuild_links(Cache *c){
     for(int g=0;g<c->gcount;g++)c->groups[g].sum=0;
@@ -125,9 +139,15 @@ static void update_sums(Cache *c){
     for(int k=0;k<c->rcount;k++){
         Current *a=&c->now[k];Row *r=&c->rows[k];Group *g=&c->groups[a->g];
         int64_t v=a->active && c->jobs[a->j].rank==g->rank?a->free:0;
-        g->sum=(int64_t)((uint64_t)g->sum+(uint64_t)v-(uint64_t)r->contribution);r->contribution=v;
-        c->jobs[a->assignedJob].assigned+=(uint32_t)a->assigned-(uint32_t)r->assigned;
-        r->assigned=a->assigned;
+        /* Most changing frames affect a few pairs. Preserve arithmetic
+           order while avoiding writes to unaffected jobs and groups. */
+        if(v!=r->contribution){
+            g->sum=(int64_t)((uint64_t)g->sum+(uint64_t)v-(uint64_t)r->contribution);r->contribution=v;
+        }
+        if(a->assigned!=r->assigned){
+            c->jobs[a->assignedJob].assigned+=(uint32_t)a->assigned-(uint32_t)r->assigned;
+            r->assigned=a->assigned;
+        }
     }
 }
 static int64_t ratio(int people,int64_t sum){
@@ -215,16 +235,23 @@ API void competition(B *workspace){
     uint32_t group=I32(workspace,0x74)?U32(PTR(workspace,0x68),0):0;
     uint32_t job=I32(workspace,0x8c)?U32(PTR(workspace,0x80),0):0;
     uint64_t identity=((uint64_t)group<<32)|job;
-    Cache *c=&caches[(group*2654435761u^job*2246822519u)&31];unsigned expected=0;
+    uint32_t slot=group*2654435761u^job*2246822519u;
+    slot=(slot^(slot>>16))*0x7feb352du;
+    Cache *c=&caches[(slot^(slot>>15))&31];unsigned expected=0;
     if(!__atomic_compare_exchange_n(&c->busy,&expected,1,0,__ATOMIC_ACQUIRE,__ATOMIC_RELAXED)){
         HIT(3);((void (*)(B *))(image+0xc46e40))(workspace);return;
     }
     int rebuild=0;
-    if(!collect(c,workspace,identity,&rebuild)){
+    int work=collect(c,workspace,identity,&rebuild);
+    if(!work){
         c->valid=0;__atomic_store_n(&c->busy,0,__ATOMIC_RELEASE);
         HIT(3);((void (*)(B *))(image+0xc46e40))(workspace);return;
     }
     if(rebuild)rebuild_links(c);
-    update_sums(c);update_ratios(c,rebuild);update_rows(c,rebuild);update_jobs(c);commit(c,workspace);c->valid=1;
+    if(work!=2){
+        update_sums(c);update_ratios(c,rebuild);update_rows(c,rebuild);
+    }
+    /* Always handle changed job inputs and publish to the current workspace. */
+    update_jobs(c);commit(c,workspace);c->valid=1;
     __atomic_store_n(&c->busy,0,__ATOMIC_RELEASE);
 }

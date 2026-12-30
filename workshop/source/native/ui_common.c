@@ -1,3 +1,11 @@
+/* Immutable after private preflight, before workers. */
+static unsigned omit169,chosen169;
+__declspec(dllexport) unsigned choices169(unsigned mask) {
+    if(chosen169||mask>=4u)return 0;
+    omit169=mask;chosen169=1;return 1;
+}
+#define OFF89 (omit169 & 1u)
+#define OFF90 (omit169 & 2u)
 /* Stellaris4.6: render clip mode is byte0xb8; render flags moved to0xb9..0xbb. */
 #include <stdint.h>
 #include <stddef.h>
@@ -243,7 +251,7 @@ __declspec(dllexport) void visual_frame(void *app,unsigned char tick){
             }else{visual_budget.valid=0;}
         }
     }
-    if(visual_is_owner()){overlay_input120(app);input_frame135(app);}
+    if(visual_is_owner()){if(!OFF89)overlay_input120(app);input_frame135(app);}
     visual.frame(app,tick);
 }
 static int visual_active(void *app,void *world,void *platform){
@@ -284,7 +292,7 @@ __declspec(dllexport) void visual_map(void *map){
     if(visual_map_identity!=(uintptr_t)map){
         visual_map_identity=(uintptr_t)map;visual_budget.valid=0;
     }
-    if(visual_allowed(*visual.app))overlay_map120(map);
+    if(OFF90||visual_allowed(*visual.app)){if(OFF89)visual.map(map);else overlay_map120(map);}
 }
 __declspec(dllexport) void visual_render(void *app,unsigned char intermediate){
     visual.render(app,intermediate);

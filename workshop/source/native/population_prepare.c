@@ -21,7 +21,8 @@ typedef struct {
     int64_t other_value,own_value;
     unsigned own_ready;
     uint16_t *positions;
-    unsigned misses;
+    unsigned misses,zeros182;
+    uint64_t bands182;
     uint64_t occupied[4];
     int keys[256];
     int64_t values[256];
@@ -40,7 +41,7 @@ static Byte *job(uint32_t id){return resolve(0x335a238,0x33588b0,id);}
 
 static void reset(Index *index,Byte *p){
     index->own_ready=0;
-    index->colony=p;index->positions=0;index->misses=0;
+    index->colony=p;index->positions=0;index->misses=0;index->zeros182=0;
     for(unsigned i=0;i<4;i++)index->occupied[i]=0;
 }
 static inline int64_t read_value148(Byte *p,int key,int i){
@@ -94,32 +95,51 @@ static inline int64_t scan(Byte *p,int key){
  * first row. If its full key differs, look in the remaining suffix.
  * This also preserves the first match for repeated keys. */
 #define TABLE148 1024u
-#define MISS148 40u
-static __attribute__((noinline)) void build148(Byte *p,uint16_t *positions){
+#define MISS148 24u
+static __attribute__((noinline)) uint64_t build148(Byte *p,uint16_t *positions,unsigned zeros){
+    uint64_t bands=0;
     const int *keys=(const int *)PTR(p,0x180);
     int n=I32(p,0x18c);
     for(unsigned i=0;i<TABLE148;i++)positions[i]=0;
+    /* 182. Index sooner, but pay for a second membership filter only
+       on long tables with several zero-valued lookups. A zero is just a
+       scheduling hint, never a proof that a modifier is absent. */
+    if(n<=1024 || zeros<10){
+        for(int i=n;i>0;i--){
+            unsigned h=(unsigned)keys[i-1]&(TABLE148-1);
+            positions[h]=(uint16_t)(i | (positions[h]?0x8000:0));
+        }
+        return UINT64_MAX;
+    }
     for(int i=n;i>0;i--){
-        unsigned h=(unsigned)keys[i-1]&(TABLE148-1);
+        unsigned raw=(unsigned)keys[i-1],h=raw&(TABLE148-1);
+        bands|=UINT64_C(1)<<((raw>>10)&63u);
         /* Bit 15 means that more than one row shares this bucket. */
         positions[h]=(uint16_t)(i | (positions[h]?0x8000:0));
     }
+    return bands;
 }
 static inline int64_t query148(Index *index,int key){
     Byte *p=index->colony;
     /* Only count misses inside range148, never probes that hit the
      * per-invocation cache. Building early hurts short repeated queries. */
     if(index->positions && ++index->misses>=MISS148){
-        if(index->misses==MISS148)build148(p,index->positions);
+        if(index->misses==MISS148)index->bands182=build148(p,index->positions,index->zeros182);
         unsigned i=index->positions[(unsigned)key&(TABLE148-1)];
         if(!i)return 0;
         unsigned many=i&0x8000u;
         i&=0x7fffu;
         if(I32(PTR(p,0x180),(intptr_t)(i-1)*4)==key)
             return read_value148(p,key,(int)(i-1));
-        return many?scan_from148(p,key,(int)i):0;
+        /* 182. A shared low bucket used to force a scan of the suffix.
+           An absent band proves there is no such full key. A band collision
+           always requires the original first-match search. No shared state. */
+        if(!many||!(index->bands182&(UINT64_C(1)<<(((unsigned)key>>10)&63u))))return 0;
+        return scan_from148(p,key,(int)i);
     }
-    return scan(p,key);
+    int64_t value=scan(p,key);
+    index->zeros182+=(value==0);
+    return value;
 }
 static inline __attribute__((always_inline)) int64_t lookup(Index *index,int key){
     unsigned at=(uint32_t)key&255;

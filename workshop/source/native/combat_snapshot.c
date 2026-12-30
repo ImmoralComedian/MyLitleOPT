@@ -1,3 +1,12 @@
+/* Immutable after private preflight, before workers. */
+static unsigned omit169,chosen169;
+__declspec(dllexport) unsigned choices169(unsigned mask) {
+    if(chosen169||mask>=8u)return 0;
+    omit169=mask;chosen169=1;return 1;
+}
+#define OFF66 (omit169 & 1u)
+#define OFF67 (omit169 & 2u)
+#define OFF68 (omit169 & 4u)
 #include <stdint.h>
 #include <stddef.h>
 #include <emmintrin.h>
@@ -171,6 +180,19 @@ static int b125target(Byte *ship){
     if(!ship||b125q(ship,0xb00)<=0||(b125u(ship,0x510)&0x128))return 0;
     return ((unsigned char (*)(Byte *))b125p(b125p(ship,0x20),0x70))(ship+0x20)!=0;
 }
+/* Exact-build fleet categories from the already guarded fleet and station
+ * owners. Unknown kinds opt the complete engagement out in split mode. */
+static unsigned char layout169[B125_FLEETS];
+static unsigned encounter169(unsigned kind,unsigned flags){
+    if(kind>10)return 4;
+    if((flags&512u)||((0x6e0u>>kind)&1u))return 2;
+    return kind<5?1:4;
+}
+static int accept169(unsigned types,unsigned noMobile,unsigned noStation){
+    if(!types||(types&4))return 0;
+    return (types&2)?!noStation:!noMobile;
+}
+
 static int b125prepare(int refresh){
     b125count=0;if(!b125live())return 0;
     unsigned n=b125u(b125base,0x2a3583c);Byte *list=b125p(b125base,0x2a35830);
@@ -198,6 +220,20 @@ static int b125prepare(int refresh){
         }
     }
     for(unsigned j=0;j<b125count;j++){unsigned i=b125active[j];b125fleets[i].parent=b125root(i);}
+    if(!!OFF66!=!!OFF67){
+        for(unsigned j=0;j<b125count;j++){
+            B125Fleet *r=&b125fleets[b125active[j]];
+            Byte *f=b125fleet(r->id);
+            if(!f){b125fleets[r->parent].bad=1;continue;}
+            unsigned flags=b125u(f,0x1268),kind=f[0x1280];
+            layout169[r->parent]|=encounter169(kind,flags);
+        }
+        for(unsigned j=0;j<b125count;j++){
+            unsigned i=b125active[j];B125Fleet *r=&b125fleets[i];
+            if(r->parent==i&&!accept169(layout169[i],OFF66,OFF67))r->bad=1;
+            layout169[i]=0;
+        }
+    }
     return 1;
 }
 static int b125stat(Byte *ship){
@@ -310,7 +346,7 @@ B125_API void battle125_parallel(uintptr_t a,uintptr_t b){
     Byte *w=b125p(b125base,0x3359b98),*registry=b125p(b125base,0x3357ba0);
     int32_t day=w?(int32_t)b125u(w,0xc0):0;
     int due=!b125dayvalid||w!=b125world||registry!=b125registry||day!=b125lastday;
-    int ok=b125prepare(due);
+    int ok=!(OFF66&&OFF67)&&b125prepare(due);
     if(ok){
         if(due){
             b125summary();
@@ -533,7 +569,7 @@ B125_API void battle125_side(Byte *battle,Byte *vec,unsigned char selector){
     b125groundcleanup(battle,vec,selector);
 }
 B125_API unsigned char battle125_ground(Byte *battle){
-    if(!b125live())return b125ground(battle);
+    if(OFF68||!b125live())return b125ground(battle);
     Byte *planet=b125resolve(0x335a388,b125u(battle,0x18),0x10);
     if(!planet||!b125groundai(battle,planet))return b125ground(battle);
     int width=((int (*)(Byte *,void *))B125_NATIVE(0xef7670))(planet,0);

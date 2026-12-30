@@ -30,7 +30,11 @@ function preparationInstall(base){
  const module=Module.load(cfg.native.path);
  if(new NativeFunction(module.getExportByName('configure'),'uint',['pointer'])(base)!==1)throw Error('Preparation configure');
  const {page,patches}=preparationRelays(base,module);
- preparationCommit(patches);
+
+ if(cfg.sites.map(s=>s.export).join(',')!=='assign_group,scope_species,scope_species,scope_species,scope_country,scope_country,scope_country')
+   throw Error('Assignment selection contract');
+ const selected=patches.filter((_,i)=>!cfg.omit169.includes(cfg.sites[i].export==='assign_group'?32:30));
+ preparationCommit(selected);
  return {module,page};
 }
 let preparationKeep;

@@ -6,6 +6,20 @@ from compatibility import SegmentFailure
 
 HERE = Path(__file__).resolve().parent
 SYSTEMS = {
+    'month173_economy': ('month173_economy',),
+    'month173_network': ('month173_network',),
+    'month173_targets': ('month173_targets',),
+    'month173_indices': ('month173_indices',),
+    'month173_effects': ('month173_effects',),
+    'month173_decisions': ('month173_decisions',),
+    'month173_country': ('month173_country',),
+    'month173_ships': ('month173_ships',),
+    'month173_matrix': ('month173_matrix',),
+
+    'flagscan172': ('flagscan172',),
+    'expiry172': ('expiry172',),
+    'shipload172': ('shipload172',),
+
     'regen1652': ('regen1652',),
     'deadlines1651': ('deadlines1651',),
     'links165': ('links165',),

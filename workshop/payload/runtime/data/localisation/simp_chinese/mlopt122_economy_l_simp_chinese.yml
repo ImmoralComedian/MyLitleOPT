@@ -1,0 +1,6 @@
+﻿l_simp_chinese:
+ pop_cat_mlopt122_transition_buffer:0 "合并的AI人口"
+ pop_cat_mlopt122_transition_buffer_desc:0 "简化的AI经济。"
+ mlopt122_recovery_title:0 "MyLitleOPT · 恢复人口"
+ mlopt122_recovery_done:0 "已恢复AI人口构成。本局已停用简化经济。请另存为新文件，然后退出Stellaris再卸载。旧的合并人口存档仍需MyLitleOPT。"
+ mlopt122_recovery_failed:0 "恢复尚未完成。请保留MyLitleOPT，确认已加载匹配的本机组件，然后重试。"

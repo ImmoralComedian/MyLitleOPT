@@ -385,10 +385,10 @@
   ],
   "native": {
     "path": {
-      "$dll": "projection156_d8a5fff672838d82.dll"
+      "$dll": "projection156v168_06e935977e00f50b.dll"
     },
-    "source_sha256": "d8a5fff672838d82ecfeeb5944240ab69c805d8469ae2d1835d7cd909e092746",
-    "dll_sha256": "95519dd0fea17bddcac42eb8bb92723e529e82f1b668d2d23df66ace357d8f48",
+    "source_sha256": "06e935977e00f50b57f1f3dfd99b44a004a84323f1da85fc2a9c66770c41d086",
+    "dll_sha256": "23fafa8cf963be383cd665e067e7e9e396c8772a7a81faa34eece024343cd1d3",
     "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
     "flags": [
       "cc",
@@ -406,16 +406,24 @@
       "-Wl,--entry,native_entry"
     ],
     "exports": {
-      "configure": 4112,
-      "project156": 4240
+      "configure": 4336,
+      "mlo168_bind": 4112,
+      "mlo168_publish": 4176,
+      "mlo168_status": 4304,
+      "mlo168_word": 4096,
+      "project156": 4464
     },
     "binary": {
       "exports": {
-        "configure": 4112,
-        "project156": 4240
+        "configure": 4336,
+        "mlo168_bind": 4112,
+        "mlo168_publish": 4176,
+        "mlo168_status": 4304,
+        "mlo168_word": 4096,
+        "project156": 4464
       },
       "imports": [],
-      "image_size": 24576,
+      "image_size": 28672,
       "unwind_entries": 4
     },
     "source_revision": 156,

@@ -781,12 +781,15 @@ typedef struct {
 } FsInput;
 typedef struct {
     _Atomic unsigned busy;
-    uint32_t id, capacity, count, usable, witness;
+    uint32_t id, usable;
+    uint16_t capacity, count;
     const Byte *fleet, *world, *ships;
     FsInput *inputs;
     uint64_t power, adjusted;
 } FsRow;
-static FsRow fs_rows[FS_ROWS];
+/* Each worker owns a complete private cache line, including the lease. */
+_Static_assert(FS_MAX_SHIPS<=UINT16_MAX && sizeof(FsRow)==64,"fleet row contract");
+static _Alignas(64) FsRow fs_rows[FS_ROWS];
 static _Atomic uint64_t fs_bytes;
 static struct {
     Byte *base;
@@ -831,8 +834,34 @@ static int fs_modifier(Byte *table,unsigned key,int64_t *out) {
     *out=0;
     if (count<=0) return 1;
     if (count>1048576 || !ptr(table+0x10) || !ptr(table+0x38)) return 0;
-    for (int32_t i=0;i<count;i++) {
-        if ((uint32_t)i32(ptr(table+0x10)+(uintptr_t)i*4)!=key) continue;
+/* Each lane tests four consecutive modifier IDs. Keep the first match,
+     * even if the same ID occurs several times. No read past the final ID. */
+    const Byte *keys=ptr(table+0x10);
+    int32_t i=0;
+    if(count>=4){
+        __m128i query=_mm_set1_epi32((int)key);
+        for(;i+8<=count;i+=8){
+            const __m128i *p=(const __m128i *)(keys+(uintptr_t)i*4);
+            __m128i x=_mm_cmpeq_epi32(_mm_loadu_si128(p),query);
+            __m128i y=_mm_cmpeq_epi32(_mm_loadu_si128(p+1),query);
+            unsigned matches=(unsigned)_mm_movemask_epi8(_mm_packs_epi32(x,y));
+            if(matches){i+=(int32_t)(__builtin_ctz(matches)>>1);goto found171;}
+        }
+        if(i+4<=count){
+            __m128i x=_mm_cmpeq_epi32(_mm_loadu_si128((const __m128i *)(keys+(uintptr_t)i*4)),query);
+            unsigned matches=(unsigned)_mm_movemask_epi8(x);
+            if(matches){i+=(int32_t)(__builtin_ctz(matches)>>2);goto found171;}
+            i+=4;
+        }
+    }
+    if(i<count&&(uint32_t)i32(keys+(uintptr_t)i*4)==key)goto found171;
+    ++i;
+    if(i<count&&(uint32_t)i32(keys+(uintptr_t)i*4)==key)goto found171;
+    ++i;
+    if(i>=count||(uint32_t)i32(keys+(uintptr_t)i*4)!=key)return 1;
+found171:
+    {
+
         Byte *meta=ptr(fs_api.base+0x2a42d50);
         if (!meta) return 0;
         int64_t v=i64(ptr(table+0x38)+(uintptr_t)i*16);
@@ -875,7 +904,9 @@ static uint64_t fs_factor(int64_t value) {
 }
 static int64_t fs_adjusted(const FsInput *in) {
     int64_t offset=(int64_t)((uint64_t)in->modifier+(uint64_t)SCALE);
-    uint64_t factor=fs_factor(offset)+fs_factor(in->country);
+    if(!in->modifier&&!in->country)
+        return (int64_t)((uint64_t)in->power<<15)>>15;
+    uint64_t factor=fs_factor(offset)+(in->country?fs_factor(in->country):0);
     return (int64_t)(factor*(uint64_t)in->power)>>15;
 }
 static int fs_equal(const FsInput *a,const FsInput *b) {
@@ -918,6 +949,31 @@ static int fs_summary(Byte *fleet,uint64_t *power,uint64_t *adjusted) {
     unsigned unlocked=0;
     if (!atomic_compare_exchange_strong_explicit(&row->busy,&unlocked,1,memory_order_acquire,memory_order_relaxed)) return 0;
     int ok=0;
+    /* Singletons use the same validated inputs, lease, and final guards.
+       No per-ship heap reservation, stale publication or cross-visit state. */
+    if(count==1){
+        row->usable=0;
+        Byte *country=fs_resolve(0x335a1e8,0x3358118,(uint32_t)i32(fleet+0x448),0x20);
+        if(!country)goto done;
+        Byte *table=country+0x3670;
+        int32_t types=i32(table+0x1c);
+        if(types>1048576||(types>0&&(!ptr(table+0x10)||!ptr(table+0x38))))goto done;
+        uint32_t sid=(uint32_t)i32(ids);
+        Byte *ship=world_resolve(sid,ships,(Byte *const *)(fs_api.base+0x33587a8),0x18);
+        FsInput current;
+        if(!ship||!fs_input(ship,sid,0,&current))goto done;
+        /* fs_input uses country only on special designs. Retain the original
+           metadata fallback even on a missing definition table. */
+        if(current.special||(types>0&&!ptr(fs_api.base+0x2a42d50))){
+            int64_t mod;
+            if(!fs_modifier(table,0x216,&mod))goto done;
+            if(current.special)current.country=mod;
+        }
+        if(ptr(fleet+0x320)!=ids||i32(fleet+0x32c)!=1||
+           ptr(fs_api.base+0x3359b98)!=world||ptr(fs_api.base+0x335a1c8)!=ships)goto done;
+        *power=(uint64_t)current.power;*adjusted=(uint64_t)fs_adjusted(&current);
+        ok=1;goto done;
+    }
     if (!fs_room(row,(unsigned)count)) goto done;
     unsigned same=row->usable && row->id==id && row->fleet==fleet && row->world==world && row->ships==ships && row->count==(unsigned)count;
     uint64_t p=same?row->power:0,a=same?row->adjusted:0;

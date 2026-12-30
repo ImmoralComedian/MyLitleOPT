@@ -241,8 +241,8 @@ const communityChanges=cfg.sites.map((s,i)=>{
     const from=communityBase.add(s.rva+5),delta=relay.sub(from).toInt32();
     if(!from.add(delta).equals(relay))throw Error('Community thunk range');
     return {...s,after:[s.opcode??0xe8,delta&255,(delta>>>8)&255,(delta>>>16)&255,(delta>>>24)&255]};
-});
-if(communityChanges.length*32>Process.pageSize)throw Error('Community relay capacity');
+ }).filter((_,i)=>!cfg.omit169.includes([74,74,74,74,74,78,78,78,73,77,81,81,83,83,61,61][i]));
+if(cfg.sites.length*32>Process.pageSize)throw Error('Community relay capacity');
 if(!Memory.protect(communityPage,Process.pageSize,'r-x'))throw Error('Community code protection');
 const communityApplied=[];
 try{
@@ -258,6 +258,9 @@ try{
      .forEach((p,i)=>economy138Bindings.add(8+i*8).writePointer(p));
     if(new NativeFunction(communityExport('economy138_configure'),'uint',['pointer'])(economy138Bindings)!==1)
         throw Error('Economy138 configure rejected');
+    if(!Number.isInteger(cfg.mask169)||cfg.mask169<0||cfg.mask169>8191||typeof cfg.ordinary169!=='boolean'||typeof cfg.sight169!=='boolean'||
+       new NativeFunction(communityExport('selection169_start'),'uint',['uint','uint'])(cfg.mask169,Number(cfg.sight169))!==1)
+        throw Error('Settings profile admission');
     if(new NativeFunction(communityExport('economy138_mode'),'uint',['uint'])(cfg.economy138.mode)!==1)
         throw Error('Economy138 mode rejected');
 
@@ -290,9 +293,9 @@ try{
         throw Error('Visibility configure rejected');
     communityCheck(communityBase.add(cfg.visibility.gate.site),cfg.visibility.gate.before);
     visibilityKeep.gate=maintenance96Prepare(communityBase,cfg.visibility.gate,communityExport('visibility_update'));
-    communityChanges.push({...visibilityKeep.gate,rva:cfg.visibility.gate.site});
+    if(!cfg.omit169.includes(73))communityChanges.push({...visibilityKeep.gate,rva:cfg.visibility.gate.site});
     casusKeep.gate=casus98Prepare(communityBase,cfg.casus.gate,communityExport('casus_local'));
-    communityChanges.push(casusKeep.gate);
+    if(!cfg.omit169.includes(77))communityChanges.push(casusKeep.gate);
     for(const s of communityChanges){
         communityApplied.push(s);
         Memory.patchCode(communityBase.add(s.rva),s.after.length,p=>p.writeByteArray(s.after));
@@ -313,6 +316,7 @@ try{
     if(configure(opinionKeep.bindings)!==1)throw Error('Opinion configure rejected');
     for(const target of op.resets)
         opinionKeep.listeners.push(Interceptor.attach(communityBase.add(target.rva),{onEnter:reset}));
+    if(!cfg.omit169.includes(78)){
     const iq=cfg.intel;
     for(const target of iq.entries){
         // Worker gate remains held. Record attempts before every mutation.
@@ -328,6 +332,8 @@ try{
     values.forEach((p,i)=>intelKeep.bindings.add(8+i*8).writePointer(p));
     if(new NativeFunction(communityExport('intel_configure'),'uint',['pointer'])(intelKeep.bindings)!==1)
         throw Error('Intelligence configure rejected');
+    }
+    if(!cfg.omit169.includes(77)){
     for(const target of cfg.casus.entries){
         casusKeep.attempted.push(target.rva);
         casusKeep.originals.push(Interceptor.replaceFast(communityBase.add(target.rva),communityExport(target.export)));
@@ -337,6 +343,7 @@ try{
       .forEach((p,i)=>casusKeep.bindings.add(8+8*i).writePointer(p));
     if(new NativeFunction(communityExport('casus_configure'),'uint',['pointer'])(casusKeep.bindings)!==1)
         throw Error('Casus configure rejected');
+    }
     for(const target of cfg.factions.entries){
         factionKeep.attempted.push(target.rva);
         factionKeep.originals.push(Interceptor.replaceFast(communityBase.add(target.rva),communityExport(target.export)));
@@ -345,6 +352,7 @@ try{
     [communityBase,...factionKeep.originals].forEach((p,i)=>factionKeep.bindings.add(8+8*i).writePointer(p));
     if(new NativeFunction(communityExport('faction_configure'),'uint',['pointer'])(factionKeep.bindings)!==1)
         throw Error('Faction configure rejected');
+    if(!cfg.omit169.includes(81)){
     for(const target of cfg.willpower.entries){
         willpowerKeep.attempted.push(target.rva);
         willpowerKeep.originals.push(Interceptor.replaceFast(communityBase.add(target.rva),communityExport(target.export)));
@@ -354,6 +362,8 @@ try{
         .forEach((p,i)=>willpowerKeep.bindings.add(8+8*i).writePointer(p));
     if(new NativeFunction(communityExport('willpower_configure'),'uint',['pointer'])(willpowerKeep.bindings)!==1)
         throw Error('Willpower configure rejected');
+    }
+    if(!cfg.omit169.includes(86)){
     for(const target of cfg.utopia.entries){
         utopiaKeep.attempted.push(target.rva);
         utopiaKeep.originals.push(Interceptor.replaceFast(communityBase.add(target.rva),communityExport(target.export)));
@@ -363,6 +373,7 @@ try{
         .forEach((p,i)=>utopiaKeep.bindings.add(8+8*i).writePointer(p));
     if(new NativeFunction(communityExport('utopia_configure'),'uint',['pointer'])(utopiaKeep.bindings)!==1)
         throw Error('Utopia configure rejected');
+    }
     for(const target of cfg.paragons.entries){
         paragonsKeep.attempted.push(target.rva);
         paragonsKeep.originals.push(Interceptor.replaceFast(communityBase.add(target.rva),communityExport(target.export)));
@@ -385,6 +396,7 @@ try{
     ideology130Keep.bindings=Memory.alloc(16);
     ideology130Keep.originals.forEach((p,i)=>ideology130Keep.bindings.add(i*8).writePointer(p));
     if(new NativeFunction(communityExport('ideology130_configure'),'uint',['pointer','uint'])(ideology130Keep.bindings,2)!==1)throw Error('AI ideology configure');
+    if(!cfg.omit169.includes(83)){
     for(const target of cfg.megacorp.entries){
         megacorpKeep.attempted.push(target.rva);
         megacorpKeep.originals.push(Interceptor.replaceFast(communityBase.add(target.rva),communityExport(target.export)));
@@ -397,6 +409,8 @@ try{
     communityApplied.push(megacorpKeep.catalog);
     Memory.patchCode(communityBase.add(megacorpKeep.catalog.rva),megacorpKeep.catalog.after.length,p=>p.writeByteArray(megacorpKeep.catalog.after));
     communityCheck(communityBase.add(megacorpKeep.catalog.rva),megacorpKeep.catalog.after);
+    }
+    if(!cfg.omit169.includes(82)){
     for(const target of cfg.federations.entries){
         federationKeep.attempted.push(target.rva);
         federationKeep.originals.push(Interceptor.replaceFast(communityBase.add(target.rva),communityExport(target.export)));
@@ -404,6 +418,8 @@ try{
     federationKeep.bindings=Memory.alloc(48);federationKeep.bindings.writeU32(1);federationKeep.bindings.add(4).writeU32(48);
     [communityBase,...federationKeep.originals].forEach((p,i)=>federationKeep.bindings.add(8+8*i).writePointer(p));
     if(new NativeFunction(communityExport('federations_configure'),'uint',['pointer'])(federationKeep.bindings)!==1)throw Error('Federations configure rejected');
+    }
+    if(!cfg.omit169.includes(84)){
     for(const target of cfg.nomads.entries){
         nomadsKeep.attempted.push(target.rva);
         nomadsKeep.originals.push(Interceptor.replaceFast(communityBase.add(target.rva),communityExport(target.export)));
@@ -416,6 +432,7 @@ try{
     communityApplied.push(nomadsKeep.gate);
     Memory.patchCode(communityBase.add(nomadsKeep.gate.rva),nomadsKeep.gate.after.length,p=>p.writeByteArray(nomadsKeep.gate.after));
     communityCheck(communityBase.add(nomadsKeep.gate.rva),nomadsKeep.gate.after);
+    }
     for(const target of cfg.design.entries){
         designKeep.attempted.push(target.rva);
         designKeep.originals.push(Interceptor.replaceFast(communityBase.add(target.rva),communityExport(target.export)));
@@ -423,12 +440,14 @@ try{
     designKeep.bindings=Memory.alloc(40);designKeep.bindings.writeU32(1);designKeep.bindings.add(4).writeU32(40);
     [communityBase,...designKeep.originals,Module.getGlobalExportByName('GetCurrentThreadId')].forEach((p,i)=>designKeep.bindings.add(8+8*i).writePointer(p));
     if(new NativeFunction(communityExport('design_configure'),'uint',['pointer'])(designKeep.bindings)!==1)throw Error('Design configure rejected');
+    if(!cfg.omit169.includes(87)){
     megaKeep.bindings=Memory.alloc(24);megaKeep.bindings.writeU32(1);megaKeep.bindings.add(4).writeU32(24);
     [communityBase,communityBase.add(cfg.mega.original)].forEach((p,i)=>megaKeep.bindings.add(8+8*i).writePointer(p));
     if(new NativeFunction(communityExport('mega110_configure'),'uint',['pointer'])(megaKeep.bindings)!==1)throw Error('Mega type configure rejected');
     megaKeep.attempted=true;
     Memory.patchCode(communityBase.add(cfg.mega.slot),8,p=>p.writePointer(communityExport(cfg.mega.export)));
     if(!communityBase.add(cfg.mega.slot).readPointer().equals(communityExport(cfg.mega.export)))throw Error('Mega type publication');
+    }
     Interceptor.flush();
 }catch(error){
     const failures=[];
@@ -498,7 +517,7 @@ try{
     if(failures.length)throw Error(String(error)+'; rollback: '+failures.join('; '));
     throw error;
 }
-rpc.exports={ready(){return {installed:true,economy138_mode:cfg.economy138.mode,economy138_maximum_age_days:1800,economy138_double_buffer:true,ai_omniscience:true,player_cloaking_native:true,native_sensor_sharing:true,knowledge134_mode:cfg.knowledge134.mode,knowledge134_ai_full_days:360,knowledge134_incremental:true,knowledge134_double_buffer:true,ai_ideology_year:10,ai_ideology_founder_chance:30,ai_faction_politics:false,sites:cfg.omniscience136.entries.length+cfg.ideology130.entries.length+cfg.fixed124.entries.length+cfg.sites.length+3+cfg.opinion.resets.length+cfg.intel.entries.length+cfg.casus.entries.length+cfg.factions.entries.length+cfg.willpower.entries.length+cfg.utopia.entries.length+cfg.paragons.entries.length+cfg.megacorp.entries.length+1+cfg.federations.entries.length+cfg.nomads.entries.length+1+cfg.design.entries.length+1,ai_refit_period_days:2880,ai_refit_peace_only:true,ai_refit_shipyard_jobs:false,ai_rights_fixed:true,ai_leader_effective_level:3,ai_leader_progression:false,annual_fleet_bill:true,fleet_bill_period_days:360,ship_change_invalidation:false,mega_type_sites:1,design_period_days:1800,design_player_period_days:360,design_sites:4,nomads_period_days:1800,nomads_player_period_days:360,nomads_sites:5,federations_period_days:1800,federations_player_period_days:360,federations_sites:4,megacorp_period_days:1800,megacorp_player_period_days:360,megacorp_sites:7,paragons_period_days:360,paragons_sites:9,utopia_period_days:1800,utopia_player_period_days:360,utopia_sites:7,willpower_period_days:360,willpower_dlc_bit:35,faction_period_days:360,casus_period_days:1800,casus_player_period_days:360,casus_pair_index:true,casus_forced_deferred:true,
+rpc.exports={ready(){return {installed:true,economy138_mode:cfg.economy138.mode,economy138_maximum_age_days:1800,economy138_double_buffer:true,ai_omniscience:cfg.sight169,ordinary_balance:cfg.ordinary169,player_cloaking_native:true,native_sensor_sharing:true,knowledge134_mode:cfg.knowledge134.mode,knowledge134_ai_full_days:360,knowledge134_incremental:true,knowledge134_double_buffer:true,ai_ideology_year:10,ai_ideology_founder_chance:cfg.found169?30:0,ai_faction_politics:cfg.ordinary169,sites:cfg.omniscience136.entries.length+cfg.ideology130.entries.length+cfg.fixed124.entries.length+cfg.sites.length+3+cfg.opinion.resets.length+cfg.intel.entries.length+cfg.casus.entries.length+cfg.factions.entries.length+cfg.willpower.entries.length+cfg.utopia.entries.length+cfg.paragons.entries.length+cfg.megacorp.entries.length+1+cfg.federations.entries.length+cfg.nomads.entries.length+1+cfg.design.entries.length+1,ai_refit_period_days:2880,ai_refit_peace_only:true,ai_refit_shipyard_jobs:false,ai_rights_fixed:true,ai_leader_effective_level:3,ai_leader_progression:false,annual_fleet_bill:true,fleet_bill_period_days:360,ship_change_invalidation:false,mega_type_sites:1,design_period_days:1800,design_player_period_days:360,design_sites:4,nomads_period_days:1800,nomads_player_period_days:360,nomads_sites:5,federations_period_days:1800,federations_player_period_days:360,federations_sites:4,megacorp_period_days:1800,megacorp_player_period_days:360,megacorp_sites:7,paragons_period_days:360,paragons_sites:9,utopia_period_days:1800,utopia_player_period_days:360,utopia_sites:7,willpower_period_days:360,willpower_dlc_bit:35,faction_period_days:360,casus_period_days:1800,casus_player_period_days:360,casus_pair_index:true,casus_forced_deferred:true,
     telemetry:false,grouped_visibility:true,visibility_double_buffer:true,visibility_bound_fleets:32768,persistent_object_cache:true,diplomatic_weight_period_days:360,diplomatic_weight_player_days:90,phase_by_country:true,ui_subtotal_reused:true,
     opinion_period_days:cfg.opinion.interval_days,opinion_capacity:cfg.opinion.capacity,
     opinion_bytes:cfg.opinion.capacity*56,lifecycle_resets:cfg.opinion.resets.map(x=>x.name),

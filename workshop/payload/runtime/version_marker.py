@@ -41,8 +41,6 @@ def source(exe,boosted=False,compatibility=None):
         if pe.get_data(0x253d0b0,2)!=b')\0':
             raise ValueError('Changed version-display suffix')
     label='(+MLOPT*)' if boosted else LABEL
-    if compatibility is not None and compatibility.disabled:
-        label=label[:-1]+':partial)'
     config=dict(module='stellaris.exe',rva=RVA,before=list(BEFORE),suffix=') '+label,label=label,
                 function_guard=dict(rva=FORMAT_RVA,bytes=list(footprint)))
     return 'const cfg='+json.dumps(config)+';\n'+FUNCTION_GUARD+(HERE/'version_marker.js').read_text(encoding='utf-8')

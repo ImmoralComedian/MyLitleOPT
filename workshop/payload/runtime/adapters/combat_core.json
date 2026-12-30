@@ -7,10 +7,10 @@
   "natives": {
     "combat_snapshot": {
       "path": {
-        "$dll": "combat_snapshot462_2543fe06d6f04942.dll"
+        "$dll": "combat_snapshot169_fb90b4f75656f43d.dll"
       },
-      "source_sha256": "2543fe06d6f049429372b7a3cdd934b40dcc659143af4c915374ea85113e6600",
-      "dll_sha256": "929c7998d72820da610335cec7cdace133e69e5af79ca89a5bab16190e4270cf",
+      "source_sha256": "fb90b4f75656f43dfdd7528ef63ddafbc53408d142312be114e2aae375b62042",
+      "dll_sha256": "760230b0698e39c16cb348680f5683f6782b279a229d980d42175f2c3af7fa0b",
       "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
       "flags": [
         "cc",
@@ -28,14 +28,15 @@
         "-Wl,--entry,native_entry"
       ],
       "exports": {
-        "battle125_configure": 18048,
-        "battle125_fire": 9424,
-        "battle125_ground": 12160,
-        "battle125_parallel": 4832,
-        "battle125_range": 8768,
-        "battle125_side": 9616,
-        "configure": 4112,
-        "damage_snapshot": 4224
+        "battle125_configure": 18240,
+        "battle125_fire": 9648,
+        "battle125_ground": 12384,
+        "battle125_parallel": 4880,
+        "battle125_range": 8992,
+        "battle125_side": 9840,
+        "choices169": 4096,
+        "configure": 4160,
+        "damage_snapshot": 4272
       },
       "telemetry": false,
       "persistent_object_cache": false,
@@ -45,18 +46,19 @@
       },
       "binary": {
         "exports": {
-          "battle125_configure": 18048,
-          "battle125_fire": 9424,
-          "battle125_ground": 12160,
-          "battle125_parallel": 4832,
-          "battle125_range": 8768,
-          "battle125_side": 9616,
-          "configure": 4112,
-          "damage_snapshot": 4224
+          "battle125_configure": 18240,
+          "battle125_fire": 9648,
+          "battle125_ground": 12384,
+          "battle125_parallel": 4880,
+          "battle125_range": 8992,
+          "battle125_side": 9840,
+          "choices169": 4096,
+          "configure": 4160,
+          "damage_snapshot": 4272
         },
         "imports": [],
-        "image_size": 10547200,
-        "unwind_entries": 233
+        "image_size": 10612736,
+        "unwind_entries": 234
       },
       "port460": {
         "exe_sha256": "6b23d65a93d2a96b1544fed649d1f383a23e84dbe31082ee25897ab4cef0971c",

@@ -127,10 +127,10 @@
   ],
   "native": {
     "path": {
-      "$dll": "planning153v159_0860ea0de1118775.dll"
+      "$dll": "planning153174_59fa4b74aa03cfc0.dll"
     },
-    "source_sha256": "0860ea0de11187752bee6eb8177b410fcdc704163a2fd81e666a8a05574c149a",
-    "dll_sha256": "2a2f90b83b5bee0d7391e8ecb8dbc36ac8f00f17670a5caa291501ebbe37ce5e",
+    "source_sha256": "59fa4b74aa03cfc04e89b4e24c62f252c1319abee50410979f98a16d8f7f17dc",
+    "dll_sha256": "28045c0d73362ccfdd9e55f2cd6b3e5c1b0d2ca5ac3e987b1bcaeccdcf289b59",
     "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
     "flags": [
       "cc",
@@ -148,21 +148,33 @@
       "-Wl,--entry,native_entry"
     ],
     "exports": {
-      "configure": 4112,
-      "decisions153": 4832,
-      "orders153": 4160
+      "configure": 4448,
+      "decisions153": 5232,
+      "mlo168_bind": 4224,
+      "mlo168_publish": 4288,
+      "mlo168_status": 4416,
+      "mlo168_word": 4208,
+      "month173_bind": 4128,
+      "month173_stats": 4096,
+      "orders153": 4496
     },
     "binary": {
       "exports": {
-        "configure": 4112,
-        "decisions153": 4832,
-        "orders153": 4160
+        "configure": 4448,
+        "decisions153": 5232,
+        "mlo168_bind": 4224,
+        "mlo168_publish": 4288,
+        "mlo168_status": 4416,
+        "mlo168_word": 4208,
+        "month173_bind": 4128,
+        "month173_stats": 4096,
+        "orders153": 4496
       },
       "imports": [],
-      "image_size": 548864,
-      "unwind_entries": 4
+      "image_size": 1208320,
+      "unwind_entries": 6
     },
-    "source_revision": 159,
+    "source_revision": 174,
     "planning153": {
       "image": "acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38",
       "consumer": "ai_orders153",

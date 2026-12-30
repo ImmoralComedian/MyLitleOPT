@@ -61,8 +61,42 @@ def descriptor_version(path, version=None):
     return found, text.encode('utf-8-sig' if raw.startswith(b'\xef\xbb\xbf') else 'utf-8')
 
 
+def validate_route_leaf(runtime):
+    """The inline movement guard is an independent consumer of the export RVA."""
+    cfg=load(runtime/'adapters/route_core.json')
+    leaf=cfg['movement']['reset_leaf']
+    native=cfg['validation']['native']
+    entry=native['exports']['movement_reset']
+    if (type(entry) is not int or entry<=0 or native['binary']['exports']['movement_reset']!=entry
+            or leaf['rva']!=entry or not leaf['bytes']):
+        raise ValueError('movement_reset export and route_core movement guard differ')
+    path=native['path']['$dll']
+    if Path(path).name!=path or not path.endswith('.dll'):
+        raise ValueError('Unexpected route library name')
+    image=(runtime/'dll'/path).read_bytes()
+    if sha(image)!=native['dll_sha256']:
+        raise ValueError('Route library digest mismatch')
+    import struct
+    pe=struct.unpack_from('<I',image,60)[0]
+    if image[pe:pe+4]!=b'PE\0\0' or struct.unpack_from('<H',image,pe+4)[0]!=0x8664:
+        raise ValueError('Expected Windows x64 route module')
+    count=struct.unpack_from('<H',image,pe+6)[0]
+    pos=pe+24+struct.unpack_from('<H',image,pe+20)[0]
+    body=bytes(leaf['bytes'])
+    for i in range(count):
+        off=pos+i*40
+        virtual,va,size,raw=struct.unpack_from('<IIII',image,off+8)
+        if va<=entry and entry+len(body)<=va+min(virtual,size):
+            start=raw+entry-va
+            mode=struct.unpack_from('<I',image,off+36)[0]
+            if mode&0xe0000000==0x60000000 and image[start:start+len(body)]==body:
+                return
+    raise ValueError('movement_reset body missing or changed in route library')
+
+
 def seal(root, version=None):
     payload=root/'payload'; runtime=payload/'runtime'; ep=runtime/'edition.json'
+    validate_route_leaf(runtime)
     edition=load(ep); bindings=load(runtime/'system_bindings460.json')
     explicit_version=version is not None
     version=checked_version(edition['version'] if version is None else version)
@@ -79,6 +113,21 @@ def seal(root, version=None):
         policy=load(runtime/'compatibility.json')
         if sha((runtime/'compatibility.json').read_bytes())!=edition['compatibility_sha256']:
             raise ValueError('Regenerate compatibility catalog after review')
+        if policy.get('portable177')!={'schema':1,'module':sha((runtime/'portable177.py').read_bytes())}:
+            raise ValueError('Review the independent file compatibility contract')
+        variant=policy.get('variant178',{})
+        profile=runtime/'variant178.json'
+        if (variant.get('schema')!=2 or variant['baseline']!=policy['baseline']
+                or variant['contract']!=sha(profile.read_bytes()) or variant['sha256']==policy['baseline']):
+            raise ValueError('Review the external build compatibility contract')
+        proof=load(profile)
+        if (proof['excluded']!=['_marker','combat_core'] or len(proof['regions'])!=3 or
+                proof['abi']['overlap']!=0 or proof['abi']['changed']!=4 or
+                proof['dependencies']!=sha(json.dumps({k:[v['kind'],sorted(v['requires']),v.get('binding')]
+                    for k,v in policy['nodes'].items()},sort_keys=True).encode())):
+            raise ValueError('Recheck the reviewed build and all dependencies')
+        if any(variant.get(k)!=proof[k] for k in ('schema','baseline','sha256','len')):
+            raise ValueError('Mismatched compatibility profile')
         if set(edition['adapters'])!={n for n,r in policy['nodes'].items() if r['kind']=='native'}:
             raise ValueError('Every segment requires a reviewed compatibility contract')
         if any(updated!=path.read_bytes() for path,(_,updated) in descriptors.items()):
@@ -117,6 +166,16 @@ def seal(root, version=None):
     mapping['runtime/edition.json']=sha(ep.read_bytes())
     dump(root/'mylitleopt.package.json',{'id':ID,'build':edition['build'],'version':edition['version'],'game_sha256':edition['game_sha256'],**compatibility})
     dump(root/'release.json',dict(schema=1,id=ID,version=edition['version'],build=edition['build'],game_sha256=edition['game_sha256'],files=mapping,**compatibility))
+    # This file diagnoses local differences. Only a separate, trusted copy of
+    # the manifest can attest to the origin of a package.
+    lines=[]
+    for path in sorted(root.rglob('*')):
+        if path==root/'package.sha256':continue
+        if path.is_symlink() or path.is_junction() or not path.resolve().is_relative_to(root.resolve()):
+            raise ValueError('Linked package path')
+        if path.is_file():
+            lines.append(sha(path.read_bytes())+'  '+path.relative_to(root).as_posix())
+    (root/'package.sha256').write_bytes(('\n'.join(lines)+'\n').encode())
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

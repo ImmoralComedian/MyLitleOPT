@@ -40,7 +40,7 @@ function populationInstall(base,load=Module.load){
   modules[name]=module;
  }
  const {page,patches}=populationRelays(base,modules);
- populationCommit(patches);
+ populationCommit(patches.filter((_,i)=>!cfg.omit169.includes(cfg.sites[i].export==='competition'?29:28)));
  return {modules,page};
 }
 let populationKeep;

@@ -18,6 +18,9 @@ function reuseInstall(base){
  for(const s of cfg.sites)reuseCheck(base.add(s.site),s.before);
  reuseCheck(base.add(cfg.habitability.site),cfg.habitability.before);
  const module=Module.load(cfg.native.path);
+ if(!Number.isInteger(cfg.mask169)||cfg.mask169<0||cfg.mask169>=2||
+    new NativeFunction(module.getExportByName('choices169'),'uint',['uint'])(cfg.mask169)!==1)
+    throw Error('Invalid startup policy');
  const configure=new NativeFunction(module.getExportByName('configure'),'uint',['pointer','pointer']);
  if(configure(base,Module.getGlobalExportByName('GetCurrentThreadId'))!==1)throw Error('Reuse configuration');
  const aggregateModule=Module.load(cfg.ai_economy.path);
@@ -31,9 +34,13 @@ function reuseInstall(base){
  Memory.protect(page,Process.pageSize,'r-x');
  const written=[];let habitability;
  try {
-  cfg.sites.forEach((s,i)=>{written.push({at:base.add(s.site),before:s.before});Memory.patchCode(base.add(s.site),5,p=>p.writeByteArray(replacements[i]));reuseCheck(base.add(s.site),replacements[i]);});
+  cfg.sites.forEach((s,i)=>{
+   if(cfg.omit169.includes(27)&&!['group_production','group_upkeep'].includes(s.export))return;
+   written.push({at:base.add(s.site),before:s.before});Memory.patchCode(base.add(s.site),5,p=>p.writeByteArray(replacements[i]));reuseCheck(base.add(s.site),replacements[i]);});
+  if(!cfg.omit169.includes(27)){
   written.push({at:base.add(cfg.habitability.site),before:cfg.habitability.before});
   habitability=reuseHabitability(base);
+  }
  } catch(error) {
   const failures=[];
   for(const item of written.reverse()) {

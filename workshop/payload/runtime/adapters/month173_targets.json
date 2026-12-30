@@ -1,0 +1,48 @@
+{
+  "world": 53844888,
+  "channel": 148,
+  "module": "ai_reuse181_85327ed2a9001f9e.dll",
+  "clock": "community_diplomacy181_bea50f8a67f427cd.dll",
+  "epoch": 101120,
+  "required": {
+    "month173_bind": 4128,
+    "month173_stats": 4096,
+    "month173_targets": 29824
+  },
+  "sites": [
+    {
+      "site": 13762313,
+      "to": 16261920,
+      "export": "month173_targets",
+      "before": {
+        "$bytes": [
+          13759241,
+          5,
+          "cb3be17832002da0207ea84659dfabd7c7d4dc4deb885a9cd6650bd3c201ca9d"
+        ]
+      }
+    }
+  ],
+  "footprints": [
+    [
+      13756688,
+      3338,
+      "90bd2cc1f4ca0e3e224d853ac4d0b5a6f6506935c6639c6161461aaeb48d05be"
+    ],
+    [
+      16258848,
+      3646,
+      "b45044cb8deb8b8c09d0a3ddf31f6100824420a2bfab71873832c650128ad978"
+    ],
+    [
+      16256784,
+      474,
+      "fd875e74ee689cec8229d740d124817b132f5a0c5ff6438985c390b1d5c6214a"
+    ],
+    [
+      6310784,
+      83,
+      "e50067cbec9797e3b31dd4543676db38ce5cff090babbe3cb9ddeab1d4aa5f10"
+    ]
+  ]
+}

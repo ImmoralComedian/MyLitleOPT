@@ -4,53 +4,56 @@
     "access453_9bdab21e2f732ce7.dll": "b8d228ac04006f4b2023084c3d76e4c6347ac41d7f6d3020a9f14836904328ad",
     "sector460_736791fcd7a1852c.dll": "164e7c2c2ab95e566feb1c668922516960bf17b202afec6ec8ef1cb24c195e86",
     "population_quarter462_863c45a7271abeff.dll": "0edbeb236d9a202386a6c260deec24d3f8dfff4f29e649c2108693f09d61f4c3",
-    "population_reuse462_8451d96e248baa15.dll": "060ac6c1b2a64fc186baedf54693665a63345c6a5a2a952b9bf2c477db3be020",
     "aura_schedule462_ff35b807f2fe5eaf.dll": "973b3b1811fe9a05b3b2932a410b4d99f4d7a61126d05fdcc940e089b1d8dd77",
     "storm_schedule462_c4ad706d56bd5918.dll": "66c0d9956ab251949f6d51cb233d50fa9cc487085ae1ba96f750c975957520b3",
-    "job_competition462_b99cebec8a9a9f51.dll": "51ded3e108746e63c2efdc5f9e0ba7d3f4e5ed8987d25f06c9d368c262f06f3a",
-    "relay_network462_cd4e93382c74f462.dll": "dcfc23f6297d0a64b2c05b830a60b39af6ad7ff241322acf65a8d4c677586bca",
     "relay_budget462_b11262ef57a73f95.dll": "2a462840f1dd0c1e7ad8c31c1c1de82ac6ef2b935c6cf3c97287855e1d01e6c4",
     "fauna_schedule462_32b2d9f7f388c228.dll": "ce540542d68c0656d5df324663a36c120c62fbe6f21feafc40309afef05334f9",
     "biogenesis_growth462_10b4432906944932.dll": "877f121a80d393d8034b95f5e15fa2da02016ba3ad147a856478ecfc8503cd20",
     "tree_resync_fab6605a016e8681.dll": "38aa5c82fdf103b92e2b24911b3217e6ab43ba83668eb41c74e977aeec7ea8a6",
     "archive60_a7207701a05e8953.dll": "c6bbace617a01596c74b3ec7c2e89b3b9a39e54f811a62e62be14be455136f73",
     "shroud61460_f2ed7b154ffb838c.dll": "118c87d64bfd763af51702c096625a32d394acccd660ef0a35a919ce10b71df1",
-    "fleet_icons62_2e5f8747ea026593.dll": "d21d05a914f60dda93d8d145f37eef0208f223444259a210b3e8f162464cf671",
-    "combat_snapshot462_2543fe06d6f04942.dll": "929c7998d72820da610335cec7cdace133e69e5af79ca89a5bab16190e4270cf",
     "planet65_0202970aa7f1b4d7.dll": "9211fdb4d4a46e4b581ffa0fe047f351c181d2d32ae3f933c30f60c56f9506c7",
-    "common135_e444717b40be30d0.dll": "a28242de4a19f1bf5bdd8958bfdd004354540ffb6db17f856ffc54e241af18a8",
     "worker_gate68_cb656a86ea8f538c.dll": "1d88b534c1bd0428c7464e581d18122c5ee5e13e107825369b8589b50797d859",
     "layout70_84878b1b6c896315.dll": "655fb9a5026b51d6b0dd4c455fb675c91355971c2f6dd73351187ba51bc6e96a",
     "exhibit_rule462_e6e48c59f7a83ca7.dll": "4cffc29bb94903b3694402e2a06ac72c385a3c32888d900f4dbe2e61bf854f9c",
     "map75460_3de1226f3aab164e.dll": "d23190d2fe207d30d43c0fcf1806da0b22646b6c671eaad558cdc389aeeb7e5b",
     "map_updates462_a902ee21e63e2b6f.dll": "d6325f94a6f7bea7ecfed5905758f8d4797abc2514204c6687b92b743d430869",
-    "modifiers147_4f97e7ec09365dd4.dll": "152a798555f5527a8e4f7196525120d927c2ec78f8b8a3b36550303c52b8bf19",
-    "layout_index147_9fd34e64bde02138.dll": "a9a7a47ac409735a6044751e9229a6f0a741ca8a6850aa928e89caa1029d53e2",
     "ui_numeric147_e7a18e569de041d9.dll": "f1e18c03954da412c8732bf775f6f8f8f217bcbf71052755e93a2b06b05d512b",
-    "population_matrix1481_8964fb73616e2d1d.dll": "17f7efd65ed87c9bfd09b77d679d3cdf7c24ec62fdb51a87f98c200c54aae7a8",
-    "population_prepare1481_83ee39eef7d972cd.dll": "43625146314194a0833de8ad84a57acd53c9cbfe461ba7bcbe53a1782bc05aed",
-    "batch1481_ce0e7a18fe25a8a7.dll": "7d61f727036e7d4ede980eef716da55179f50b26e96e1193570da6ea7fe06130",
     "accumulation1481_94d35eba5736b8f6.dll": "37ab527c43440a5f3e53e985d91702bb5359a65d594164a01ec247818b4a3bd7",
-    "population_schedule1495_fa70a105d6050614.dll": "83440c3d61aac04d984d7c1aec765682e0feb9db2a6de669646880baef73c218",
     "assignment_incremental1495_3f0aa93a057855bc.dll": "631edabe8273ba530c66fe35055dd494688772abb9283cc325b119a7493ebe63",
-    "filelist_collection150_1ab18d4e56043f61.dll": "5bcbef3a21c295c4f3f358afca80d1f3c34d62d2cb516d878e6db978f27e335b",
-    "hangar150_b4ce8dcefa50e726.dll": "483cd3d443dff2a17646487b00a4f99bc7a206f1fbed6aa9f1752cad5cb7a22c",
-    "fleet154_042266f0c3212df7.dll": "2eb65d9bbd7f3819dc47dae5d5654d558fb5878a549caa1330f7a6681ab3f9e7",
-    "projection156_d8a5fff672838d82.dll": "95519dd0fea17bddcac42eb8bb92723e529e82f1b668d2d23df66ace357d8f48",
-    "planning153v159_0860ea0de1118775.dll": "2a2f90b83b5bee0d7391e8ecb8dbc36ac8f00f17670a5caa291501ebbe37ce5e",
-    "route_validationv159_cf1a136bfe7bedb3.dll": "61a1f93b7960732348874464a07ca4f9547c656031b0311c1c5e47ccccc06b06",
-    "ai_reusev159_eb4eea1b3988e4fd.dll": "d43649bb1a8f7a3214a9375d594e54b20483aaddeaf01ff4d96d204d98bacbc6",
-    "community_diplomacy1611_3115b45f6fbba6ab.dll": "49959549b141023e8c76bc988b9e0f07f2e9a59b41cff931ab5f05fb71acf0c5",
-    "station163_369645e36d5fdc73.dll": "1cab6a33e83450b368a671a1f73c105c660fa2adbdc629be7a9aa0aad7ea65d4",
-    "event1631_10e3bf71afa70eeb.dll": "a5d48c89dddd8931b5a876d5276fc22403ad327b00886d9927de8c06921cc63d",
-    "evade164_06c3bbdfb99299cc.dll": "d03d5083c1017e56a590728452e909f722384a984ad7b7d3c03739b7e3719025",
-    "atlas164_f630c324984a828f.dll": "d9a45783e693abfc0edfb76c131c3de2ee4b79bc64a0db9fdca1b6dadfaaac98",
-    "fleet1642_8fdb99841d00a909.dll": "ed3129533e6320e23950652fcea02df36d6ffab033510854b27841556f43b634",
-    "links165_9e60a1279a93c1ba.dll": "c9f1947dec46be7fbeb12c53cff659a5770cf6bad7fce7d19fa09e715c6f5d52",
-    "cooldowns165_09d6d633cf0faa57.dll": "cba50ba3403b50b157c0a9d150dce4150eb3599b859d7e7d090e8d21a183d3f2",
-    "arrival165_934c45096b5f1a93.dll": "349cc8a589f7860174a80c797fa79df1587ae631c68c24642c9479a7848e4946",
-    "deadlines1651_0272c676f9abca02.dll": "376139ec94264850f2782be7cc89d4df4ed7d75251306fbf6e9311c9fe35bef9",
-    "regen1652_51ef84d1577062b4.dll": "7cd78afd7a54d08d44f4af3dfc87d9cf6d6caea5f156d5341d147c89434d1754"
+    "arrival165v168_61c5924272b4922b.dll": "7719459c386e91230eb8ff79224e31539982e43c07a258df158deb8118a42308",
+    "atlas164v168_d1a154bed0d697af.dll": "094954607f02a624667576d9a8e3fef01c26521eb83f316d218c2f26bde5badd",
+    "cooldowns165v168_e566904f98a43ec6.dll": "fbb8024bd984560ad8d588a3a96d655fe1f454ea229c4369740e95a1e292379d",
+    "deadlines1651v168_af31c0a24b4cc195.dll": "fa14f48a58f5c43bc3b164fbf8f5449b817a14d6b39eef901fe757471a88d343",
+    "evade164v168_ba0d3331e615c2b9.dll": "b246e4abd7f2173004d4324d6fcdfae97c63c6dbea0c52f845b043cbad050c58",
+    "event1631v168_4adf86d8b996a4c1.dll": "705ef0ee063fd9b8e505409eda3b52799685ae1c2efee58c69ca6497b6de4344",
+    "fleet154v168_5749fd2a06df75de.dll": "a143ecfec1b02a13b3029c70a9cda5f6c7e9435a93012238c2bf2ab01422c3dd",
+    "fleet1642v168_fc06be06a1f59b76.dll": "c2f93b448207f8e0c879417e8e849776322c430efcc43103d3a7fba9950484d2",
+    "links165v168_ab167548bcb4d737.dll": "0d3867f43bc33c403733e1558790e18d0ca93e45e8243259f39a793ae17a62d2",
+    "projection156v168_06e935977e00f50b.dll": "23fafa8cf963be383cd665e067e7e9e396c8772a7a81faa34eece024343cd1d3",
+    "regen1652v168_18d5f8df717d7d17.dll": "2b26ccb82ce853e723b91291a1132b61e5f7fc68f06c86fc2860d8a856258312",
+    "station163v168_b1ddace0e012ec01.dll": "e37fd5d8de8570f3dcc00adfc690e68407c1d3b49cf819f51f17d1e2943c239b",
+    "combat_snapshot169_fb90b4f75656f43d.dll": "760230b0698e39c16cb348680f5683f6782b279a229d980d42175f2c3af7fa0b",
+    "ui_common169_73db82657457cf75.dll": "450ef283e2a13e7b895354c789f749a337e9b8a2f422b0dda0d523b3cba0f6f5",
+    "population_reuse169_47ca35303f90df66.dll": "b6c6b280d73479475b19b825fadead2b92851ffcb14eeb7b7d71b55ebfb7b1b2",
+    "filelist_collection1711_8936cda5b9346622.dll": "542d4a0de66499f1b7a98631c2f152bef6cbe4018e8e323dc3c3e5469fcf8da9",
+    "hangar_update1711_a7da8f9c783f9311.dll": "7732714c5a6df392b1d775b1505be62870ced7d72de8416adbc3c7672eb43e5a",
+    "expiry172173_209f497db5df9b82.dll": "62de254156eef2ccd5cfe2eb465deea53a00750d19ebbcb661b8afe58504c54c",
+    "planning153174_59fa4b74aa03cfc0.dll": "28045c0d73362ccfdd9e55f2cd6b3e5c1b0d2ca5ac3e987b1bcaeccdcf289b59",
+    "modifiers174_d31cd4f6ed3cbea9.dll": "c82069e00e59e5837002ce6c22c4f2df5c4ba405cae0452ee0597ddf1022b841",
+    "population_schedule180_84cf9338aa0a8b6c.dll": "96400e1876e2ff89797d163c93536e4dbdf06da16075fa85377a9477caa8275a",
+    "relay_network180_94e2beaac8ceb7ea.dll": "bc9de69724bb3b41b0e41536db65392517cd557eb603710c3b45974665d4956f",
+    "fleet_icon_ui180_880ef4ba55be0bfa.dll": "ad6a1eecfa2637c5ed0ae7f053568c840121ec4e1f31d3e5781eebb43cabb920",
+    "shipload172180_92d8779847cee5d3.dll": "05c514b8c036ad151089decfc0d32d182b33f18d21bbc782888d6304ed54d788",
+    "community_diplomacy181_bea50f8a67f427cd.dll": "e9b6dc24c8211a79f83ce1ff039c77f07e8f2dfc667548a5c628cf3da9344778",
+    "batch181_ff81d3866c460db7.dll": "a2fc016b0a732dc3d3da8f1d7e68be2185b394d0432b7f44715deef3da27a64e",
+    "flagscan172181_9c8e79762ee0898d.dll": "7942db55a540c980240d2e7cbfff2a38ff55fea0fcc8f2cf6e66599e51397571",
+    "job_competition_a446e31a77a63a0d.dll": "efcd5f7bdd31f5cc488cb648531715cb74ed3895cb5674ab0732ca2cb1e4c34a",
+    "population_matrix_23854cab96e7baab.dll": "caf61e33bc6c9c5b3526ebb1343343f14fe3c26932ffb1b1f07a7a0400268a55",
+    "ai_reuse181_85327ed2a9001f9e.dll": "3b92845b8097841efdfd6277a64b925f787e0d79cd2744f079ef34e6c261e258",
+    "layout_index182_dc0f52cb444a934a.dll": "35442e729e8a1a18ab1ef85425559b955317cca4a67a14512ee9c893ad1f1274",
+    "route_validation182_0ee1a0336837e5e0.dll": "8169fcbf0d7b12abf9db56b08e299bb0e7405372ebe6e58ed23cc2447b0e472d",
+    "population_prepare_796292a140c9d349.dll": "c2c8335f6d331f3a822feb740355b84064a5cc356e4bfcbd53b6c8621f31250c"
   },
   "adapters": [
     "fleet_empty154",
@@ -64,6 +67,7 @@
     "system_membership",
     "secondary_membership",
     "country_modifiers",
+    "shipload172",
     "modifier_numeric",
     "route_core",
     "job_system_sources",
@@ -109,9 +113,20 @@
     "arrival165",
     "deadlines1651",
     "regen1652",
+    "flagscan172",
+    "expiry172",
+    "month173_economy",
+    "month173_network",
+    "month173_targets",
+    "month173_indices",
+    "month173_effects",
+    "month173_decisions",
+    "month173_country",
+    "month173_ships",
+    "month173_matrix",
     "production160"
   ],
-  "version": "165.3",
+  "version": "183.0",
   "ai_population_schema": 12216,
   "ai_unity_disabled": true,
   "ai_species_rights_fixed": true,
@@ -172,7 +187,7 @@
   "economy138_stats_bytes": 200,
   "flight137_diagnostics": false,
   "compatibility_schema": 1,
-  "compatibility_sha256": "1b7cd89c185e0c6af7bab861c1da51b2a11fd15f1e4872f75c965a3d8477c1a1",
+  "compatibility_sha256": "412b05d84af208df1b0eaac742f2bebcb7472f7ba44c1508738c41a6b1955fdd",
   "annual159": {
     "annual_days": 360,
     "civilian_days": 1800,
@@ -211,10 +226,10 @@
     "monthly_compensation": false,
     "visible_stations": true,
     "default_enabled": true,
-    "lifecycle": "Existing op_epoch, synchronous producer barriers, full country ID and human stamp, process-pinned workers.",
+    "lifecycle": "World epoch, one atomic mode per game year for all channels, complete producer joins and pinned workers.",
     "work": "Single-pass capture with exclusive scratch space at calendar year boundary or load. A busy or undersized area uses private capture and background packing. Replay nonmaterials monthly. No transfer or inventory callback.",
-    "fallback": "Catalog, layout, lifetime or eligibility mismatch retains native path. No supplemental payment or clawback.",
-    "scope": "Default AI, single mod, exact build, disposable campaign only. No activation by default.",
+    "fallback": "Unresolved name or unsupported registry uses the native monthly path for that channel.",
+    "scope": "Single player. Verified AI and named resources. January advances affect balance.",
     "excludes": [
       "CalcUpkeep",
       "UpdateResources",
@@ -222,8 +237,8 @@
       "conversion and recovery",
       "player economy"
     ],
-    "fixture": "a70ea5cf5754a3c71ffef4e7397f37a35bfb47505b3be8cd902f85cd470d10f1",
-    "contract": "5269572afc2dc851593734f21943e821cb934ebbc8f5682dd6a46a608d475d4c",
+    "fixture": "d112c198e55d5dd52c72e9e42add63d9af3c4d2fc389a2165f8c6b2dc15a8318",
+    "contract": "44b6e973bdd91408729740b472242c34d2cc317b4a89d7d59d3312066eb76246",
     "months_per_grant": 12,
     "activation": "mylitleopt_annual161.json",
     "grant_month": 1,
@@ -241,7 +256,8 @@
       "sr_dark_matter",
       "nanites"
     ],
-    "resource_file": "200ce4abfcfaf02509409441bc6116607fb56617c16dd7856ade856c622c6d41"
+    "resource_file": "200ce4abfcfaf02509409441bc6116607fb56617c16dd7856ade856c622c6d41",
+    "registry": "Full names, 5 anchors, IDs and per-world identities"
   },
   "calendar1601": {
     "science_proposal_days": 360,
@@ -262,7 +278,7 @@
     "activation": "mylitleopt_ministers162.json",
     "contract": "999ebf64c8a6ad49ea2b53e4f6f13ee36ac65bced1f56fe7d0afcb5c7ec5ed91",
     "proof": "0dffac416dcde891cb6f4c1e9206e8088d4def0d1a6b24ea4bc55a1c1e8bfc8a",
-    "scope": "Exact build only. All AI controllers on the common weekly path including wartime. Single-mod trial.",
+    "scope": "Exact build only. All AI controllers on the common weekly path including wartime.",
     "lifetime": "One startup change to the timer reset. No retained world, object or save state. The engine owns each deadline.",
     "fallback": "Unselected or rejected keeps native weekly cadence. Failed setup discards the gated process.",
     "order_after": [
@@ -280,9 +296,9 @@
     "phase": 0,
     "default_enabled": true,
     "activation": "mylitleopt_station163.json",
-    "contract": "45ba0d928be9a2521f4241f00a577432e9a31ae79e0048a33f8546cb9c734d12",
+    "contract": "5e43014aac08c0aa752c740fecd7e72ddca4b3622e67329cbad097336f0f373c",
     "proof": "beeef96d06d71ee5dbaf71e85299e09ffea48529a9c6044e7dfb86ab99292567",
-    "scope": "Exact single-mod only. Idle default AI stations, no player, combat or orders in the eligible path.",
+    "scope": "Exact build only. Idle default AI stations, no player, combat or orders in the eligible path.",
     "lifetime": "Current invocation only. No object pointers, caches, saved state or new worker pool.",
     "fallback": "Rejected or disabled retains both 150 sites. Invalid live inputs take native path. Discard failed pre-resume processes.",
     "order_after": [
@@ -298,9 +314,9 @@
     "phase": 0,
     "default_enabled": true,
     "activation": "mylitleopt_event1631.json",
-    "contract": "63c16a5a978440a27cca648cee555b64bc8892b6b054e2c0ec7d96d575418e8d",
+    "contract": "009b66416e960699d5b76c1e4cd3194b8c7c3860e57f8d6797e226c49928ca3f",
     "proof": "026d5626d5d86170478332d26ee2d92e1ba6533d2c485f40da37803d11967e82",
-    "scope": "Exact single-mod only. Open event abort check. One human controller daily, zero monthly on day 1.",
+    "scope": "Exact build only. Open event abort check. One human controller daily, zero monthly on day 1.",
     "lifetime": "Current validated event and country only. No cached objects, results or save changes.",
     "fallback": "Unselected or rejected keeps native checks. Retain validation, invalid-entry removal and effects.",
     "month_days": 30,
@@ -316,9 +332,9 @@
     "phase": 0,
     "default_enabled": true,
     "activation": "mylitleopt_evade164.json",
-    "contract": "e247320aac84fc775ee3c10171433937ca272e28a74762b1364fa68cd78d1912",
+    "contract": "cefa0623b0c94bcab75bac9f55c7fd71896e4df5831258bd78b85376ecd47cd3",
     "proof": "d9ece161e4e0ebc775d5c03eab65c9031bc30589b2687e6bb2bdd208d9553374",
-    "scope": "Exact single-mod only. Daily evasion for mobile AI fleets outside combat, scheduled by full id modulo 30.",
+    "scope": "Exact build only. Daily evasion for mobile AI fleets outside combat, scheduled by full id modulo 30.",
     "lifetime": "Current validated fleet, country and system only. No cached objects, results or save changes.",
     "fallback": "Unselected, player, combat, transit or rejected uses native daily checks. No change to arrival.",
     "month_days": 30,
@@ -332,9 +348,9 @@
     "ticks": 10,
     "default_enabled": true,
     "activation": "mylitleopt_atlas164.json",
-    "contract": "9d1ac5c14d94d2261a3a36cb15185cee3e27ed57c4e6b7c0c516a77908b3d7b8",
+    "contract": "c4d23427ec25fa05dea8ef08789ea3391ac1c4fae67cd127b15995c5232fc78c",
     "proof": "e7542ea8ad0ad1a9bdaf5eb7c90b98d1299c2a28c326b8f8d6f4ffaefeb6021b",
-    "scope": "Exact single-mod with the 163 station option. Verified owner lists for fleet preparation.",
+    "scope": "Exact build with the 163 station option. Verified owner lists for fleet preparation.",
     "lifetime": "Persistent numerical keys only. Revalidate each dispatch. No retained object pointers.",
     "fallback": "Unselected or rejected keeps the station projection. Busy, malformed or unsupported groups use 163.",
     "order_after": [
@@ -352,9 +368,9 @@
     "phase": 0,
     "default_enabled": true,
     "activation": "mylitleopt_access1642.json",
-    "contract": "d51af6e41abda8cc73ba64a610c0e89eeb47ce467a809163a75fce07ba57c014",
+    "contract": "a4dab9cf8f12cc62f654d1feec6d54f9a4fd58d1b1ab23c15b94690376b165d5",
     "proof": "5625fb50c5cc9761ded492f2e6adc6a8078ecfea99e15e260e986d7152f4c604",
-    "scope": "Exact single-mod only. Noncombat AI fleets only.",
+    "scope": "Exact build only. Noncombat AI fleets only.",
     "lifetime": "Current validated IDs, day and world generation.",
     "fallback": "Unselected, player, combat, transit or rejected uses native daily checks. No change to arrival.",
     "days": 30,
@@ -371,9 +387,9 @@
     "phase": 0,
     "default_enabled": true,
     "activation": "mylitleopt_orders1642.json",
-    "contract": "aec4c03bb41e003d449e46bcc963bd94ade3e24089541559faa9d094e309f99d",
+    "contract": "5486953021b3337ba2ccbfbb060b4320e300758c011fe5943c988d0e7b57d74b",
     "proof": "5625fb50c5cc9761ded492f2e6adc6a8078ecfea99e15e260e986d7152f4c604",
-    "scope": "Exact single-mod only. Noncombat AI fleets only.",
+    "scope": "Exact build only. Noncombat AI fleets only.",
     "lifetime": "No retained state.",
     "fallback": "Unselected, player, combat, transit or rejected uses native daily checks. No change to arrival.",
     "days": 7,
@@ -389,7 +405,7 @@
     "phase": 0,
     "default_enabled": true,
     "activation": "mylitleopt_links165.json",
-    "contract": "78052672165496f45c1c7e7f44b735b243df9750f980d2ce368c71632bca32ee",
+    "contract": "e45512eb785dafba6d3fbce291774e42dfba29340bbcec7c0008fd0dad735df6",
     "proof": "adf100012412e0fae4eff6c122704290dab1eeca56906227ae6cdd43ddd15af5",
     "scope": "AI country link checks in main ship pass",
     "lifetime": "Current validated IDs, day and world generation.",
@@ -413,7 +429,7 @@
     "phase": 0,
     "default_enabled": true,
     "activation": "mylitleopt_cooldowns165.json",
-    "contract": "d6bd92abf8ae11f7ded16f5ce4c68ffcf4b6e4934b385ec93968b1e38aec72dc",
+    "contract": "91faeccaba1d9be6c4cc547bae6d68b1748d1260c872b9ee6f5d3013c763283f",
     "proof": "adf100012412e0fae4eff6c122704290dab1eeca56906227ae6cdd43ddd15af5",
     "scope": "Both ship cooldown flags, exact dates",
     "lifetime": "No retained state.",
@@ -435,7 +451,7 @@
     "phase": 0,
     "default_enabled": true,
     "activation": "mylitleopt_arrival165.json",
-    "contract": "ad284db7f0a6befbf2ba1e3e1ce89efc4fc0971228484d5c92c7af174563692c",
+    "contract": "b561235937c8c5aed9108b0657607f4ee969a28dda4c2db5dd358e3480654548",
     "proof": "adf100012412e0fae4eff6c122704290dab1eeca56906227ae6cdd43ddd15af5",
     "scope": "Confirmed AI planet arrivals outside combat",
     "lifetime": "No retained state.",
@@ -457,7 +473,7 @@
     "phase": 0,
     "default_enabled": true,
     "activation": "mylitleopt_deadlines1651.json",
-    "contract": "ed6205c5745a2c08924c03a1e4bec9c6e5680b0329db65ad288100a94b0abd6e",
+    "contract": "f4067a9d799658b788d8b2526796b906f2cdf618a07c77acec189a00e2074522",
     "proof": "aa6c32ade3db12abcf927bb64e6aade627489157a6938fb98339e3d87cee6e84",
     "scope": "Weekly all-AI proposal and vote queues",
     "lifetime": "No retained data.",
@@ -483,7 +499,7 @@
     "phase": 0,
     "default_enabled": true,
     "activation": "mylitleopt_regen1652.json",
-    "contract": "a6674650572b8c7a9aa59b949304d255a68671bd6ee6cb51c1a7fe2821eef168",
+    "contract": "477e48e14d015fe72ecb964930c1692bddd68310065c27ed4463bdefbdf6d70f",
     "proof": "b9d05fcfc73daa4b3734fed0747101b2dc2883336a93aa679801e6c1524bb9fb",
     "scope": "Undamaged ships out of combat, regeneration rates only",
     "lifetime": "Full IDs, owner, control, uninterrupted days and world epoch.",
@@ -586,8 +602,4274 @@
     "never_enable": [
       "ai_mining151"
     ],
-    "single_mod": true,
+    "single_mod": false,
     "physical_stations": true
   },
-  "build": "e70ee57b67fe3373913da12f28e0bd6dfd994db873bb31b6bb727f4950f65bbc"
+  "playset166": {
+    "single_player": true,
+    "allow_other_mods": true,
+    "settings": "mylitleopt_playset.json",
+    "resources": "12 materials by exact registry name. Other resources retain their monthly multiplier.",
+    "physical_stations": true
+  },
+  "settings167": {
+    "controls": 143,
+    "live_controls": 23,
+    "order": [
+      "ai_orders153",
+      "ai_decisions153",
+      "fleet_empty154",
+      "job_projection156",
+      "production160",
+      "science1601",
+      "designation1601",
+      "ministers162",
+      "station163",
+      "event1631",
+      "evade164",
+      "atlas164",
+      "access1642",
+      "orders1642",
+      "links165",
+      "cooldowns165",
+      "arrival165",
+      "deadlines1651",
+      "regen1652"
+    ],
+    "extras": [
+      "economy138",
+      "input135",
+      "vision136"
+    ],
+    "catalog": {
+      "groups": [
+        {
+          "key": "ai",
+          "ru": "Империи ИИ",
+          "en": "AI empires",
+          "ids": [
+            0,
+            8,
+            1,
+            2,
+            7,
+            41,
+            42,
+            43,
+            45,
+            46,
+            48,
+            50,
+            51,
+            55,
+            56
+          ]
+        },
+        {
+          "key": "experimental",
+          "ru": "Экспериментальные",
+          "en": "Experimental",
+          "ids": [
+            155,
+            5,
+            11,
+            20,
+            32,
+            36,
+            41,
+            42,
+            43,
+            50,
+            51,
+            53,
+            57,
+            58,
+            59,
+            60,
+            62,
+            63,
+            66,
+            67,
+            68,
+            71,
+            75,
+            79,
+            80
+          ]
+        },
+        {
+          "key": "pop",
+          "ru": "Население",
+          "en": "Population",
+          "ids": [
+            4,
+            20,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ]
+        },
+        {
+          "key": "eco",
+          "ru": "Экономика",
+          "en": "Economy",
+          "ids": [
+            155,
+            5,
+            36,
+            37,
+            38,
+            39,
+            40,
+            47,
+            49,
+            62,
+            83,
+            86,
+            87,
+            115,
+            116
+          ]
+        },
+        {
+          "key": "fleet",
+          "ru": "Флоты и бой",
+          "en": "Fleets and combat",
+          "ids": [
+            11,
+            13,
+            14,
+            17,
+            3,
+            15,
+            16,
+            19,
+            52,
+            53,
+            54,
+            57,
+            58,
+            59,
+            60,
+            61,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            110,
+            111,
+            118,
+            119
+          ]
+        },
+        {
+          "key": "dip",
+          "ru": "Дипломатия",
+          "en": "Diplomacy",
+          "ids": [
+            71,
+            6,
+            18,
+            70,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            84,
+            85
+          ]
+        },
+        {
+          "key": "gal",
+          "ru": "Галактика",
+          "en": "Galaxy",
+          "ids": [
+            9,
+            12,
+            10,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            113,
+            114,
+            140,
+            141
+          ]
+        },
+        {
+          "key": "ui",
+          "ru": "Карта и интерфейс",
+          "en": "Map and UI",
+          "ids": [
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            117
+          ]
+        },
+        {
+          "key": "sys",
+          "ru": "Движок и запуск",
+          "en": "Engine and startup",
+          "ids": [
+            112,
+            120,
+            121,
+            128,
+            129,
+            130
+          ]
+        },
+        {
+          "key": "mods",
+          "ru": "Совместимость",
+          "en": "Compatibility",
+          "ids": [
+            122,
+            123,
+            124,
+            125,
+            126,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139
+          ]
+        },
+        {
+          "key": "borrowed",
+          "ru": "Заимствованные идеи",
+          "en": "Borrowed ideas",
+          "ids": [
+            142,
+            143,
+            144,
+            145
+          ]
+        },
+        {
+          "key": "month173",
+          "ru": "Фоновые расчёты",
+          "en": "Background work",
+          "ids": [
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152,
+            153,
+            154
+          ]
+        }
+      ],
+      "slots": {
+        "stock": 8,
+        "uiod": 14
+      },
+      "owner": [
+        "settings167",
+        "ai_orders153",
+        "ai_decisions153",
+        "fleet_empty154",
+        "job_projection156",
+        "production160",
+        "science1601",
+        "designation1601",
+        "ministers162",
+        "station163",
+        "event1631",
+        "evade164",
+        "atlas164",
+        "access1642",
+        "orders1642",
+        "links165",
+        "cooldowns165",
+        "arrival165",
+        "deadlines1651",
+        "regen1652",
+        "population_schedule",
+        "scripts_population",
+        "scripts_population",
+        "scripts_population",
+        "scripts_population",
+        "population_schedule",
+        "population_quarter",
+        "population_reuse",
+        "population_core",
+        "population_core",
+        "assignment_incremental",
+        "job_system_sources",
+        "machine_automod",
+        "scripts_assimilation",
+        "content_defines",
+        "content_defines",
+        "community_diplomacy",
+        "community_diplomacy",
+        "community_diplomacy",
+        "community_diplomacy",
+        "ai_reuse",
+        "ai_reuse",
+        "scripts_civilian",
+        "ai_reuse",
+        "content_expansion",
+        "content_habitats",
+        "content_defines",
+        "content_defines",
+        "country_calendar",
+        "country_modifiers",
+        "community_diplomacy",
+        "community_diplomacy",
+        "route_core",
+        "route_core",
+        "route_core",
+        "ai_reuse",
+        "ai_reuse",
+        "scripts_fleets",
+        "scripts_fleets",
+        "community_diplomacy",
+        "biogenesis_growth",
+        "community_diplomacy",
+        "community_diplomacy",
+        "content_defines",
+        "content_defines",
+        "combat_core",
+        "combat_core",
+        "combat_core",
+        "combat_core",
+        "population_schedule",
+        "_core",
+        "community_diplomacy",
+        "community_diplomacy",
+        "community_diplomacy",
+        "community_diplomacy",
+        "content_defines",
+        "community_diplomacy",
+        "community_diplomacy",
+        "community_diplomacy",
+        "community_diplomacy",
+        "scripts_ideologies",
+        "community_diplomacy",
+        "community_diplomacy",
+        "community_diplomacy",
+        "community_diplomacy",
+        "community_diplomacy",
+        "community_diplomacy",
+        "community_diplomacy",
+        "ui_common",
+        "ui_common",
+        "ui_common",
+        "ui_common",
+        "ui_tree",
+        "ui_layout",
+        "fleet_icon_ui",
+        "map_visibility",
+        "map_updates",
+        "archive_ui",
+        "exhibit_rule",
+        "vivarium_ui",
+        "content_vivarium",
+        "psionic_ui",
+        "content_particles",
+        "sector_bfs",
+        "relay_network",
+        "relay_budget",
+        "fauna_schedule",
+        "scripts_fauna",
+        "aura_schedule",
+        "storm_schedule",
+        "access_cache",
+        "discarded_ship_list",
+        "combined_and",
+        "system_membership",
+        "secondary_membership",
+        "modifier_numeric",
+        "modifier_numeric",
+        "modifier_numeric",
+        "modifier_numeric",
+        "modifier_numeric",
+        "worker_wait",
+        "_core",
+        "_core",
+        "_core",
+        "_core",
+        "_core",
+        "_core",
+        "_core",
+        "filelist_collection",
+        "startup_index143",
+        "interface_lazy_icons",
+        "_core",
+        "_marker",
+        "content_descriptor",
+        "temporary_acot142",
+        "legacy_technology150",
+        "legacy_sbtg150",
+        "legacy_bpvr150",
+        "legacy_bts150",
+        "legacy_text150",
+        "mining_return151",
+        "ai_mining151",
+        "flagscan172",
+        "expiry172",
+        "shipload172",
+        "scripts172",
+        "month173_economy",
+        "month173_network",
+        "month173_targets",
+        "month173_indices",
+        "month173_effects",
+        "month173_decisions",
+        "month173_country",
+        "month173_ships",
+        "month173_matrix",
+        "ai_deficit175"
+      ],
+      "impact": [
+        -1,
+        2,
+        2,
+        0,
+        0,
+        3,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        0,
+        2,
+        2,
+        1,
+        0,
+        2,
+        1,
+        1,
+        3,
+        3,
+        2,
+        3,
+        2,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        3,
+        1,
+        0,
+        3,
+        1,
+        1,
+        2,
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        2,
+        0,
+        3,
+        3,
+        3,
+        2,
+        1,
+        3,
+        1,
+        0,
+        2,
+        3,
+        2,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        0,
+        3,
+        1,
+        3,
+        0,
+        0,
+        3
+      ],
+      "kind": [
+        "switch",
+        "switch",
+        "switch",
+        "switch",
+        "switch",
+        "switch",
+        "switch",
+        "switch",
+        "switch",
+        "switch",
+        "switch",
+        "switch",
+        "switch",
+        "switch",
+        "switch",
+        "switch",
+        "switch",
+        "switch",
+        "switch",
+        "switch",
+        "startup",
+        "pair",
+        "pair",
+        "recovery",
+        "recovery",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "switch",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "service",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "pair",
+        "startup",
+        "switch",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "switch",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "service",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "service",
+        "startup",
+        "startup",
+        "startup",
+        "service",
+        "service",
+        "service",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "recovery",
+        "locked",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup",
+        "startup"
+      ],
+      "bits": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        20,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        22,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        21,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "startup": [
+        20,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        70,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        122,
+        123,
+        124,
+        125,
+        126,
+        128,
+        129,
+        130,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155
+      ],
+      "pairs": {
+        "21": 20,
+        "22": 20,
+        "69": 20
+      },
+      "parents": {
+        "12": 9,
+        "37": 36,
+        "38": 36,
+        "39": 36,
+        "146": 36,
+        "147": 104,
+        "148": 55,
+        "149": 116,
+        "150": 143,
+        "151": 2,
+        "152": 49,
+        "153": 144,
+        "154": 28
+      },
+      "profiles": {
+        "light": {
+          "mask": 25,
+          "off": [
+            20,
+            25,
+            26,
+            32,
+            33,
+            34,
+            35,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            66,
+            67,
+            68,
+            70,
+            72,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            89,
+            90,
+            99,
+            100,
+            102,
+            106,
+            107,
+            108,
+            109,
+            118,
+            122,
+            123,
+            124,
+            125,
+            126,
+            130,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            144,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152,
+            153,
+            154,
+            155
+          ],
+          "excluded": [
+            20,
+            21,
+            22,
+            25,
+            26,
+            32,
+            33,
+            34,
+            35,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            66,
+            67,
+            68,
+            69,
+            70,
+            72,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            89,
+            90,
+            99,
+            100,
+            102,
+            106,
+            107,
+            108,
+            109,
+            118,
+            122,
+            123,
+            124,
+            125,
+            126,
+            130,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            144,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152,
+            153,
+            154,
+            155
+          ]
+        },
+        "standard": {
+          "mask": 3143647,
+          "off": [
+            32,
+            41,
+            42,
+            43,
+            50,
+            51,
+            53,
+            57,
+            58,
+            59,
+            60,
+            62,
+            63,
+            66,
+            67,
+            68,
+            75,
+            79,
+            80,
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152,
+            153,
+            154
+          ],
+          "excluded": [
+            32,
+            41,
+            42,
+            43,
+            50,
+            51,
+            53,
+            57,
+            58,
+            59,
+            60,
+            62,
+            63,
+            66,
+            67,
+            68,
+            75,
+            79,
+            80,
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152,
+            153,
+            154
+          ]
+        },
+        "hard": {
+          "mask": 8388607,
+          "off": [],
+          "excluded": []
+        }
+      },
+      "nav": [
+        {
+          "key": "ai",
+          "ru": "Империи ИИ",
+          "en": "AI empires",
+          "ids": [
+            8,
+            1,
+            2,
+            7,
+            41,
+            42,
+            43,
+            45,
+            46,
+            48,
+            50,
+            51,
+            55,
+            56
+          ]
+        },
+        {
+          "key": "experimental",
+          "ru": "Экспериментальные",
+          "en": "Experimental",
+          "ids": [
+            155,
+            71,
+            "population",
+            "refit",
+            "battle",
+            "stations",
+            5,
+            11,
+            32,
+            "economic",
+            41,
+            42,
+            43,
+            50,
+            51,
+            53,
+            63,
+            75,
+            79
+          ]
+        },
+        {
+          "key": "pop",
+          "ru": "Население",
+          "en": "Population",
+          "ids": [
+            "population",
+            4,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ]
+        },
+        {
+          "key": "eco",
+          "ru": "Экономика",
+          "en": "Economy",
+          "ids": [
+            155,
+            "economic",
+            "math",
+            5,
+            87
+          ]
+        },
+        {
+          "key": "fleet",
+          "ru": "Флоты и бой",
+          "en": "Fleets and combat",
+          "ids": [
+            "refit",
+            "battle",
+            "maintenance",
+            11,
+            13,
+            14,
+            17,
+            15,
+            16,
+            19,
+            52,
+            53,
+            54,
+            61,
+            63,
+            64,
+            65
+          ]
+        },
+        {
+          "key": "dip",
+          "ru": "Дипломатия",
+          "en": "Diplomacy",
+          "ids": [
+            6,
+            18,
+            70,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        },
+        {
+          "key": "gal",
+          "ru": "Галактика",
+          "en": "Galaxy",
+          "ids": [
+            9,
+            12,
+            10,
+            103,
+            113,
+            114
+          ]
+        },
+        {
+          "key": "ui",
+          "ru": "Карта и интерфейс",
+          "en": "Map and UI",
+          "ids": [
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            102,
+            117
+          ]
+        },
+        {
+          "key": "sys",
+          "ru": "Движок и запуск",
+          "en": "Engine and startup",
+          "ids": [
+            112,
+            120,
+            121,
+            128,
+            129,
+            130
+          ]
+        },
+        {
+          "key": "mods",
+          "ru": "Моды",
+          "en": "Mods",
+          "ids": [
+            0,
+            "addons"
+          ]
+        },
+        {
+          "key": "dlc",
+          "ru": "DLC и механики",
+          "en": "DLC and mechanics",
+          "ids": [
+            80,
+            81,
+            101,
+            108,
+            109,
+            97,
+            98,
+            99,
+            100,
+            106,
+            107,
+            60,
+            104,
+            105,
+            82,
+            83,
+            84,
+            85,
+            86,
+            9
+          ]
+        },
+        {
+          "key": "personal",
+          "ru": "Мои профили",
+          "en": "My presets",
+          "ids": [
+            "slot0",
+            "slot1",
+            "slot2"
+          ]
+        },
+        {
+          "key": "borrowed",
+          "ru": "Заимствованные идеи",
+          "en": "Borrowed ideas",
+          "ids": [
+            142,
+            143,
+            144,
+            145
+          ]
+        },
+        {
+          "key": "month173",
+          "ru": "Фоновые расчёты",
+          "en": "Background work",
+          "ids": [
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152,
+            153,
+            154
+          ]
+        }
+      ],
+      "bundles": {
+        "population": {
+          "ids": [
+            20,
+            21,
+            22,
+            23,
+            24,
+            69,
+            80
+          ],
+          "ru": [
+            "Объединение населения ИИ",
+            "Учитывает численность, состав и миграцию. Доход зависит от застройки. При передаче колонии игроку восстанавливает группы и их свойства.",
+            "В «Составе» отдельно настраивается основание идеологий с Willpower. В Стандарте оно выключено. Восстановление старых партий остаётся."
+          ],
+          "en": [
+            "AI population aggregation",
+            "Tracks totals, annual growth, migration and income per colony. Restores groups when ownership passes to you.",
+            "Open Details to configure Willpower ideology founding separately. Standard leaves it off. Old saves retain recovery support."
+          ],
+          "children": [
+            20,
+            80
+          ],
+          "switches": [
+            20,
+            80
+          ],
+          "page": 14
+        },
+        "economic": {
+          "ids": [
+            36,
+            37,
+            38,
+            39,
+            40,
+            47,
+            49,
+            62
+          ],
+          "ru": [
+            "Кеш экономики и расходов",
+            "Повторно использует оценки цен, производства, содержания и бонусов. Объединяет расчёт расходов на флот.",
+            "Изменения могут учитываться позже, в том числе в расходах игрока. В «Составе» каждую часть можно настроить отдельно."
+          ],
+          "en": [
+            "Economy and upkeep cache",
+            "Reuses cost, production, upkeep and bonus estimates. Batches fleet expense calculations.",
+            "Updates may be delayed, including your fleet upkeep. Use Details to choose individual optimizations."
+          ],
+          "children": [
+            36,
+            37,
+            38,
+            39,
+            40,
+            47,
+            49,
+            62
+          ],
+          "switches": [
+            36,
+            37,
+            38,
+            39,
+            40,
+            47,
+            49,
+            62
+          ],
+          "page": 15
+        },
+        "math": {
+          "ids": [
+            115,
+            116,
+            3
+          ],
+          "ru": [
+            "Оптимизация расчётов и кеширование",
+            "Несколько арифметических операций с бонусами выполняются за один проход.",
+            "Ускоряется также поиск бонусов, пропускаются пустые записи флотов. Итоги расчётов, даты и состав флотов сохраняются."
+          ],
+          "en": [
+            "Calculation and lookup optimizations",
+            "Finds, adds and scales bonuses efficiently and avoids inserting empty fleet records.",
+            "Reads current values. Results, schedules and fleet composition stay the same."
+          ],
+          "children": [
+            115,
+            116,
+            3
+          ],
+          "switches": [
+            115,
+            116,
+            3
+          ],
+          "page": 16
+        },
+        "refit": {
+          "ids": [
+            57,
+            58,
+            59,
+            60
+          ],
+          "ru": [
+            "Укрупнение и обновление флотов",
+            "ИИ собирает флоты вместе и заменяет мелкие корабли крупными, если есть технология и проект. Во время войны реорганизация приостанавливается.",
+            "Меняются силы и потери ИИ. Смена возраста биокораблей затрагивает и игрока. Её можно выключить отдельно."
+          ],
+          "en": [
+            "Fleet consolidation and refits",
+            "AI reorganizes and refits ships using unlocked technology and eligible designs outside wartime.",
+            "AI strength and losses may change. Biological ship ageing also affects you and can be disabled separately."
+          ],
+          "children": [
+            57,
+            58,
+            59,
+            60
+          ],
+          "switches": [
+            57,
+            58,
+            59,
+            60
+          ],
+          "page": 17
+        },
+        "battle": {
+          "ids": [
+            66,
+            67,
+            68
+          ],
+          "ru": [
+            "Быстрые бои ИИ vs ИИ",
+            "Сразу определяет исход подходящих боёв между ИИ в космосе, у баз и на планетах.",
+            "Результат и потери могут отличаться. На вмешательство остаётся меньше времени. Бои с игроком идут как обычно."
+          ],
+          "en": [
+            "Quick AI vs AI battles",
+            "Resolves eligible AI battles between fleets, against stations and on planets immediately.",
+            "Results and losses may change. There is less time to intervene. Player battles use normal rules."
+          ],
+          "children": [
+            66,
+            67,
+            68
+          ],
+          "switches": [
+            66,
+            67,
+            68
+          ],
+          "page": 18
+        },
+        "maintenance": {
+          "ids": [
+            110,
+            111,
+            118,
+            119
+          ],
+          "ru": [
+            "Проверки флотов и обслуживание",
+            "Повторно использует ответы о доступе, пропускает лишние списки и проверку ремонта целых кораблей. Объединяет обходы кораблей и ангаров.",
+            "Снабжение может поступать раз в месяц. Вне боя часть проверок проходит раз в пять дней. Права прохода сохраняются."
+          ],
+          "en": [
+            "Fleet checks and maintenance",
+            "Reuses access checks, skips unused lists and repair checks on intact ships, and batches ship and hangar work.",
+            "Supplies may arrive monthly. Some checks run every five days outside combat. Access rights remain unchanged."
+          ],
+          "children": [
+            110,
+            111,
+            118,
+            119
+          ],
+          "switches": [
+            110,
+            111,
+            118,
+            119
+          ],
+          "page": 19
+        },
+        "stations": {
+          "ids": [
+            140,
+            141
+          ],
+          "ru": [
+            "Удаление и возврат добывающих станций",
+            "Удаление сейчас не поддерживается. Новые партии сохраняют физические станции на карте.",
+            "В старых партиях мод по-прежнему умеет вернуть ранее преобразованные станции. Эту защиту отключить нельзя."
+          ],
+          "en": [
+            "Mining station removal and recovery",
+            "Removal is currently unsupported. Physical stations remain on the map.",
+            "Recovery support for stations converted in older saves stays enabled."
+          ],
+          "children": [],
+          "switches": []
+        },
+        "addons": {
+          "ids": [
+            122,
+            123,
+            124,
+            125,
+            126,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139
+          ],
+          "ru": [
+            "Исправления и ускорения для модов",
+            "Применяет точечные исправления в совместимых версиях сторонних модов. Исходные файлы модов остаются без изменений.",
+            "Запускаются только подходящие исправления. Список модов и условий есть на GitHub."
+          ],
+          "en": [
+            "Mod fixes and optimizations",
+            "Applies targeted changes to supported releases of other mods. Original mod files remain intact.",
+            "Only matching fixes run. See the compatibility list on GitHub."
+          ],
+          "children": [
+            122,
+            123,
+            124,
+            125,
+            126,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139
+          ],
+          "switches": [
+            122,
+            123,
+            124,
+            125,
+            126,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139
+          ],
+          "page": 20
+        },
+        "slot0": {
+          "ids": [],
+          "ru": [
+            "Мой профиль 1",
+            "«Записать» сохраняет текущий выбор в эту ячейку, включая ещё не применённые правки. «Заменить» обновляет её.",
+            "«Загрузить» переносит выбор в окно настроек. Сверьте его и нажмите «Применить». Профили хранятся отдельно от файлов мода."
+          ],
+          "en": [
+            "My preset 1",
+            "Save stores your current selection, including unapplied edits. Replace overwrites this slot.",
+            "Load previews the preset. Review it and select Apply. Presets are kept outside the mod folder."
+          ],
+          "children": [],
+          "switches": []
+        },
+        "slot1": {
+          "ids": [],
+          "ru": [
+            "Мой профиль 2",
+            "«Записать» сохраняет текущий выбор в эту ячейку, включая ещё не применённые правки. «Заменить» обновляет её.",
+            "«Загрузить» переносит выбор в окно настроек. Сверьте его и нажмите «Применить». Профили хранятся отдельно от файлов мода."
+          ],
+          "en": [
+            "My preset 2",
+            "Save stores your current selection, including unapplied edits. Replace overwrites this slot.",
+            "Load previews the preset. Review it and select Apply. Presets are kept outside the mod folder."
+          ],
+          "children": [],
+          "switches": []
+        },
+        "slot2": {
+          "ids": [],
+          "ru": [
+            "Мой профиль 3",
+            "«Записать» сохраняет текущий выбор в эту ячейку, включая ещё не применённые правки. «Заменить» обновляет её.",
+            "«Загрузить» переносит выбор в окно настроек. Сверьте его и нажмите «Применить». Профили хранятся отдельно от файлов мода."
+          ],
+          "en": [
+            "My preset 3",
+            "Save stores your current selection, including unapplied edits. Replace overwrites this slot.",
+            "Load previews the preset. Review it and select Apply. Presets are kept outside the mod folder."
+          ],
+          "children": [],
+          "switches": []
+        }
+      },
+      "sheets": [
+        {
+          "key": "ai",
+          "ru": "Империи ИИ",
+          "en": "AI empires",
+          "ids": [
+            8,
+            1,
+            2,
+            7,
+            41,
+            42,
+            43,
+            45,
+            46,
+            48,
+            50,
+            51,
+            55,
+            56
+          ]
+        },
+        {
+          "key": "experimental",
+          "ru": "Экспериментальные",
+          "en": "Experimental",
+          "ids": [
+            155,
+            71,
+            "population",
+            "refit",
+            "battle",
+            "stations",
+            5,
+            11,
+            32,
+            "economic",
+            41,
+            42,
+            43,
+            50,
+            51,
+            53,
+            63,
+            75,
+            79
+          ]
+        },
+        {
+          "key": "pop",
+          "ru": "Население",
+          "en": "Population",
+          "ids": [
+            "population",
+            4,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ]
+        },
+        {
+          "key": "eco",
+          "ru": "Экономика",
+          "en": "Economy",
+          "ids": [
+            155,
+            "economic",
+            "math",
+            5,
+            87
+          ]
+        },
+        {
+          "key": "fleet",
+          "ru": "Флоты и бой",
+          "en": "Fleets and combat",
+          "ids": [
+            "refit",
+            "battle",
+            "maintenance",
+            11,
+            13,
+            14,
+            17,
+            15,
+            16,
+            19,
+            52,
+            53,
+            54,
+            61,
+            63,
+            64,
+            65
+          ]
+        },
+        {
+          "key": "dip",
+          "ru": "Дипломатия",
+          "en": "Diplomacy",
+          "ids": [
+            6,
+            18,
+            70,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        },
+        {
+          "key": "gal",
+          "ru": "Галактика",
+          "en": "Galaxy",
+          "ids": [
+            9,
+            12,
+            10,
+            103,
+            113,
+            114
+          ]
+        },
+        {
+          "key": "ui",
+          "ru": "Карта и интерфейс",
+          "en": "Map and UI",
+          "ids": [
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            102,
+            117
+          ]
+        },
+        {
+          "key": "sys",
+          "ru": "Движок и запуск",
+          "en": "Engine and startup",
+          "ids": [
+            112,
+            120,
+            121,
+            128,
+            129,
+            130
+          ]
+        },
+        {
+          "key": "mods",
+          "ru": "Моды",
+          "en": "Mods",
+          "ids": [
+            0,
+            "addons"
+          ]
+        },
+        {
+          "key": "dlc",
+          "ru": "DLC и механики",
+          "en": "DLC and mechanics",
+          "ids": [
+            80,
+            81,
+            101,
+            108,
+            109,
+            97,
+            98,
+            99,
+            100,
+            106,
+            107,
+            60,
+            104,
+            105,
+            82,
+            83,
+            84,
+            85,
+            86,
+            9
+          ]
+        },
+        {
+          "key": "personal",
+          "ru": "Мои профили",
+          "en": "My presets",
+          "ids": [
+            "slot0",
+            "slot1",
+            "slot2"
+          ]
+        },
+        {
+          "key": "borrowed",
+          "ru": "Заимствованные идеи",
+          "en": "Borrowed ideas",
+          "ids": [
+            142,
+            143,
+            144,
+            145
+          ]
+        },
+        {
+          "key": "month173",
+          "ru": "Фоновые расчёты",
+          "en": "Background work",
+          "ids": [
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152,
+            153,
+            154
+          ]
+        },
+        {
+          "key": "population",
+          "ru": "Объединение населения ИИ",
+          "en": "AI population aggregation",
+          "ids": [
+            20,
+            80
+          ]
+        },
+        {
+          "key": "economic",
+          "ru": "Кеш экономики и расходов",
+          "en": "Economy and upkeep cache",
+          "ids": [
+            36,
+            37,
+            38,
+            39,
+            40,
+            47,
+            49,
+            62
+          ]
+        },
+        {
+          "key": "math",
+          "ru": "Оптимизация расчётов и кеширование",
+          "en": "Calculation and lookup optimizations",
+          "ids": [
+            115,
+            116,
+            3
+          ]
+        },
+        {
+          "key": "refit",
+          "ru": "Укрупнение и обновление флотов",
+          "en": "Fleet consolidation and refits",
+          "ids": [
+            57,
+            58,
+            59,
+            60
+          ]
+        },
+        {
+          "key": "battle",
+          "ru": "Быстрые бои ИИ vs ИИ",
+          "en": "Quick AI vs AI battles",
+          "ids": [
+            66,
+            67,
+            68
+          ]
+        },
+        {
+          "key": "maintenance",
+          "ru": "Проверки флотов и обслуживание",
+          "en": "Fleet checks and maintenance",
+          "ids": [
+            110,
+            111,
+            118,
+            119
+          ]
+        },
+        {
+          "key": "addons",
+          "ru": "Исправления и ускорения для модов",
+          "en": "Mod fixes and optimizations",
+          "ids": [
+            122,
+            123,
+            124,
+            125,
+            126,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139
+          ]
+        }
+      ]
+    },
+    "gates": {
+      "arrival165": {
+        "name": "arrival165v168_61c5924272b4922b.dll",
+        "exports": {
+          "mlo168_bind": 4112,
+          "mlo168_publish": 4176,
+          "mlo168_status": 4304,
+          "mlo168_word": 4096
+        },
+        "annual": false
+      },
+      "atlas164": {
+        "name": "atlas164v168_d1a154bed0d697af.dll",
+        "exports": {
+          "mlo168_bind": 4112,
+          "mlo168_publish": 4176,
+          "mlo168_status": 4304,
+          "mlo168_word": 4096
+        },
+        "annual": false
+      },
+      "production160": {
+        "name": "community_diplomacy181_bea50f8a67f427cd.dll",
+        "exports": {
+          "mlo168_bind": 4224,
+          "mlo168_publish": 4288,
+          "mlo168_status": 4416,
+          "mlo168_word": 4208,
+          "mlo168_year": 116288
+        },
+        "annual": true
+      },
+      "science1601": {
+        "name": "community_diplomacy181_bea50f8a67f427cd.dll",
+        "exports": {
+          "mlo168_bind": 4224,
+          "mlo168_publish": 4288,
+          "mlo168_status": 4416,
+          "mlo168_word": 4208,
+          "mlo168_year": 116288
+        },
+        "annual": true
+      },
+      "designation1601": {
+        "name": "community_diplomacy181_bea50f8a67f427cd.dll",
+        "exports": {
+          "mlo168_bind": 4224,
+          "mlo168_publish": 4288,
+          "mlo168_status": 4416,
+          "mlo168_word": 4208,
+          "mlo168_year": 116288
+        },
+        "annual": true
+      },
+      "cooldowns165": {
+        "name": "cooldowns165v168_e566904f98a43ec6.dll",
+        "exports": {
+          "mlo168_bind": 4112,
+          "mlo168_publish": 4176,
+          "mlo168_status": 4304,
+          "mlo168_word": 4096
+        },
+        "annual": false
+      },
+      "deadlines1651": {
+        "name": "deadlines1651v168_af31c0a24b4cc195.dll",
+        "exports": {
+          "mlo168_bind": 4112,
+          "mlo168_publish": 4176,
+          "mlo168_status": 4304,
+          "mlo168_word": 4096
+        },
+        "annual": false
+      },
+      "evade164": {
+        "name": "evade164v168_ba0d3331e615c2b9.dll",
+        "exports": {
+          "mlo168_bind": 4112,
+          "mlo168_publish": 4176,
+          "mlo168_status": 4304,
+          "mlo168_word": 4096
+        },
+        "annual": false
+      },
+      "event1631": {
+        "name": "event1631v168_4adf86d8b996a4c1.dll",
+        "exports": {
+          "mlo168_bind": 4112,
+          "mlo168_publish": 4176,
+          "mlo168_status": 4304,
+          "mlo168_word": 4096
+        },
+        "annual": false
+      },
+      "fleet_empty154": {
+        "name": "fleet154v168_5749fd2a06df75de.dll",
+        "exports": {
+          "mlo168_bind": 4112,
+          "mlo168_publish": 4176,
+          "mlo168_status": 4304,
+          "mlo168_word": 4096
+        },
+        "annual": false
+      },
+      "access1642": {
+        "name": "fleet1642v168_fc06be06a1f59b76.dll",
+        "exports": {
+          "mlo168_bind": 4112,
+          "mlo168_publish": 4176,
+          "mlo168_status": 4304,
+          "mlo168_word": 4096
+        },
+        "annual": false
+      },
+      "orders1642": {
+        "name": "fleet1642v168_fc06be06a1f59b76.dll",
+        "exports": {
+          "mlo168_bind": 4112,
+          "mlo168_publish": 4176,
+          "mlo168_status": 4304,
+          "mlo168_word": 4096
+        },
+        "annual": false
+      },
+      "links165": {
+        "name": "links165v168_ab167548bcb4d737.dll",
+        "exports": {
+          "mlo168_bind": 4112,
+          "mlo168_publish": 4176,
+          "mlo168_status": 4304,
+          "mlo168_word": 4096
+        },
+        "annual": false
+      },
+      "ai_orders153": {
+        "name": "planning153174_59fa4b74aa03cfc0.dll",
+        "exports": {
+          "mlo168_bind": 4224,
+          "mlo168_publish": 4288,
+          "mlo168_status": 4416,
+          "mlo168_word": 4208
+        },
+        "annual": false
+      },
+      "ai_decisions153": {
+        "name": "planning153174_59fa4b74aa03cfc0.dll",
+        "exports": {
+          "mlo168_bind": 4224,
+          "mlo168_publish": 4288,
+          "mlo168_status": 4416,
+          "mlo168_word": 4208
+        },
+        "annual": false
+      },
+      "job_projection156": {
+        "name": "projection156v168_06e935977e00f50b.dll",
+        "exports": {
+          "mlo168_bind": 4112,
+          "mlo168_publish": 4176,
+          "mlo168_status": 4304,
+          "mlo168_word": 4096
+        },
+        "annual": false
+      },
+      "regen1652": {
+        "name": "regen1652v168_18d5f8df717d7d17.dll",
+        "exports": {
+          "mlo168_bind": 4112,
+          "mlo168_publish": 4176,
+          "mlo168_status": 4304,
+          "mlo168_word": 4096
+        },
+        "annual": false
+      },
+      "station163": {
+        "name": "station163v168_b1ddace0e012ec01.dll",
+        "exports": {
+          "mlo168_bind": 4112,
+          "mlo168_publish": 4176,
+          "mlo168_status": 4304,
+          "mlo168_word": 4096
+        },
+        "annual": false
+      }
+    },
+    "ru": [
+      [
+        "Оптимизации в сборке модов",
+        "Разрешает 19 дополнительных ускорений при игре со сторонними модами.",
+        "Только в одиночной игре. При отключении выбор сохраняется. Исправления совместимости работают отдельно.",
+        0
+      ],
+      [
+        "Заказы верфей ИИ",
+        "ИИ выбирает, какие корабли заказать, раз в 360 дней.",
+        "ИИ получает задержку решений и действий.",
+        2
+      ],
+      [
+        "Решения на планетах ИИ",
+        "Распределяет пересмотр планетарных решений ИИ по году.",
+        "ИИ получает задержку решений и действий.",
+        2
+      ],
+      [
+        "Пустые записи флотов",
+        "Пропускает вставку пустой строки, если флот ещё не записан в таблицу.",
+        "Состав флота и его приказы сохраняются.",
+        1
+      ],
+      [
+        "Бонусы рабочих мест",
+        "Считает нужные бонусы за один проход по простым таблицам.",
+        "Практически ничего не меняется.",
+        2
+      ],
+      [
+        "Годовой аванс ИИ",
+        "Считает доход ИИ по 12 материалам сразу за год. Смена режима в январе.",
+        "Излишки могут пропасть на складе, а к концу года возможен дефицит.",
+        3
+      ],
+      [
+        "Научные соглашения ИИ",
+        "Повторно оценивает предложение между двумя ИИ через 360 дней.",
+        "ИИ получает задержку решений и действий. Ваши предложения обрабатываются как обычно.",
+        1
+      ],
+      [
+        "Специализация колоний ИИ",
+        "Откладывает повторный выбор специализации колонии ИИ до пяти лет.",
+        "ИИ получает задержку решений и действий.",
+        1
+      ],
+      [
+        "Планирование министров ИИ",
+        "После следующего обхода ИИ проверяет общие задачи раз в 180 дней вместо 7.",
+        "ИИ получает задержку решений и действий.",
+        2
+      ],
+      [
+        "Поиск целей станциями ИИ",
+        "Вне боя свободные станции ИИ ищут цель раз в сутки вместо десяти раз. Работает и в базовой игре.",
+        "ИИ может открыть огонь на девять тактов позже. Станции остаются на карте.",
+        2
+      ],
+      [
+        "Отмена открытых событий",
+        "Проверяет условия отмены раз в день у игрока и раз в месяц у ИИ.",
+        "Окно события может закрыться с задержкой. Варианты ответа не меняются.",
+        2
+      ],
+      [
+        "Уклонение флотов ИИ",
+        "Вне боя ИИ пересматривает уклонение раз в 30 дней вместо ежедневной проверки.",
+        "ИИ получает задержку решений и действий. Флот может не успеть уклониться от угрозы.",
+        2
+      ],
+      [
+        "Индекс систем",
+        "Флоты одной системы используют общий список владельцев. Нужен поиск целей станциями.",
+        "Состав систем и правила боя сохраняются.",
+        2
+      ],
+      [
+        "Доступ флотов ИИ",
+        "В одной системе ИИ проверяет право прохода раз в 30 дней. При смене системы — сразу.",
+        "ИИ получает задержку решений и действий.",
+        2
+      ],
+      [
+        "Текущие приказы ИИ",
+        "Вне боя проверяет действующий приказ раз в неделю. Движение идёт каждый день.",
+        "ИИ получает задержку решений и действий. Скорость полёта остаётся прежней.",
+        2
+      ],
+      [
+        "Лидеры и десант",
+        "Проверяет назначения лидеров и перевозимые армии ИИ при общем обходе кораблей.",
+        "Сохраняются командиры и состав десанта. Проверка проходит в другой момент дня.",
+        1
+      ],
+      [
+        "Готовность способностей",
+        "Проверяет два срока по датам, без повторного пересчёта календаря.",
+        "Обе способности корабля доступны в те же дни.",
+        1
+      ],
+      [
+        "Прибытие к планетам",
+        "Раз в неделю проверяет автоматическое действие флота ИИ у планеты.",
+        "ИИ может начать действие у планеты на шесть дней позже. Срок прибытия не меняется.",
+        1
+      ],
+      [
+        "Предложения и голоса ИИ",
+        "Проверяет очереди только между ИИ раз в неделю. Очереди с игроком — ежедневно.",
+        "ИИ может ответить другому ИИ на шесть дней позже. Ваши предложения проверяются каждый день.",
+        1
+      ],
+      [
+        "Регенерация целых кораблей",
+        "Вне боя обновляет скорость ремонта целых кораблей раз в 30 дней у игрока и 360 у ИИ.",
+        "Бонус может отобразиться позже. При уроне сразу возвращается обычный расчёт.",
+        2
+      ],
+      [
+        "Преобразование населения ИИ",
+        "У ИИ вместо отдельных групп учитываются численность, состав, годовой прирост и миграция. При передаче колонии игроку группы восстанавливаются.",
+        "Когда колония переходит к вам, мод восстанавливает группы и их свойства по сохранённым данным. Основание идеологий с Willpower настраивается отдельно.",
+        4
+      ],
+      [
+        "Годовой прирост и миграция",
+        "При начислении прироста учитывает миграцию по договорам. Переселение и похищение меняют состав по факту.",
+        "Доход колонии считается по районам и зданиям без расчёта работы каждого жителя. По договору часть прироста может получить вид партнёра.",
+        3
+      ],
+      [
+        "Миграция и перемещение населения",
+        "Учитывает долю миграции при годовом росте. Реальные перемещения правят состав по факту.",
+        "При подходящем договоре часть прироста получает вид партнёра. Перенос жителей влияет на шаблон.",
+        1
+      ],
+      [
+        "Возврат колонии игроку",
+        "Восстанавливает по сохранённому составу реальные группы и их связи.",
+        "Нельзя отключать поддержку, пока есть преобразованные сохранения.",
+        0
+      ],
+      [
+        "Кибернизация и массовый перенос",
+        "Оборачивает известные события, сверяет изменения численности.",
+        "Защищает состав при превращении видов и переносе смешанных групп.",
+        0
+      ],
+      [
+        "Пакетная демография",
+        "Объединяет периодические этапы роста, убыли, сборки и миграции обычных групп.",
+        "Изменения могут идти скачками и у игрока.",
+        2
+      ],
+      [
+        "Периодические проверки групп",
+        "Повторно использует пригодные результаты для сходных состояний группы, обрабатывает ключи вместе.",
+        "Некоторые веса и оценки обновляются позже.",
+        2
+      ],
+      [
+        "Экономика групп и вакансий",
+        "Переиспользует числовые таблицы, проверенные рецепты и промежуточные суммы.",
+        "При нестандартных условиях включается полный расчёт.",
+        2
+      ],
+      [
+        "Подготовка рабочих мест",
+        "Кэширует индексы текущего диапазона, сокращает очистку и повторную сортировку.",
+        "Подбор работников остаётся частью игры.",
+        2
+      ],
+      [
+        "Конкуренция за должности",
+        "Считает матрицу кандидатов компактными рядами, отбрасывает неподходящие пары.",
+        "Сохраняется порядок применения результатов.",
+        2
+      ],
+      [
+        "Вид и владелец группы",
+        "При проверке населения находит вид и владельца по текущим идентификаторам группы.",
+        "Назначение на работу и сроки смены признаков не затрагиваются.",
+        2
+      ],
+      [
+        "Источники бонусов профессий",
+        "Отсеивает источники без применимых модификаторов.",
+        "Действующие бонусы сохраняются.",
+        1
+      ],
+      [
+        "Автоматическая смена признаков",
+        "Пересматривает признаки для профессий раз в 10 лет и применяет весь результат сразу.",
+        "Затрагивает машины и подходящие биологические виды, включая ваши. Ежемесячный лимит пропускается.",
+        1
+      ],
+      [
+        "Сценарии ассимиляции",
+        "Синхронизирует задействованные события и проверки с календарём обработки.",
+        "Изменения групп могут происходить пакетами.",
+        1
+      ],
+      [
+        "Укрупнение групп населения",
+        "Повышает порог слияния мелких групп.",
+        "Тонкая структура населения может сглаживаться и у игрока.",
+        2
+      ],
+      [
+        "Изменение этик",
+        "Реже инициирует периодическое изменение этик.",
+        "Этики населения реагируют медленнее.",
+        1
+      ],
+      [
+        "Кеш оценок экономики",
+        "Потоки игры готовят оценки независимо. Для записи кеш сравнивает заполненные ячейки. Идея распределения работы вдохновлена Stellaris-Perf-Accelerator.",
+        "ИИ может учесть временный бонус с задержкой. При отключении оценки пересчитываются.",
+        3
+      ],
+      [
+        "Оценка стоимости",
+        "Отдельная таблица стоимости для повторных запросов.",
+        "Цена в оценке ИИ может запаздывать. Реальная операция отдельно.",
+        2
+      ],
+      [
+        "Оценка производства",
+        "Хранит востребованные значения по фактическим запросам, с компактным вариантом для нулей.",
+        "Может медленнее учесть новую производственную технологию.",
+        2
+      ],
+      [
+        "Оценка содержания",
+        "Повторно использует оценки расходов. Четыре места в каждой группе коротких записей помогают сохранить востребованные расчёты.",
+        "ИИ может запоздать с реакцией на рост расходов.",
+        2
+      ],
+      [
+        "Числовые оценки ресурсов",
+        "Повторно использует численные оценки и уплотняет нулевые значения.",
+        "Выбор ИИ опирается на снимок данных.",
+        2
+      ],
+      [
+        "Единство ИИ",
+        "Отсекает источники, затраты и решения, связанные с единством у подходящего ИИ.",
+        "ИИ не развивается обычным путём традиций, бонусов возвышения и возвышения планет. Игрок сохраняет систему.",
+        2
+      ],
+      [
+        "Колонизация ИИ",
+        "Оплачивает и завершает принятую колонизацию без обычного рейса колониста.",
+        "Для такой колонизации ИИ не использует корабль. Строить колониальные корабли он по-прежнему может.",
+        2
+      ],
+      [
+        "Орбитальное строительство ИИ",
+        "Завершает допустимые добывающие и научные станции без поездки строителя.",
+        "ИИ автоматически строит подходящие добывающие и научные станции без корабля-строителя. Станции остаются на карте.",
+        2
+      ],
+      [
+        "Проверка хабитатов ИИ",
+        "Проверяет, есть ли хабитат в границах ИИ, центральный комплекс или начатое восстановление руин.",
+        "Это условие для ограничения строительства. Само по себе оно не запрещает постройку.",
+        1
+      ],
+      [
+        "Лимит хабитатов ИИ",
+        "ИИ не начинает следующий комплекс, если уже имеет хабитат, комплекс или восстанавливает его.",
+        "Лимит касается и восстановления руин. Существующие объекты сохраняются. Игрок строит как обычно.",
+        2
+      ],
+      [
+        "Пригодность колоний ИИ",
+        "Повышает минимальную пригодность при выборе колонии с 35% до 60%.",
+        "ИИ пропускает больше малопригодных миров.",
+        2
+      ],
+      [
+        "Условные модификаторы",
+        "Увеличивает паузу между повторными проверками условий.",
+        "Эффекты условий могут вступать в силу позже.",
+        2
+      ],
+      [
+        "Политики и указы",
+        "Календарь заменяет повторяющийся обход, сроки окончания контролируются отдельно.",
+        "Часть обновлений отображается по месячному циклу.",
+        1
+      ],
+      [
+        "Модификаторы страны",
+        "Повторно использует пригодные части расчёта бонусов по условиям.",
+        "Снижает стоимость повторной оценки империи.",
+        2
+      ],
+      [
+        "Пересмотр прав видов у ИИ",
+        "ИИ пропускает регулярный пересмотр прав отдельных видов.",
+        "Текущие права могут оставаться прежними дольше. Мод не задаёт всем видам одинаковое гражданство и не меняет ваш выбор.",
+        1
+      ],
+      [
+        "Развитие лидеров ИИ",
+        "Пропускается обычное повышение уровня и выбор черт. Для бонусов советников используется базовый уровень 3.",
+        "Назначенный советник меньше зависит от личного опыта. Ваши лидеры развиваются по обычным правилам.",
+        2
+      ],
+      [
+        "Проверка маршрута",
+        "Переиспользует проверки доступа по рёбрам, очищает только занятые данные пути.",
+        "Сохраняются штатные ограничения прохода.",
+        2
+      ],
+      [
+        "Игнорирование опасности маршрута",
+        "Исключает две оценки угрозы при построении пути.",
+        "И ваш флот, и ИИ могут пойти через угрозу. Проверяйте путь вручную.",
+        2
+      ],
+      [
+        "Расписание внутрисистемного движения",
+        "Заранее подготавливает участки движения ИИ. Смена скорости, бой и зона прибытия возвращают исходный метод.",
+        "Движение остаётся пошаговым. Сложные участки решает игра.",
+        2
+      ],
+      [
+        "Выбор военных целей",
+        "Повторно использует расстояния для тех же целей. Вместимость растёт до 32 списков. Поиск путей в True Multi-Threading Stellaris вдохновил эту доработку.",
+        "Повторные оценки выполняются быстрее. Дополнительного ожидания перед приказом нет.",
+        2
+      ],
+      [
+        "План кампании ИИ",
+        "Сдерживает повторное стратегическое перепланирование.",
+        "ИИ получает задержку решений и действий.",
+        2
+      ],
+      [
+        "Сбор флотов ИИ",
+        "Собирает разрозненные флоты ИИ вместе. Для замены кораблей крупными нужны отдельная настройка, технология и проект.",
+        "Силы ИИ могут собраться в одном месте, оставив другие системы без прикрытия.",
+        3
+      ],
+      [
+        "Замена мелких кораблей крупными",
+        "Заменяет часть мелких кораблей ИИ более крупными, только если открыты подходящий класс и проект.",
+        "Меняется состав флота и характер потерь. Новых технологий это не открывает. Флот игрока не заменяется.",
+        3
+      ],
+      [
+        "Перевооружение ИИ",
+        "Обновляет оставшиеся подходящие корабли по открытым технологиям без обычной очереди верфи.",
+        "Флот ИИ может сразу получить новые модули. В войну этот цикл пропускается.",
+        2
+      ],
+      [
+        "Возраст биокораблей · BioGenesis",
+        "Убирает обычный ежемесячный рост. У ИИ при невозможности укрупнения доступен переход стадии.",
+        "Даже молодой биокорабль игрока может вырасти в ближайший общий срок.",
+        2
+      ],
+      [
+        "Автоматические проекты кораблей",
+        "Сохраняет допуск компонентов и откладывает лишнее автоматическое перепроектирование.",
+        "ИИ получает задержку решений и действий. Ручной конструктор работает как обычно.",
+        2
+      ],
+      [
+        "Содержание флотов",
+        "Строит общий снимок расходов, повторяет результат при начислении.",
+        "Новое строительство и потери могут изменить счёт позже, в том числе у игрока.",
+        2
+      ],
+      [
+        "Вместимость флота",
+        "Снижает базовый множитель лимита, косвенно сдерживая число кораблей.",
+        "Содержать сверхлимитный флот дороже и для игрока.",
+        2
+      ],
+      [
+        "Поиск целей автоматизации",
+        "Увеличивает паузу перед следующим поиском цели.",
+        "Автоматизированный флот может начать следующее задание с задержкой.",
+        1
+      ],
+      [
+        "Снимок боя",
+        "Переиспользует характеристики и сводки участников на подходящих стадиях.",
+        "Меньше повторных запросов характеристик.",
+        2
+      ],
+      [
+        "Флот против флота",
+        "В подходящем столкновении двух флотов ИИ исход боя определяется мгновенно.",
+        "Могут измениться потери, отступления и время на вмешательство. Бои с игроком проходят как обычно.",
+        3
+      ],
+      [
+        "Флот ИИ против базы ИИ",
+        "Распространяет сводный расчёт на подходящие оборонительные объекты.",
+        "Система может перейти под контроль другого ИИ быстрее.",
+        2
+      ],
+      [
+        "Наземные бои ИИ",
+        "Сводит фронт, здоровье, мораль, ширину и модификаторы в общий результат.",
+        "Планеты ИИ могут переходить из рук в руки быстрее. Сражения игрока отдельно.",
+        2
+      ],
+      [
+        "Похищение и входящие жители",
+        "Проводит поступление при бомбардировке, переселении и покупке через общий обработчик состава.",
+        "Поступивший вид должен сохраниться в шаблоне получателя.",
+        1
+      ],
+      [
+        "Фокус на положительных отношениях",
+        "Готовит проверку стандартной карточки фокуса общим месячным событием.",
+        "Проверка может сработать позже как у ИИ, так и у игрока.",
+        1
+      ],
+      [
+        "Полная видимость для ИИ",
+        "Обходит обычную подготовку части сенсорных данных ИИ.",
+        "Противник знает больше о карте и открытых флотах. Для маскировки игрока сохраняется штатное обнаружение.",
+        3
+      ],
+      [
+        "Известность систем",
+        "Передаёт изменения через два буфера, пересобирает таблицу при необходимости.",
+        "ИИ может узнать об изменениях в системе и отреагировать на них с задержкой.",
+        2
+      ],
+      [
+        "Списки видимых объектов",
+        "Пакетно обрабатывает пригодные списки, использует уже собранные сведения.",
+        "Игрок сохраняет видимость в рамках своих сенсоров.",
+        2
+      ],
+      [
+        "Дипломатический вес",
+        "Ограничивает частоту тяжёлой части оценки.",
+        "Вес может обновляться с задержкой.",
+        1
+      ],
+      [
+        "Вес военной мощи",
+        "Уменьшает коэффициент вклада флота в дипломатический вес.",
+        "Голоса меньше зависят от силы флота.",
+        0
+      ],
+      [
+        "Мнение об империях",
+        "Хранит оценки пар стран и сбрасывает по смене контекста.",
+        "ИИ может заметить изменение отношений и отреагировать с задержкой.",
+        2
+      ],
+      [
+        "Поводы для войны",
+        "Разносит по времени расчёт и применение для пар стран.",
+        "ИИ может узнать о новом поводе для войны с задержкой.",
+        2
+      ],
+      [
+        "Разведданные и шпионаж",
+        "Снижает частоту расчёта скоростей и части сводок.",
+        "Разведка не сразу отражает новые бонусы.",
+        1
+      ],
+      [
+        "Фракции и требования",
+        "Хранит одобрение и поддержку, ограничивает тяжёлые проверки ИИ.",
+        "ИИ получает задержку решений и действий. У игрока часть сводок обновляется реже.",
+        2
+      ],
+      [
+        "Основание идеологии ИИ",
+        "Через 10 лет каждая подходящая империя ИИ получает одну попытку с шансом 30% основать идеологию.",
+        "Нужны Willpower и включённые идеологии. Уровень определяет игра. Можно оставить выключенным при объединении населения.",
+        0
+      ],
+      [
+        "Идеологии и последователи · Willpower",
+        "Кеширует сведения об охвате и составе последователей. Прирост силы рассчитывает Stellaris.",
+        "Число последователей может обновляться скачками. Действуют правила уровней и бонусы вашей сборки.",
+        2
+      ],
+      [
+        "Федерации · Federations",
+        "Группирует оценки планов, веса и этик.",
+        "ИИ медленнее пересматривает решения по федерации.",
+        1
+      ],
+      [
+        "MegaCorp",
+        "Сокращает повторный анализ покупки, продажи и криминальных возможностей.",
+        "Корпорация может позже отреагировать на новый рынок.",
+        1
+      ],
+      [
+        "Кочевники · Nomads",
+        "Разносит оценку миссий, отказов и бонусов.",
+        "Медленнее меняются планы кочевников.",
+        1
+      ],
+      [
+        "Galactic Paragons",
+        "Снижает повторную оценку повестки, легитимности, доходов и расходов лидеров.",
+        "Часть сводок может устаревать.",
+        1
+      ],
+      [
+        "Utopia и мегасооружения",
+        "Переиспользует режимы и рецепты, обновляет планы строительства и улучшения реже.",
+        "ИИ может запоздать с решением об улучшении.",
+        1
+      ],
+      [
+        "Типы мегасооружений",
+        "Ускоряет проверку типа для повторяющихся объектов.",
+        "Правила строительства остаются отдельными.",
+        1
+      ],
+      [
+        "Ввод на максимальной скорости",
+        "При отсутствии ввода ограничивает пассивный обход 30 Гц. Нажатия, фокус и движение возвращают полную обработку.",
+        "Возможна небольшая задержка пассивной подсказки. Игра продолжает принимать события.",
+        2
+      ],
+      [
+        "Значки на максимальной скорости",
+        "Скрывает массовую отрисовку части маркеров и подписей.",
+        "На максимуме карта беднее. Пауза и активное взаимодействие возвращают подробности.",
+        2
+      ],
+      [
+        "Частота визуального обновления",
+        "Разрежает повторную подготовку изображения в подходящем режиме.",
+        "Часть анимации может обновляться реже.",
+        2
+      ],
+      [
+        "Отрисовка и попадание курсора",
+        "Ускоряет проверку отсечения, видимости и области элемента.",
+        "Выбор элемента и клики сохраняются.",
+        1
+      ],
+      [
+        "Дерево интерфейса",
+        "Готовит порядок обхода в запасном буфере, умеет восстановить разреженный порядок.",
+        "При изменении дерева используется проверенный обход.",
+        2
+      ],
+      [
+        "Разметка окон",
+        "Ускоряет расчёт положения и размеров в поддержанных ветвях.",
+        "Правила раскладки сохраняются.",
+        1
+      ],
+      [
+        "Принадлежность значка флоту",
+        "Ускоряет проверку вхождения в списки.",
+        "Выбор и принадлежность остаются прежними.",
+        1
+      ],
+      [
+        "Видимость значков карты",
+        "Быстрее отбрасывает невидимые элементы до тяжёлой работы.",
+        "Не меняет разведданные.",
+        1
+      ],
+      [
+        "Ресурсы и исследованность карты",
+        "Повторно использует проверки доступности и сведений о системе.",
+        "Меньше повторной работы при обновлении карты.",
+        2
+      ],
+      [
+        "Окно архива · Grand Archive",
+        "Ускоряет подсчёт и отбор экспонатов.",
+        "Сводки строятся с меньшими затратами.",
+        1
+      ],
+      [
+        "Разрешение для экспоната · Grand Archive",
+        "Берёт подтверждённый положительный результат простого правила повторно.",
+        "Подробное объяснение подсказки проходит штатную проверку.",
+        1
+      ],
+      [
+        "Обновления вивария · Grand Archive",
+        "Пропускает лишнее обслуживание скрытого интерфейса.",
+        "Отдельные элементы не обновляются в фоне.",
+        1
+      ],
+      [
+        "Содержимое панели вивария · Grand Archive",
+        "Убирает часть элементов из подготавливаемого интерфейса.",
+        "Меняется вид соответствующего окна.",
+        1
+      ],
+      [
+        "Псионические значки · Shadows of the Shroud",
+        "Ускоряет подготовку имён графических элементов.",
+        "Внешний вид сохраняется.",
+        1
+      ],
+      [
+        "Следы частиц",
+        "Упрощает шейдер следа до одной выборки текстуры.",
+        "Возможна разница внешнего вида. Эффект относится прежде всего к видеокарте.",
+        1
+      ],
+      [
+        "Границы секторов",
+        "Строит уровни достижимости обходом в ширину.",
+        "Сохраняет логику связности систем.",
+        1
+      ],
+      [
+        "Сеть гиперретрансляторов · Overlord",
+        "Собирает связи с центром за общий проход.",
+        "Сохраняет правила подключения.",
+        2
+      ],
+      [
+        "Условия гиперретрансляторов · Overlord",
+        "Переиспользует пригодную оценку доступности.",
+        "Эффект в основном в крупных сетях.",
+        1
+      ],
+      [
+        "Космическая фауна · Grand Archive",
+        "Переносит часть роста и возрастных проверок на календарь.",
+        "Возраст и размножение могут меняться скачком.",
+        1
+      ],
+      [
+        "События пустотных червей · Grand Archive",
+        "Объединяет проверки Grand Archive общим событием.",
+        "Отдельные действия фауны привязаны к общему сроку.",
+        1
+      ],
+      [
+        "Ауры · Shadows of the Shroud",
+        "Объединяет несколько обновлений ауры и учитывает длительность эффекта. Для этого ускорения требуется дополнение Shadows of the Shroud.",
+        "Бонус или штраф от ауры может измениться скачком.",
+        2
+      ],
+      [
+        "Космические бури · Cosmic Storms",
+        "Планирует тяжёлую часть маршрута редко, ежедневно обновляет координаты.",
+        "Буря сохраняет движение, но реже пересматривает путь.",
+        2
+      ],
+      [
+        "Повторные запросы доступа",
+        "Сохраняет одинаковый ответ в ограниченном контексте проверки.",
+        "Автоматического права прохода не даёт.",
+        2
+      ],
+      [
+        "Невостребованный список кораблей",
+        "Пропускает построение списка, который вызывающая ветвь не использует.",
+        "Сами корабли сохраняются.",
+        1
+      ],
+      [
+        "Простые логические условия",
+        "Ускоряет пустую комбинацию и единственную проверку.",
+        "Сложные условия проходят обычный путь.",
+        1
+      ],
+      [
+        "Поиск в списках систем",
+        "Сравнивает несколько идентификаторов за инструкцию.",
+        "Ответ о принадлежности сохраняется.",
+        1
+      ],
+      [
+        "Дополнительные списки объектов",
+        "Ускоряет поиск с проверкой принадлежности и владельца.",
+        "При неподдержанном формате работает обычный поиск.",
+        1
+      ],
+      [
+        "Поиск бонусов в таблицах",
+        "Запоминает, где лежит нужный бонус. При повторном запросе проверяет позицию и читает актуальное значение.",
+        "Если таблица изменилась, поиск выполняется заново. Размер бонуса не замораживается.",
+        2
+      ],
+      [
+        "Сложение и умножение бонусов",
+        "Сначала округляет каждое слагаемое. Повторные прибавки к одному бонусу записывает вместе. Идея группировки из Better Performance & Utilities.",
+        "Например, при подсчёте бонусов к добыче итог и округление сохраняются. Неподходящие данные обрабатывает сама игра.",
+        2
+      ],
+      [
+        "Атрибуты и числовые поля интерфейса",
+        "Повторно использует схему размещения значений.",
+        "Меняется стоимость чтения характеристик.",
+        1
+      ],
+      [
+        "Корабли и ангары",
+        "Объединяет обходы флотов, обновляет снабжение помесячно и разрежает проверку боя вне сражений.",
+        "Вне боя отдельные проверки выполняются раз в пять дней. Снабжение может поступать порциями.",
+        2
+      ],
+      [
+        "Проверка необходимости ремонта",
+        "Сокращает работу для объектов без повреждений.",
+        "Повреждённые корабли сохраняют штатную обработку.",
+        1
+      ],
+      [
+        "Ожидание рабочих потоков",
+        "Использует индивидуальные сигналы пробуждения для ожидающих рабочих.",
+        "Правила симуляции не меняются.",
+        2
+      ],
+      [
+        "Приоритет Windows",
+        "При согласии запрашивает высокий класс процесса, главный поток 15 и рабочие 13.",
+        "Может помочь, когда за процессор конкурируют несколько программ. Фактический выигрыш зависит от нагрузки.",
+        3
+      ],
+      [
+        "Планирование крупных проектов",
+        "Сокращает месячные вызовы нескольких событий EHOF и сбережений у совместимой версии мода.",
+        "У ИИ решения могут отставать. Игрок сохраняет ежемесячный пересмотр лимита.",
+        1
+      ],
+      [
+        "Списки и очистка проектов",
+        "Объединяет проходы по составу и проверкам AMB, сокращает повторный поиск при очистке EHOF.",
+        "В затронутой операции может меняться последовательность случайных чисел.",
+        1
+      ],
+      [
+        "Разметка панели проектов",
+        "Согласует размеры и расположение элементов совместимой панели.",
+        "Отдельные элементы меняют размер и положение.",
+        0
+      ],
+      [
+        "Темы и панель ресурсов",
+        "Восполняет отсутствующие графические обозначения, исправляет полоску плеера и списки ресурсов.",
+        "Устраняет конфликты оформления и обрезанные элементы.",
+        0
+      ],
+      [
+        "Старые определения этик",
+        "Временно корректирует устаревшие определения и этики у проверенной версии.",
+        "Зависит от установленных модов и их версий.",
+        0
+      ],
+      [
+        "Зависимости сторонних оптимизаций",
+        "Проверяет наличие обязательного фреймворка в известном сочетании.",
+        "Показывает причину конфликта до открытия партии.",
+        0
+      ],
+      [
+        "Поиск файлов",
+        "Сокращает копирование имён при перечислении файлов.",
+        "Возможное ускорение загрузки.",
+        0
+      ],
+      [
+        "Индекс запуска",
+        "Повторно использует данные о проверенных исходных файлах для подготовки совместимости.",
+        "Меньше повторной работы при запуске.",
+        0
+      ],
+      [
+        "Отложенная загрузка иконок",
+        "Оставляет часть загрузки до первого запроса.",
+        "При первом открытии возможна задержка. Условие одного мода остаётся отдельно от 19 функций.",
+        0
+      ],
+      [
+        "Загрузчик и контроль совместимости",
+        "Проверяет версию, зависимости и сроки жизни данных до запуска.",
+        "Неисправная ветвь отключается с зависимостями. При утрате восстановления нужна отдельная проверка партии.",
+        0
+      ],
+      [
+        "Отметка приоритета",
+        "Показывает статус мода и подтверждённое повышение приоритета.",
+        "Звёздочка при подтверждённом повышении. Частичный режим имеет отдельную пометку.",
+        0
+      ],
+      [
+        "Дескриптор мода",
+        "Направляет игру на подготовленные данные MyLitleOPT.",
+        "После выхода требуется восстановить обычный дескриптор.",
+        0
+      ],
+      [
+        "Определения технологий и событий",
+        "Создаёт временные исправления проверенных несовместимых определений.",
+        "Предотвращает известные ошибки сборки. Исходники чужих модов не правятся.",
+        0
+      ],
+      [
+        "Старые технологии",
+        "Убирает устаревшее поле ai_update_type в проверенных определениях.",
+        "Меньше сообщений об ошибках загрузки.",
+        0
+      ],
+      [
+        "Условия компонентов корабля",
+        "Исправляет контекст проверки компонента корабля.",
+        "Старая проверка проекта не обращается к базе.",
+        0
+      ],
+      [
+        "Отсутствующие зависимости",
+        "Отключает отсутствующих поставщиков определений в известном составе.",
+        "Снижает количество ошибок ссылок.",
+        0
+      ],
+      [
+        "Дополнительные контакты",
+        "Возвращает панель в поддерживаемом оформлении Plentiful Traditions.",
+        "Дополнительные контакты доступны в интерфейсе.",
+        0
+      ],
+      [
+        "Старые строки локализации",
+        "Исправляет подтверждённые ошибки чтения неизменённых строк.",
+        "Меньше повреждённых подписей.",
+        0
+      ],
+      [
+        "Возврат станций",
+        "Оставляет код восстановления станций для старых преобразованных партий.",
+        "Нужен сохранениям с прежней механикой. Отдельный переключатель не предлагается.",
+        0
+      ],
+      [
+        "Удаление добывающих станций",
+        "Эксперимент заблокирован, станции остаются в мире.",
+        "Сохраняются модели, обслуживание и участие в бою.",
+        0
+      ],
+      [
+        "Поиск флагов · stellaris-perf",
+        "При повторной проверке игра сверяет флаг на прежнем месте. Если он сместился, поиск идёт по восемь флагов за шаг. Приём Yidhar.",
+        "Ответ всегда проверяется по текущему списку. Флаги с вычисляемым именем проверяет игра.",
+        0
+      ],
+      [
+        "Сроки флагов · stellaris-perf",
+        "Проверяет сразу четыре срока. Если все флаги постоянные, игра пропускает их ежедневный обход. Приём Yidhar.",
+        "Если хотя бы один срок равен нулю или больше, весь список обрабатывается как обычно.",
+        0
+      ],
+      [
+        "Очередь кораблей · stellaris-perf",
+        "По примеру Yidhar меняет размер задания. Идея весов взята из True Multi-Threading Stellaris. Учитывает размер флота, бой, цели, оружие и ангары.",
+        "Закончив пакет, свободный поток берёт следующий. Количество кораблей и частота их обновления сохраняются.",
+        0
+      ],
+      [
+        "Бонусы · Better Performance & Utilities",
+        "Откладывает пересчёт до конца группы соседних изменений бонусов в проверенных событиях.",
+        "Порядок эффектов сохраняется. Файлы, которые меняют другие моды, пропускаются.",
+        0
+      ],
+      [
+        "Оценки экономики ИИ",
+        "Готовит таблицы стоимости, производства и содержания из последних запросов ИИ. Использует включённые виды оценок.",
+        "Новые цены и эффекты могут отразиться в планах ИИ позже.",
+        0
+      ],
+      [
+        "Сеть ретрансляторов ИИ",
+        "В фоне собирает список систем, связанных со столицей ИИ. Требуется Overlord.",
+        "После стройки или захвата системы ИИ может до конца месяца считать сеть прежней. Право прохода определяет игра.",
+        0
+      ],
+      [
+        "Военные цели ИИ",
+        "До 180 дней ИИ может использовать прежние расстояния до целей, даже если его флот сменил систему.",
+        "ИИ может недооценить путь или упустить новую цель. Приказы и выбор цели остаются за игрой.",
+        0
+      ],
+      [
+        "Индексы бонусов",
+        "Готовит для обеих сторон указатель позиций по видам бонусов. Числа для сложения берутся из текущего расчёта.",
+        "Перестановка строк не направит запись в соседний бонус. Новый набор получает свой указатель.",
+        0
+      ],
+      [
+        "Сроки эффектов ИИ",
+        "Готовит календарь истечения флагов империй и флотов ИИ. Даты игрока обрабатывает игра.",
+        "Продление может потеряться. Новый эффект или связанное с ним событие может задержаться либо не сработать.",
+        0
+      ],
+      [
+        "Условия решений ИИ",
+        "До 180 дней ИИ пропускает повторные проверки уже отложенных решений на планетах.",
+        "Новые условия могут остаться без внимания до назначенной даты. Срок пересмотра не сдвигается.",
+        0
+      ],
+      [
+        "Бонусы империй",
+        "До 90 дней сохраняет прежний результат проверки части бонусов и штрафов у игрока и ИИ.",
+        "Новый эффект может запоздать, а старый продлиться. Это влияет и на вашу экономику.",
+        0
+      ],
+      [
+        "Нагрузка кораблей",
+        "При частых вызовах оценивает нагрузку флотов, оружия и ангаров. Подбирает размер заданий на шесть дней.",
+        "Все корабли по-прежнему обновляются. При резкой смене нагрузки распределение может оказаться неоптимальным.",
+        0
+      ],
+      [
+        "Сортировка рабочих мест",
+        "Пока игра обрабатывает первые группы, фоновые потоки сортируют числовые копии остальных крупных групп.",
+        "Порядок назначения жителей сохраняется. Если результат задержался, игра продолжит расчёт без ожидания.",
+        0
+      ],
+      [
+        "Без дефицитных ситуаций и дефолта ИИ",
+        "У ИИ не начинается цепочка дефицита восьми ресурсов. Текущая ситуация прекращается без выплаты. Доходы и расходы сохраняются.",
+        "ИИ избегает штрафов этой цепочки и банкротства. Уже полученные штрафы не снимаются. Для игрока действуют обычные правила.",
+        0
+      ]
+    ],
+    "en": [
+      [
+        "Optimizations in modded playsets",
+        "Allows 19 extra optimizations when other mods are enabled in single player.",
+        "Turning this off suspends those features in mixed playsets. Your choices are retained. Compatibility fixes are separate.",
+        0
+      ],
+      [
+        "AI shipyard orders",
+        "Review which ships to order once every 360 days.",
+        "AI reinforcements may take longer to reflect losses and new technology.",
+        2
+      ],
+      [
+        "AI planetary decisions",
+        "Spread AI decisions across the year, with one review per 360 days.",
+        "AI planets may react later. You can still issue decisions immediately.",
+        2
+      ],
+      [
+        "Empty fleet records",
+        "Skip adding an empty entry after proving that the key is absent.",
+        "Fleet composition and orders stay the same.",
+        1
+      ],
+      [
+        "Job bonuses",
+        "Read the necessary modifiers in one pass over simple job tables.",
+        "Job counts and assignment rules are unchanged.",
+        2
+      ],
+      [
+        "AI annual advance",
+        "Pay a year of AI production for 12 materials in January. Changes take effect in January.",
+        "Excess resources may be lost at storage caps. Shortages can follow later.",
+        3
+      ],
+      [
+        "AI research agreements",
+        "Review the same proposal between AI empires once every 360 days.",
+        "AI agreements can appear later. Your proposals follow the normal rules.",
+        1
+      ],
+      [
+        "AI colony designations",
+        "Wait up to five years before reviewing an AI colony's designation again.",
+        "AI colonies may keep an outdated focus after rebuilding.",
+        1
+      ],
+      [
+        "AI minister planning",
+        "After the next review, revisit common tasks every 180 active days instead of 7.",
+        "AI plans can change later. Existing deadlines stay in place.",
+        2
+      ],
+      [
+        "AI station targeting",
+        "Idle AI stations look for targets once per day instead of ten times. Works in the base game too.",
+        "Combat may start up to nine ticks later. All stations stay on the map.",
+        2
+      ],
+      [
+        "Open event cancellation",
+        "Check cancellation once a day for players and once a month for AI.",
+        "An event window can close later. Choices stay the same.",
+        2
+      ],
+      [
+        "AI fleet evasion",
+        "Review evasion every 30 days outside combat instead of every day.",
+        "AI fleets may retreat later or fly into ambushes.",
+        2
+      ],
+      [
+        "System index",
+        "Share an owner list for fleets in the same system. Requires AI station targeting.",
+        "System contents and combat rules stay the same.",
+        2
+      ],
+      [
+        "AI system access",
+        "Recheck access every 30 days, or immediately after a system change.",
+        "An AI fleet may stay longer after borders close.",
+        2
+      ],
+      [
+        "Active AI orders",
+        "Review active orders weekly outside combat. Movement still runs every day.",
+        "An AI fleet can move to its next action up to six days later.",
+        2
+      ],
+      [
+        "Leaders and troops",
+        "Validate AI assignments and embarked armies during the regular ship pass.",
+        "Commanders and troops remain assigned. The check runs later in the day.",
+        1
+      ],
+      [
+        "Ability cooldowns",
+        "Use dates directly to check two cooldowns.",
+        "Both abilities are ready on the same days.",
+        1
+      ],
+      [
+        "Planet arrivals",
+        "Review AI automatic actions at a planet once a week.",
+        "The fleet arrives on time but may act up to six days later.",
+        1
+      ],
+      [
+        "AI proposals and votes",
+        "Review AI-only queues weekly and queues involving players daily.",
+        "Replies between AI empires can take up to six extra days.",
+        1
+      ],
+      [
+        "Undamaged ships",
+        "Refresh repair rates for intact ships every 30 days for players and 360 for AI.",
+        "Bonuses may show up later. Damage triggers normal recalculation.",
+        2
+      ],
+      [
+        "AI population conversion",
+        "Tracks AI population totals, composition, annual growth and migration. Restores groups when a colony passes to you.",
+        "When a colony passes to you, groups and attributes are restored from saved data. Willpower ideology founding has its own switch.",
+        4
+      ],
+      [
+        "Annual growth and migration",
+        "Annual growth includes treaty migration. Resettlement and abductions change the actual composition.",
+        "Income uses districts and buildings without simulating each individual job. Treaty partners may contribute to growth.",
+        3
+      ],
+      [
+        "Migration and resettlement",
+        "Accounts for partner species through population growth where treaties allow.",
+        "The mix of species can change without ordinary transfers.",
+        1
+      ],
+      [
+        "Returning a colony",
+        "Restores population data when control returns to a player.",
+        "Required for saves with converted colonies.",
+        0
+      ],
+      [
+        "Cybernetics and transfers",
+        "Tracks species changes and transfers of mixed groups.",
+        "Preserves the composition of affected populations.",
+        0
+      ],
+      [
+        "Population updates",
+        "Groups growth, decline, assembly and migration work.",
+        "Population can change in batches even on player worlds.",
+        2
+      ],
+      [
+        "Group checks",
+        "Reuses appropriate checks for similar groups.",
+        "Some weights can update later.",
+        2
+      ],
+      [
+        "Jobs and population",
+        "Reuses numerical tables and validated job rules.",
+        "Unusual conditions still trigger the full calculation.",
+        2
+      ],
+      [
+        "Preparing jobs",
+        "Reuses indexes in the current range and clears less temporary data.",
+        "The game still assigns workers.",
+        2
+      ],
+      [
+        "Job competition",
+        "Scores candidates in compact rows and filters unnecessary comparisons.",
+        "The order of applying results stays the same.",
+        2
+      ],
+      [
+        "Species and owner lookups",
+        "Resolves species and owner from current population group IDs.",
+        "Leaves job assignment and trait schedules unchanged.",
+        2
+      ],
+      [
+        "Job bonuses",
+        "Skips sources with no applicable modifiers.",
+        "Existing bonuses remain in effect.",
+        1
+      ],
+      [
+        "Automatic job traits",
+        "Revisits job traits every ten years and applies the whole change at once.",
+        "Affects eligible machine and biological species, including yours. Skips the monthly limit.",
+        1
+      ],
+      [
+        "Assimilation events",
+        "Schedules related checks together.",
+        "Population groups may change in batches.",
+        1
+      ],
+      [
+        "Small population groups",
+        "Merges small groups more readily.",
+        "Some fine detail can disappear on player colonies too.",
+        2
+      ],
+      [
+        "Ethics shifts",
+        "Runs periodic ethics changes less often.",
+        "Population ethics respond more slowly.",
+        1
+      ],
+      [
+        "Economic estimate cache",
+        "Engine workers prepare their own estimates and compare populated cells before publishing. Inspired by Stellaris-Perf-Accelerator.",
+        "The AI may notice temporary bonuses later. Turning this off recalculates estimates.",
+        3
+      ],
+      [
+        "Cost estimates",
+        "Caches repeated cost queries.",
+        "Estimates can be stale. Purchases are processed separately.",
+        2
+      ],
+      [
+        "Output estimates",
+        "Stores requested output values, including compact zeroes.",
+        "AI may notice new production technology later.",
+        2
+      ],
+      [
+        "Upkeep estimates",
+        "Reuses upkeep estimates. Four slots per small set reduce eviction pressure.",
+        "AI may respond later to higher upkeep.",
+        2
+      ],
+      [
+        "Resource values",
+        "Reuses numeric estimates and compresses zeroes.",
+        "AI decisions can rely on an older snapshot.",
+        2
+      ],
+      [
+        "AI unity",
+        "Skips eligible unity income, costs and decisions.",
+        "AI progression through traditions and ascension changes.",
+        2
+      ],
+      [
+        "AI colonization",
+        "Pays for and completes accepted colonies without a normal colony ship trip.",
+        "The AI does not use a colony ship for this action. It can still build colony ships.",
+        2
+      ],
+      [
+        "AI orbital construction",
+        "Completes eligible mining and research stations without a construction trip.",
+        "The AI can automatically build eligible mining and research stations without a construction ship. Stations stay on the map.",
+        2
+      ],
+      [
+        "AI habitat check",
+        "Checks for a habitat within AI borders, a central complex or a restoration in progress.",
+        "This is the condition used by the construction limit. Alone it does not block building.",
+        1
+      ],
+      [
+        "AI habitat limit",
+        "Blocks another AI complex or restoration while a habitat, central complex or ongoing restoration exists.",
+        "This also limits restoration. Existing habitats and player construction are unchanged.",
+        2
+      ],
+      [
+        "AI habitability",
+        "Raises the minimum habitability for AI colony selection from 35% to 60%.",
+        "AI passes over more marginal worlds.",
+        2
+      ],
+      [
+        "Conditional modifiers",
+        "Spaces out condition checks.",
+        "Conditional effects can start later.",
+        2
+      ],
+      [
+        "Policies and edicts",
+        "Uses a calendar for repeated reviews and checks expiry separately.",
+        "Some updates follow the monthly cycle.",
+        1
+      ],
+      [
+        "Empire modifiers",
+        "Reuses stable parts of an empire's bonuses.",
+        "Changes still require recalculation.",
+        2
+      ],
+      [
+        "AI species rights review",
+        "Skips the AI step that reconsiders rights for each species in its empire.",
+        "Existing rights may persist longer. No single citizenship type is imposed. Your choices are unaffected.",
+        1
+      ],
+      [
+        "AI leader progression",
+        "Skips normal level-ups and new trait selection for AI leaders. Council position bonuses use a base level of 3.",
+        "Council bonuses depend less on personal experience. Your leaders progress normally.",
+        2
+      ],
+      [
+        "Route validation",
+        "Reuses edge access checks and clears used route data.",
+        "Normal access restrictions remain.",
+        2
+      ],
+      [
+        "Route danger",
+        "Skips two threat evaluations during pathfinding.",
+        "Your fleets and AI fleets can cross dangerous systems. Check your route.",
+        2
+      ],
+      [
+        "Local fleet movement",
+        "Prepares stretches of AI movement in advance.",
+        "Speed changes, combat and arrival zones use normal movement.",
+        2
+      ],
+      [
+        "Military targets",
+        "Reuses exact distances to the same targets, growing to 32 lists. Inspired by pathfinding in True Multi-Threading Stellaris.",
+        "Reuses calculations without imposing an extra wait before an order.",
+        2
+      ],
+      [
+        "AI campaigns",
+        "Spaces out strategic planning.",
+        "The AI may take longer to change its campaign.",
+        2
+      ],
+      [
+        "Regroup AI fleets",
+        "Regroups AI fleets. Replacing ships requires a separate option, unlocked technology and a suitable design.",
+        "AI forces may concentrate in one place, leaving other systems exposed.",
+        3
+      ],
+      [
+        "Replace smaller AI ships",
+        "Replaces smaller AI ships only when a larger class and an eligible design are available.",
+        "Fleet composition and losses change. This grants no new technology and does not replace player ships.",
+        3
+      ],
+      [
+        "AI refits",
+        "Applies unlocked technology to eligible ships without a normal refit trip.",
+        "The AI can modernize faster.",
+        2
+      ],
+      [
+        "Bioship age · BioGenesis",
+        "Changes regular growth and AI replacement rules.",
+        "Bioships can progress differently.",
+        2
+      ],
+      [
+        "Automatic ship designs",
+        "Reuses component eligibility and defers repeated design work.",
+        "Automatic designs may refresh later.",
+        2
+      ],
+      [
+        "Fleet upkeep",
+        "Builds a shared expense snapshot for repeated charges.",
+        "Costs can reflect a previous calculation.",
+        2
+      ],
+      [
+        "Fleet capacity",
+        "Lowers the base capacity multiplier.",
+        "Fleet sizes can be smaller.",
+        2
+      ],
+      [
+        "Automation targets",
+        "Spaces out target searches.",
+        "Automated fleets can wait longer for new assignments.",
+        1
+      ],
+      [
+        "Combat snapshot",
+        "Reuses ship attributes for combat calculations.",
+        "Fewer repeated lookups during a battle.",
+        2
+      ],
+      [
+        "Fleet against fleet",
+        "Resolves eligible AI fleet battles immediately instead of simulating each exchange.",
+        "Losses, retreats and time to intervene may change. Battles with a player use normal rules.",
+        3
+      ],
+      [
+        "AI fleets and bases",
+        "Shortens eligible AI fleet attacks on AI stations.",
+        "Systems may change hands sooner.",
+        2
+      ],
+      [
+        "AI ground battles",
+        "Resolves eligible AI-only fights faster.",
+        "AI worlds may change hands sooner.",
+        2
+      ],
+      [
+        "Abducted populations",
+        "Updates the receiving colony's population template.",
+        "Incoming species are retained.",
+        1
+      ],
+      [
+        "Positive relations",
+        "Prepares the focus check for qualifying cases.",
+        "The displayed result may update later.",
+        1
+      ],
+      [
+        "AI visibility",
+        "Skips some sensor work by giving AI wider visibility.",
+        "AI knows more about visible fleets. Player cloaking retains its checks.",
+        3
+      ],
+      [
+        "Known systems",
+        "Updates changes using two buffers and rebuilds AI data periodically.",
+        "Some AI information can lag.",
+        2
+      ],
+      [
+        "Visible objects",
+        "Processes eligible lists in batches.",
+        "Player visibility still depends on sensors.",
+        2
+      ],
+      [
+        "Diplomatic weight",
+        "Runs the costly part of the evaluation less frequently.",
+        "Weight can change later.",
+        1
+      ],
+      [
+        "Military weight",
+        "Reduces the fleet contribution to diplomatic weight.",
+        "Fleet power counts for less in voting.",
+        0
+      ],
+      [
+        "Empire opinions",
+        "Caches pairwise opinions and clears them on context changes.",
+        "Relations can be reflected later.",
+        2
+      ],
+      [
+        "War goals",
+        "Spreads calculation and application for pairs of empires.",
+        "A new justification can appear later.",
+        2
+      ],
+      [
+        "Intelligence",
+        "Rechecks rates and summaries less often.",
+        "Bonuses may take time to appear.",
+        1
+      ],
+      [
+        "Factions",
+        "Caches approval and support and limits repeated evaluations.",
+        "AI politics are simpler and some player summaries update less often.",
+        2
+      ],
+      [
+        "AI ideology founding",
+        "After ten years each eligible AI empire receives one 30% chance to found an ideology.",
+        "Requires Willpower and enabled ideologies. The game sets the level. This can stay off with population conversion enabled.",
+        0
+      ],
+      [
+        "Ideologies and followers · Willpower",
+        "Reuses reach and follower data. Stellaris calculates the monthly strength change.",
+        "Follower counts can change in batches. Progression follows the current game and playset.",
+        2
+      ],
+      [
+        "Federations · Federations",
+        "Groups plan, weight and ethics checks.",
+        "The AI can revise federation plans later.",
+        1
+      ],
+      [
+        "MegaCorp",
+        "Limits repeated commercial evaluations.",
+        "Corporations can react later to new markets.",
+        1
+      ],
+      [
+        "Nomads · Nomads",
+        "Spaces out checks of missions, refusals and bonuses.",
+        "Nomad plans change less frequently.",
+        1
+      ],
+      [
+        "Galactic Paragons",
+        "Limits repeated agenda and legitimacy reviews.",
+        "Some summaries may be stale.",
+        1
+      ],
+      [
+        "Utopia and megastructures",
+        "Reuses eligible rules and schedules plan updates.",
+        "AI upgrades can start later.",
+        1
+      ],
+      [
+        "Megastructure types",
+        "Reuses type checks on recurring objects.",
+        "Construction rules are evaluated separately.",
+        1
+      ],
+      [
+        "Input at fastest speed",
+        "Caps idle UI passes at 30 Hz and restores full work for input.",
+        "Passive tooltips may appear slightly later.",
+        2
+      ],
+      [
+        "Map icons at fastest speed",
+        "Skips drawing some markers and labels in bulk.",
+        "Pause or interact to see more detail.",
+        2
+      ],
+      [
+        "Visual updates",
+        "Spaces out repeated frame preparation.",
+        "Some animations may update less often.",
+        2
+      ],
+      [
+        "Drawing and hit tests",
+        "Reuses valid visual and pointer checks.",
+        "Reduces repeated work in the interface.",
+        1
+      ],
+      [
+        "Interface tree",
+        "Avoids revisiting unchanged controls.",
+        "Changed controls still require updates.",
+        2
+      ],
+      [
+        "Window layout",
+        "Reuses valid layout information.",
+        "Less work when windows stay unchanged.",
+        1
+      ],
+      [
+        "Fleet icon ownership",
+        "Reuses the mapping from icons to fleets.",
+        "Fewer repeated lookups on the map.",
+        1
+      ],
+      [
+        "Map icon visibility",
+        "Discards invisible items before expensive processing.",
+        "Visible markers still need drawing.",
+        1
+      ],
+      [
+        "Map resources",
+        "Reuses access checks and system knowledge.",
+        "Reduces repeated work on the galaxy map.",
+        2
+      ],
+      [
+        "Archive · Grand Archive",
+        "Speeds up exhibit selection and counting.",
+        "Less work when browsing the archive.",
+        1
+      ],
+      [
+        "Exhibit rules · Grand Archive",
+        "Reuses simple positive checks.",
+        "Reduces repeated permission queries.",
+        1
+      ],
+      [
+        "Vivarium updates · Grand Archive",
+        "Skips unnecessary work while the panel is hidden.",
+        "Lower interface cost with the panel closed.",
+        1
+      ],
+      [
+        "Vivarium contents · Grand Archive",
+        "Prepares fewer UI elements.",
+        "Some details can be omitted from the panel.",
+        1
+      ],
+      [
+        "Psionic icons · Shadows of the Shroud",
+        "Speeds up generation of graphic names.",
+        "Less work preparing icons.",
+        1
+      ],
+      [
+        "Particle trails",
+        "Uses one texture lookup for the trail shader.",
+        "Effects can look simpler.",
+        1
+      ],
+      [
+        "Sector borders",
+        "Computes reachable systems in breadth-first order.",
+        "Reduces repeated distance checks.",
+        1
+      ],
+      [
+        "Hyper relay network · Overlord",
+        "Collects links to the center in one pass.",
+        "Less work updating network connectivity.",
+        2
+      ],
+      [
+        "Hyper relay conditions · Overlord",
+        "Reuses matching relay checks.",
+        "Repeated rule evaluations cost less.",
+        1
+      ],
+      [
+        "Space fauna · Grand Archive",
+        "Schedules recurring fauna work.",
+        "Some fauna updates can occur later.",
+        1
+      ],
+      [
+        "Voidworm events · Grand Archive",
+        "Spaces out repeated event checks.",
+        "Events may begin later.",
+        1
+      ],
+      [
+        "Auras · Shadows of the Shroud",
+        "Batches aura updates and accounts for their duration. This optimization requires Shadows of the Shroud.",
+        "Aura bonuses or penalties may change in steps.",
+        2
+      ],
+      [
+        "Cosmic storms · Cosmic Storms",
+        "Spaces out repeated storm calculations.",
+        "Some updates may lag.",
+        2
+      ],
+      [
+        "Repeated access checks",
+        "Reuses compatible access results.",
+        "Fewer repeated route queries.",
+        2
+      ],
+      [
+        "Unused ship lists",
+        "Skips construction of an unused list.",
+        "Reduces temporary allocations.",
+        1
+      ],
+      [
+        "Simple conditions",
+        "Combines repeated logical tests.",
+        "Fewer evaluations for the same result.",
+        1
+      ],
+      [
+        "System membership",
+        "Speeds up repeated membership tests.",
+        "Reduces time spent scanning lists.",
+        1
+      ],
+      [
+        "Other object lists",
+        "Reuses eligible list searches.",
+        "Fewer repeated object comparisons.",
+        1
+      ],
+      [
+        "Bonus lookups",
+        "Remembers the location of a bonus, validates it and reads its current value on the next request.",
+        "Changes to the table trigger a fresh lookup. Bonus values are not frozen.",
+        2
+      ],
+      [
+        "Adding and scaling bonuses",
+        "Rounds each term first, then combines repeated writes to the same modifier. Inspired by Better Performance & Utilities.",
+        "Totals and rounding, for example on mining bonuses, are preserved. Other cases follow the original calculation.",
+        2
+      ],
+      [
+        "UI attributes",
+        "Speeds up reading numeric attributes.",
+        "Less repeated work when displaying values.",
+        1
+      ],
+      [
+        "Ships and hangars",
+        "Combines fleet passes, batches supply by month and polls less often outside combat.",
+        "Some checks run every five days outside combat. Supplies can arrive in batches.",
+        2
+      ],
+      [
+        "Repair eligibility",
+        "Filters unnecessary repair checks.",
+        "Damaged ships still need repairs.",
+        1
+      ],
+      [
+        "Worker waits",
+        "Reduces active waiting for jobs to finish.",
+        "May lower CPU use between tasks.",
+        2
+      ],
+      [
+        "Windows priority",
+        "Requests higher process priority with permission.",
+        "May help when several programs compete for CPU time. Actual benefits depend on system load.",
+        3
+      ],
+      [
+        "Large project planning",
+        "Limits some monthly planning and savings events.",
+        "AI projects may update later.",
+        1
+      ],
+      [
+        "Project lists and cleanup",
+        "Combines compatible passes over object lists.",
+        "Fewer repeated checks with the supported version.",
+        1
+      ],
+      [
+        "Project panel layout",
+        "Combines known interface changes.",
+        "Reduces conflicts for supported layouts.",
+        0
+      ],
+      [
+        "Themes and resource bar",
+        "Checks compatible interface providers.",
+        "Keeps supported resource displays usable.",
+        0
+      ],
+      [
+        "Legacy ethics definitions",
+        "Handles known overlapping changes.",
+        "Avoids applying conflicting rules twice.",
+        0
+      ],
+      [
+        "Mod dependencies",
+        "Checks required frameworks for known combinations.",
+        "Reports conflicts before opening a campaign.",
+        0
+      ],
+      [
+        "File discovery",
+        "Copies fewer file names while scanning.",
+        "May reduce loading time.",
+        0
+      ],
+      [
+        "Startup index",
+        "Reuses verified information about source files.",
+        "Less work at startup.",
+        0
+      ],
+      [
+        "Deferred icons",
+        "Loads some icons on first request.",
+        "Faster startup can mean a later first load.",
+        0
+      ],
+      [
+        "Compatibility checks",
+        "Verifies dependencies and data lifetimes before launch.",
+        "Incompatible components can be skipped independently.",
+        0
+      ],
+      [
+        "Priority indicator",
+        "Displays mod status and confirmed priority.",
+        "Shows whether the boost was applied.",
+        0
+      ],
+      [
+        "Mod descriptor",
+        "Points the game to prepared files during a session.",
+        "The normal descriptor is restored after exit.",
+        0
+      ],
+      [
+        "Technology and event definitions",
+        "Prepares temporary fixes for supported definitions.",
+        "Leaves subscribed mods intact.",
+        0
+      ],
+      [
+        "Legacy technologies",
+        "Removes a retired field in verified definitions.",
+        "Reduces definition errors.",
+        0
+      ],
+      [
+        "Ship component conditions",
+        "Corrects a ship component check.",
+        "Avoids the wrong evaluation context.",
+        0
+      ],
+      [
+        "Missing dependencies",
+        "Skips absent providers in known combinations.",
+        "Reduces missing definition errors.",
+        0
+      ],
+      [
+        "Additional contacts",
+        "Restores the panel in supported Plentiful Traditions layouts.",
+        "Additional contacts remain accessible.",
+        0
+      ],
+      [
+        "Older localization",
+        "Corrects known errors in unmodified strings.",
+        "Fewer broken labels.",
+        0
+      ],
+      [
+        "Station recovery",
+        "Retains the recovery path for older converted campaigns.",
+        "Old saves may need this support. It has no separate switch.",
+        0
+      ],
+      [
+        "Mining station removal",
+        "This experiment is blocked.",
+        "Physical stations retain upkeep, models and combat.",
+        0
+      ],
+      [
+        "Flag lookup · stellaris-perf",
+        "Checks the previous position, then searches eight IDs at once. Based on Yidhar’s vector search.",
+        "The current entry must match. Dynamic flag expressions use the game evaluator.",
+        0
+      ],
+      [
+        "Flag timers · stellaris-perf",
+        "Checks four timers at a time and skips the daily pass if every flag is permanent. Based on Yidhar’s timer check.",
+        "The game handles the entire list if any timer is zero or positive.",
+        0
+      ],
+      [
+        "Ship queue · stellaris-perf",
+        "Uses Yidhar’s grain control and workload ideas from True Multi-Threading Stellaris. Samples fleet size, combat, targets, weapons and hangars.",
+        "Free workers claim another range. Ship counts and update frequency stay the same.",
+        0
+      ],
+      [
+        "Bonuses · Better Performance & Utilities",
+        "Defers the refresh until the end of consecutive modifier effects in verified events.",
+        "Effects retain their order. Files provided by another mod are skipped.",
+        0
+      ],
+      [
+        "AI economic estimates",
+        "Prepares cost, output and upkeep tables from AI requests. Only enabled estimates participate.",
+        "AI plans may reflect prices and new effects later.",
+        0
+      ],
+      [
+        "AI relay network",
+        "Builds a list of systems linked to the AI capital in the background. Requires Overlord.",
+        "The AI may use the previous network for a month after conquest or construction. The game still decides access.",
+        0
+      ],
+      [
+        "AI military targets",
+        "AI fleets may reuse distances to targets for up to 180 days, even after moving to another system.",
+        "The AI can misjudge travel or overlook a new target. The game selects targets and issues orders.",
+        0
+      ],
+      [
+        "Modifier indices",
+        "Prepares an index of modifier positions for humans and AI. Addition still uses current amounts.",
+        "An index can only write the correct bonus type. A different layout gets its own index.",
+        0
+      ],
+      [
+        "AI effect timers",
+        "Prepares an expiry calendar for country and fleet flags owned by the AI. Player timers are unchanged.",
+        "Renewals can be lost. An effect or event can be delayed or missed.",
+        0
+      ],
+      [
+        "AI decision checks",
+        "Skips repeated eligibility checks on deferred AI planetary decisions for up to 180 days.",
+        "The AI may overlook changes until the scheduled review. The review date stays the same.",
+        0
+      ],
+      [
+        "Empire bonuses",
+        "Keeps a previous conditional bonus or penalty check for AI and player empires for up to 90 days.",
+        "An effect may start late or last longer. This can affect your economy.",
+        0
+      ],
+      [
+        "Ship workload",
+        "For busy queues, samples fleets, weapons, hangars and targets to size tasks for the next six days.",
+        "All ships still update. A sudden change in workload may make the distribution less efficient.",
+        0
+      ],
+      [
+        "Parallel job sorting",
+        "While the game processes the first groups, workers sort copies of the keys from other large groups.",
+        "Assignment order stays the same. Late results do not stall the game.",
+        0
+      ],
+      [
+        "Skip AI shortages and bankruptcy",
+        "Skips eight resource shortage situations for AI empires. Active situations end without a bailout. Income and expenses stay unchanged.",
+        "AI empires avoid these penalties and bankruptcy. Existing bankruptcy penalties remain. Player rules are unchanged.",
+        0
+      ]
+    ],
+    "layouts": [
+      "Stellaris 4.6.2",
+      "UI Overhaul Dynamic"
+    ],
+    "fallback": "Settings.cmd",
+    "apply": "One acknowledged save, native switch word for verified modules. No live code changes.",
+    "timing": "Year latch for production, complete current passes and existing AI deadlines.",
+    "timer": "Only if ministers162 is admitted. Gated startup reset at 0x1cc1470 after its full function guard.",
+    "lifetime": "Owner and consumer libraries retained through shutdown. One binding per process. No asynchronous widget calls."
+  },
+  "build": "6f1cf7cb68e1c9b7fdb0ebce68baa55e4bde0d067f481c8c4e0f82cc902701d7"
 }

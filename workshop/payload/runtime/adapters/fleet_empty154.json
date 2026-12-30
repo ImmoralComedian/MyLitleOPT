@@ -383,10 +383,10 @@
   ],
   "native": {
     "path": {
-      "$dll": "fleet154_042266f0c3212df7.dll"
+      "$dll": "fleet154v168_5749fd2a06df75de.dll"
     },
-    "source_sha256": "042266f0c3212df77c7e3817b51e75ceecdddfccda3e498b2d39d2e304b89433",
-    "dll_sha256": "2eb65d9bbd7f3819dc47dae5d5654d558fb5878a549caa1330f7a6681ab3f9e7",
+    "source_sha256": "5749fd2a06df75de11ec96a5c1126230d2c1af92e416270013bd70f083421f97",
+    "dll_sha256": "a143ecfec1b02a13b3029c70a9cda5f6c7e9435a93012238c2bf2ab01422c3dd",
     "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
     "flags": [
       "cc",
@@ -404,16 +404,24 @@
       "-Wl,--entry,native_entry"
     ],
     "exports": {
-      "configure": 4112,
-      "publish154": 4304
+      "configure": 4336,
+      "mlo168_bind": 4112,
+      "mlo168_publish": 4176,
+      "mlo168_status": 4304,
+      "mlo168_word": 4096,
+      "publish154": 4528
     },
     "binary": {
       "exports": {
-        "configure": 4112,
-        "publish154": 4304
+        "configure": 4336,
+        "mlo168_bind": 4112,
+        "mlo168_publish": 4176,
+        "mlo168_status": 4304,
+        "mlo168_word": 4096,
+        "publish154": 4528
       },
       "imports": [],
-      "image_size": 24576,
+      "image_size": 28672,
       "unwind_entries": 3
     },
     "source_revision": 154,

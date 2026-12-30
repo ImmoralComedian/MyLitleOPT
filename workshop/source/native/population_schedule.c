@@ -26,6 +26,14 @@ EXPORT unsigned configure(Byte *base) {
     return aggregate_configure(base);
 }
 
+/* Set once before simulation. All world/ledger transitions keep the
+ * original recovery paths, including virtual-colony and assignment checks. */
+static unsigned ordinary169,politics169;
+EXPORT unsigned configure169(Byte *base,unsigned ordinary) {
+    if(image || !base || ordinary>3 || !configure(base))return 0;
+    ordinary169=ordinary&1;politics169=ordinary&2;
+    return 1;
+}
 static Byte *active_world(void) {
     Byte *w=PTR(image,0x3359b98);
     if(!w || w[0xa0]!=1 || image[0x339b42b]) return 0;
@@ -35,6 +43,7 @@ static Byte *active_world(void) {
 /* Stellaris uses 360-day years. Existing staging is cleared before these calls.
  * Outside the live monthly phase use the original single-month operation. */
 static unsigned months(void) {
+    if(ordinary169)return 1;
     Byte *w=active_world();
     if(!w) return 1;
     uint32_t day=U32(w,0xc4);
@@ -118,8 +127,8 @@ static unsigned membership_due(Byte *pop,Byte *stage,Byte *country,Byte *w) {
 }
 EXPORT void membership(Byte *pop,Byte *stage,uint32_t day,uintptr_t random,Byte *colony,Byte *country) {
     Byte *w=active_world();
-    if(w&&ai130_membership_disabled(country)){uint32_t slot=U32(pop,0x10)&0xffffff;if(slot<65536)members[slot].object=0;return;}
-    if(w && !membership_due(pop,stage,country,w)) return;
+    if(!politics169&&w&&ai130_membership_disabled(country)){uint32_t slot=U32(pop,0x10)&0xffffff;if(slot<65536)members[slot].object=0;return;}
+    if(!politics169 && w && !membership_due(pop,stage,country,w)) return;
     FN(0x73b0a0,void (*)(Byte *,Byte *,uint32_t,uintptr_t,Byte *,Byte *))(pop,stage,day,random,colony,country);
 }
 
@@ -141,6 +150,7 @@ static unsigned job_due(uint32_t id,Byte *w) {
     uint32_t index=id&0xffffff,day=U32(w,0xc4);Byte *colony=colony_for(id);
     if(index>=65536 || !colony) return 1;
     if(assignments_deferred(colony))return 0;
+    if(ordinary169)return 1;
     JobStamp *s=&jobs_seen[index];
     unsigned due=s->object!=colony || s->world!=w || s->id!=id || day<s->last_day ||
         s->selected_day==day || day%90==0 || (U32(colony,0x1210)&16);
@@ -518,7 +528,7 @@ static int merge_native_ethic(NativeEthic *rows,uint32_t *count,B *ethic,int64_t
 static void publish_native_ethics(B *group,const NativeEthic *rows,uint32_t count);
 static B *worker_category(void);
 typedef struct {B country[40],species[40];uint32_t country_seed[2],species_seed[2];uint16_t country_flags,species_flags;} HostNotice;
-typedef struct Movement {Row source[4096],take[4096],dest[4096];B *targets[4096];NativeEthic ethics[4096];B created[4096];struct Movement *parent;uint32_t thread,event_count,remap_count,remap_ids[4096];HostNotice events[4096];} Movement;
+typedef struct Movement {Row source[4096],take[4096],dest[4096];B *targets[4096];NativeEthic ethics[4096];B created[4096];struct Movement *parent;uint32_t thread,event_count,remap_count,remap_ids[4096];HostNotice events[4096];uint16_t head180[256],prev180[4096];} Movement;
 static Movement primary_movement;
 static Movement *active_movement;
 static uint32_t movement_owner;
@@ -1380,10 +1390,29 @@ static void p130_remap(B *g){
      !p155_local(rows[i].original,rows[i].from_country,rows[i].from_ideology))return;
   if(rows[i].count&&rows[i].faction!=UINT32_MAX&&!p155_local(rows[i].faction,cid,rows[i].ideology))return;
  }
- /* Coalesce a faction that was already present in the recipient. */
- for(unsigned i=0;i<n;i++)for(unsigned j=0;j<i;j++)if(rows[j].faction==rows[i].faction){
-  if(rows[i].count>INT32_MAX-rows[j].count)return;
-  rows[j].count+=rows[i].count;rows[i].count=0;break;
+ /* From this point on the source identities are dead. Reuse these two
+    fields as local chain links. Group by full destination ID in first-seen
+    order. Do not retain any pointer or change the native write sequence. */
+ if(n<16){
+  for(unsigned i=0;i<n;i++)for(unsigned j=0;j<i;j++)if(rows[j].faction==rows[i].faction){
+   if(rows[i].count>INT32_MAX-rows[j].count)return;
+   rows[j].count+=rows[i].count;rows[i].count=0;break;
+  }
+ }else{
+  for(unsigned i=0;i<n;i++)rows[i].from_country=UINT32_MAX;
+  for(unsigned i=0;i<n;i++){
+   uint32_t h=rows[i].faction*2654435761u;
+   uint32_t bucket=(uint32_t)(((uint64_t)h*n)>>32);
+   unsigned j=rows[bucket].from_country;
+   while(j!=UINT32_MAX&&rows[j].faction!=rows[i].faction)j=rows[j].from_ideology;
+   if(j==UINT32_MAX){
+    rows[i].from_ideology=rows[bucket].from_country;
+    rows[bucket].from_country=i;
+   }else{
+    if(rows[i].count>INT32_MAX-rows[j].count)return;
+    rows[j].count+=rows[i].count;rows[i].count=0;
+   }
+  }
  }
  B *stat=g+0x1f0;((void (*)(B *))P(P(stat,0),0x30))(stat);
  for(unsigned i=0;i<n;i++)if(rows[i].count>0&&rows[i].faction!=UINT32_MAX)
@@ -1393,8 +1422,30 @@ static void p130_remap(B *g){
 static void p130_queue(B *g){
  Movement *m=active_movement;if(!m||!g||!(*(uint64_t *)(base+0x3350420)&(UINT64_C(1)<<35)))return;
  uint32_t id=U(g,0x10);
- for(unsigned i=0;i<m->remap_count;i++)if(m->remap_ids[i]==id)return;
- if(m->remap_count<4096)m->remap_ids[m->remap_count++]=id;
+ /* Keep the native publication order. A Movement is private to this
+    transaction; nested operations get their own storage. Build the index
+    lazily at the first 32 distinct groups. No hash match is authoritative. */
+ if(m->remap_count>=4096)return;
+ if(m->remap_count<32){
+  for(unsigned i=0;i<m->remap_count;i++)if(m->remap_ids[i]==id)return;
+  m->remap_ids[m->remap_count++]=id;
+  if(m->remap_count==32){
+   for(unsigned i=0;i<256;i++)m->head180[i]=0;
+   for(unsigned i=0;i<32;i++){
+    unsigned bucket=(m->remap_ids[i]*2654435761u)>>24;
+    m->prev180[i]=m->head180[bucket];
+    m->head180[bucket]=(uint16_t)(i+1);
+   }
+  }
+  return;
+ }
+ unsigned bucket=(id*2654435761u)>>24;
+ for(unsigned p=m->head180[bucket];p;p=m->prev180[p-1])
+  if(m->remap_ids[p-1]==id)return;
+ unsigned i=m->remap_count++;
+ m->remap_ids[i]=id;
+ m->prev180[i]=m->head180[bucket];
+ m->head180[bucket]=(uint16_t)(i+1);
 }
 
 static int ai130_membership_disabled(Byte *country){

@@ -1,3 +1,33 @@
+/* 168. Settings for already admitted code. The optional settings adapter binds
+ * one aligned word owned by a process-lifetime DLL before simulation starts.
+ * The word is published with one store. No worker calls JS, IO or the UI.
+ * Without that adapter the launcher's ordinary filtered selection still applies. */
+#include <stdint.h>
+#define MLO168_ALL 0xfffffu
+static _Alignas(8) uint64_t local168=UINT64_C(0x1000fffff);
+static uint64_t *word168=&local168;
+static unsigned limit168=MLO168_ALL;
+static unsigned bound168;
+static inline uint64_t read168(void){return __atomic_load_n(word168,__ATOMIC_ACQUIRE);}
+static inline unsigned on168(unsigned n){return (unsigned)(read168()>>n)&1u;}
+__declspec(dllexport) uint64_t *mlo168_word(void){return &local168;}
+__declspec(dllexport) unsigned mlo168_bind(uint64_t *addr,unsigned mask){
+    if(bound168||!addr||((uintptr_t)addr&7u)||mask>MLO168_ALL)return 0;
+    word168=addr;limit168=mask;bound168=1;
+    return 168;
+}
+__declspec(dllexport) unsigned mlo168_publish(unsigned mask){
+    if(!bound168||word168!=&local168||(mask&~limit168)||
+       ((mask&(1u<<12))&&!(mask&(1u<<9))))return 0;
+    uint64_t v=read168();
+    if((unsigned)v!=mask){
+        if((v>>32)==UINT32_MAX)return 0;
+        __atomic_store_n(word168,((v>>32)+1)*UINT64_C(0x100000000)+mask,__ATOMIC_RELEASE);
+    }
+    return 168;
+}
+__declspec(dllexport) unsigned mlo168_status(void){return (unsigned)read168();}
+
 /* AI fleet daily schedules. Native functions retain all effect ownership. */
 #include <stdint.h>
 #include <stdatomic.h>
@@ -32,7 +62,7 @@ EXP void reset1642(void *context){
 }
 typedef struct {
     uint64_t epoch,world,registry;
-    uint32_t fid,sid,controller,day;
+    uint32_t fid,sid,controller,day,revision;
     _Atomic unsigned owned;
 } Visit1642;
 #define N1642 65536u
@@ -70,22 +100,23 @@ static inline int deferAccess1642(B *f,B *base){
     uint64_t epoch=atomic_load_explicit(&epoch1642,memory_order_acquire);
     uint64_t world=(uintptr_t)p(base,0x3359b98),registry=(uintptr_t)p(base,0x3357ba0);
     uint32_t sys=u(f,0x5a8),who=u(f,0x448);
-    unsigned same=epoch&&epoch==v->epoch&&world==v->world&&registry==v->registry&&
+    unsigned rev=(unsigned)(read168()>>32);
+    unsigned same=rev==v->revision&&epoch&&epoch==v->epoch&&world==v->world&&registry==v->registry&&
         v->fid==id&&v->sid==sys&&v->controller==who&&day==v->day+1;
-    v->epoch=epoch;v->world=world;v->registry=registry;
+    v->revision=rev;v->epoch=epoch;v->world=world;v->registry=registry;
     v->fid=id;v->sid=sys;v->controller=who;v->day=day;
     atomic_store_explicit(&v->owned,0,memory_order_release);
     return same&&(day%30u!=id%30u)&&epoch==atomic_load_explicit(&epoch1642,memory_order_acquire);
 }
 EXP void access1642(B *fleet){
-    if(!deferAccess1642(fleet,ev.base))ev.access(fleet);
+    if(!on168(13)||!deferAccess1642(fleet,ev.base))ev.access(fleet);
 }
 EXP void orders1642(B *fleet){
     uint32_t day;
     B *base=ev.base;
     /* A missing current order can require immediate queue advancement.
        The daily arrival event and all ten motion steps are separate sites. */
-    if(fleet&&base&&p(base,0x3358200)&&p(fleet,0x2c8)!=p(base,0x3358200)&&
+    if(on168(14)&&fleet&&base&&p(base,0x3358200)&&p(fleet,0x2c8)!=p(base,0x3358200)&&
        u(fleet,0x2e4)<=65535&&candidate1642(fleet,base,&day)&&day%7u!=u(fleet,0x30)%7u)return;
     ev.orders(fleet);
 }

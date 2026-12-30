@@ -140,13 +140,19 @@ static unsigned pair(State *s,Mapping mapping,void *owner,const uint8_t *block,
     if(count<MIN_ROWS || count>MAX_ROWS)return 0;
     const uint32_t *keys=*(const uint32_t *const *)(block+0x10);
     uint32_t mapped=mapping(owner,key),a=count,z=count;
-    for(uint32_t i=0;i<4;i++){
-        if(keys[i]==key && a==count)a=i;
-        if(keys[i]==mapped && z==count)z=i;
-        if(a<count && z<count)break;
+    /* The admitted count is at least 64. One unaligned load covers the
+       original four-row probe. The lowest set bit is the first occurrence
+       even when IDs repeat or the two query IDs are identical. */
+    __m128i head=_mm_loadu_si128((const __m128i*)keys);
+    unsigned first=_mm_movemask_ps(_mm_castsi128_ps(_mm_cmpeq_epi32(head,_mm_set1_epi32((int)key))));
+    unsigned second=_mm_movemask_ps(_mm_castsi128_ps(_mm_cmpeq_epi32(head,_mm_set1_epi32((int)mapped))));
+    if(first&&second){
+        const uint64_t *values=*(const uint64_t *const *)(block+0x38);
+        *out=value(values,meta,key,__builtin_ctz(first),count)+value(values,meta,mapped,__builtin_ctz(second),count);
+        return 1;
     }
     Lease *lease=0;
-    if(a==count || z==count){
+    {
         if(use_pool){lease=acquire();if(!lease)return 0;s=&lease->state;}
         if(!select_bank(s,keys,(uint32_t)count,key,mapped,&a,&z)){
             if(lease)atomic_store_explicit(&lease->held,0,memory_order_release);

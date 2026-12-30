@@ -1,6 +1,9 @@
 """Read enabled descriptors and build an override plan without touching sources."""
-import hashlib, json
+import hashlib, json, re
+from contextlib import contextmanager
+from contextvars import ContextVar
 from pathlib import Path
+from . import root183
 from .adapters import MODS, detect, build_layout, trim_resources
 from .script import Block, Document
 from .fallbacks import OWNED, standalone_plan
@@ -27,32 +30,154 @@ MANAGED=(*CYBER_OUTPUTS,LAYOUT,*RESOURCE_FILES,*OWNED,MUSIC_GFX,*FOCUS_OUTPUTS,*
 def digest(data):return hashlib.sha256(data).hexdigest()
 def read_json(path):return json.loads(path.read_text(encoding='utf-8-sig'))
 
-def descriptor(profile,relative,order):
+ARCHIVE_SHA183='13f198748d01ed89397b990d0314933666e69cf0efa47a30eb255150df643dd1'
+
+def _archive183(path):
+    # Optional reader. Do not execute a modified helper, and never make
+    # directory playsets depend on its presence.
+    helper=Path(__file__).with_name('archive183.py')
+    if helper.resolve()!=helper or helper.stat().st_size>65536 or digest(helper.read_bytes())!=ARCHIVE_SHA183:
+        raise ValueError('ZIP reader unavailable')
+    import importlib.util
+    spec=importlib.util.find_spec(__package__+'.archive183')
+    if not spec or Path(spec.origin).resolve()!=helper or (spec.cached and Path(spec.cached).exists()):
+        raise ValueError('Unknown ZIP reader')
+    from . import archive183
+    if Path(archive183.__file__).resolve()!=helper or digest(helper.read_bytes())!=ARCHIVE_SHA183:
+        raise ValueError('ZIP reader changed')
+    return archive183.open_root(path)
+
+def mod_tag183(relative,order):
+    ugc=re.fullmatch(r'mod/ugc_([0-9]{1,20})\.mod',relative.replace('\\','/'),re.I)
+    return '#'+str(order+1)+(', Workshop '+ugc[1] if ugc else '')
+
+def descriptor(profile,relative,order,*,_stamp=None):
     path=(profile/relative).resolve()
     if not path.is_relative_to((profile/'mod').resolve()) or path.suffix!='.mod':
         raise ValueError('Unsupported mod descriptor path')
-    document=Document(path.read_text(encoding='utf-8-sig'))
+    raw=path.read_bytes()
+    if _stamp is not None:_stamp.append((path,raw))
+    document=Document(raw.decode('utf-8-sig'))
     root=Block(document,-1,len(document.tokens))
     folder=root.scalar('path')
+    archive=root.scalar('archive')
     return dict(id=root.scalar('remote_file_id'),name=root.scalar('name'),order=order,
                 version=root.scalar('version'),supported_version=root.scalar('supported_version'),
                 path=str((profile / folder).resolve()) if folder else None,
-                opaque=bool(root.scalar('archive')) or not folder,descriptor=relative)
+                archive183=archive,opaque=bool(archive) or not folder,descriptor=relative)
+
+def provider183(profile,relative,order,stamp):
+    """Build a local-only view. Unknown sources are never empty directories."""
+    try:
+        row=descriptor(profile,relative,order,_stamp=stamp)
+    except FileNotFoundError:
+        stamp.append(((profile/relative).resolve(),None))
+        return dict(id=None,name=None,order=order,version=None,supported_version=None,
+                    path=None,opaque=True,descriptor=relative,issue183='missing_descriptor')
+    archive=row.pop('archive183')
+    folder=Path(row['path']) if row['path'] else None
+    if not archive and folder and folder.is_dir():return row
+    row.update(opaque=True,path=None)
+    if not (archive or folder):
+        row['issue183']='missing_path'
+        return row
+    if not archive and folder.suffix.casefold()!='.zip':
+        row['issue183']='missing_directory'
+        return row
+    try:
+        # Two different providers cannot be interpreted as a single layer.
+        source=profile/archive if archive else folder
+        if (source.drive.startswith('\\') or '..' in source.parts or
+                not source.is_absolute() or source.resolve()!=source or
+                (folder and folder!=source)):
+            row['issue183']='ambiguous_archive'
+            return row
+        tree=_archive183(source)
+        internal=tree/'descriptor.mod'
+        if internal.exists():
+            if internal.stat().st_size>262144:raise ValueError('Oversize ZIP descriptor')
+            document=Document(internal.read_text('utf-8-sig'))
+            header=Block(document,-1,len(document.tokens))
+            owner=header.scalar('remote_file_id')
+            if owner and row.get('id') and owner!=row['id']:
+                row['issue183']='archive_identity_mismatch'
+                return row
+            # Never silently ignore replacement directives that were not
+            # visible to the ordinary launcher-descriptor checks.
+            if any(k.casefold()=='replace_path' for k,_,_ in header.properties()):
+                outer=Document(stamp[-1][1].decode('utf-8-sig'))
+                def replacements(block):
+                    result=set()
+                    for k,a,b in block.properties():
+                        if k.casefold()!='replace_path':continue
+                        if a!=b:raise ValueError('Malformed replacement')
+                        result.add(block.document.tokens[a].value.strip('"').replace('\\','/').strip('/').casefold())
+                    return result
+                if not replacements(header)<=replacements(Block(outer,-1,len(outer.tokens))):
+                    row['issue183']='archive_replacement_mismatch'
+                    return row
+        row['zip183']=tree
+    except (OSError,ValueError,RuntimeError,ImportError,SyntaxError,AttributeError):
+        row['issue183']='unreadable_archive'
+    return row
+
+def _inventory177(profile,mod):
+    raw=(profile/'dlc_load.json').read_bytes()
+    config=json.loads(raw.decode('utf-8-sig'))
+    stamp=[raw]
+    rows=[provider183(profile,item,index,stamp) for index,item in enumerate(config.get('enabled_mods',[]))]
+    dest=mod.resolve()
+    ours=[index for index,r in enumerate(rows) if r['path'] and Path(r['path'])==dest]
+    if len(ours)!=1:raise ValueError('MyLitleOPT must have one enabled directory descriptor')
+    return rows,ours[0],stamp
+
+
+_session177=ContextVar('mlopt_inventory177',default=None)
+
+
+@contextmanager
+def inventory_session177():
+    """Keep one private descriptor snapshot through a single projection.
+    A retry may replace the whole projection. Recheck the surviving snapshot
+    before the handoff, then release it, including on failure.
+    """
+    scope={}
+    token=_session177.set(scope)
+    def finish():
+        if 'key' in scope:
+            key=scope['key']
+            if _inventory177(*key)!=scope['value']:
+                raise ValueError('Playset changed while building MyLitleOPT. Please retry.')
+            scope.clear()
+        # A late read for the main-menu label must not retain an archive
+        # catalogue for the lifetime of the running game.
+        scope['finished']=True
+    try:
+        yield finish
+    finally:
+        _session177.reset(token)
+
 
 def inventory(profile,mod):
-    config=read_json(profile/'dlc_load.json')
-    rows=[descriptor(profile,item,index) for index,item in enumerate(config.get('enabled_mods',[]))]
-    ours=[r for r in rows if r['path'] and Path(r['path']).resolve()==mod.resolve()]
-    if len(ours)!=1:raise ValueError('MyLitleOPT must have one enabled directory descriptor')
-    return rows,ours[0]
+    scope=_session177.get()
+    key=(profile,mod)
+    if scope is None or scope.get('finished'):
+        rows,i,_=_inventory177(*key)
+    else:
+        if scope.get('key')!=key:
+            value=_inventory177(*key)
+            scope.update(key=key,value=value)
+        snapshot,i,_=scope['value']
+        rows=[dict(row) for row in snapshot]
+    return rows,rows[i]
 
 def provider(rows,relative,ours):
-    found=[row for row in rows if row!=ours and row['path'] and (Path(row['path'])/relative).is_file()]
+    found=[row for row in rows if row!=ours and root183(row) is not None and (root183(row)/relative).is_file()]
     return found[-1] if found else None
 
 def definitions(game,rows):
-    if any(row['opaque'] for row in rows):raise ValueError('An active mod uses opaque archived content')
-    folders=[game,*[Path(row['path']) for row in rows]]
+    if any(root183(row) is None for row in rows):raise ValueError('Unverified resource provider')
+    folders=[game,*[root183(row) for row in rows]]
     keys=set()
     for folder in folders:
         for path in (folder/'common/strategic_resources').rglob('*.txt'):
@@ -66,10 +191,11 @@ def definitions(game,rows):
     return keys
 
 def layout_plan(rows,ours,active,base,info):
+    if any(root183(row) is None for row in rows):return None
     if '1623423360' not in active:return base
     source=provider(rows,LAYOUT,ours)
     if not source:return base
-    text=(Path(source['path'])/LAYOUT).read_text(encoding='utf-8-sig')
+    text=(root183(source)/LAYOUT).read_text(encoding='utf-8-sig')
     info['sources'][LAYOUT]=dict(mod=source['id'],sha256=digest(text.encode('utf-8')))
     try:
         output=build_layout(text)
@@ -84,7 +210,7 @@ def layout_plan(rows,ours,active,base,info):
 def resource_override(name,rows,ours,proof,known,info):
     source=provider(rows,name,ours)
     if source is None:return None
-    raw=(Path(source['path'])/name).read_bytes(); evidence=proof['files'][name]
+    raw=(root183(source)/name).read_bytes(); evidence=proof['files'][name]
     if digest(raw)!=evidence['sha256']:
         info['warnings'].append('Changed resource-group source retained: '+name)
         return None
@@ -116,7 +242,7 @@ def resource_plan(game,mod,rows,ours,active,info):
 def music_plan(rows,ours,active,info):
     result={MUSIC_GFX:None}
     if not {'2411818376','1993018111'}.issubset(active):return result
-    if any(row['opaque'] for row in rows):return result
+    if any(root183(row) is None for row in rows):return result
     source=provider(rows,MUSIC_GFX,ours)
     texture=provider(rows,MUSIC_TEXTURE,ours)
     if source is None or texture is None:return result
@@ -124,8 +250,8 @@ def music_plan(rows,ours,active,info):
     if source['order']>ours['order']:
         info['warnings'].append('Music strip override requires MyLitleOPT after its graphics provider')
         return result
-    raw=(Path(source['path'])/MUSIC_GFX).read_bytes()
-    try:result[MUSIC_GFX]=corrected(raw,(Path(texture['path'])/MUSIC_TEXTURE).read_bytes())
+    raw=(root183(source)/MUSIC_GFX).read_bytes()
+    try:result[MUSIC_GFX]=corrected(raw,(root183(texture)/MUSIC_TEXTURE).read_bytes())
     except ValueError as error:
         info['warnings'].append(str(error))
         return result
@@ -141,6 +267,11 @@ def plan(profile,mod,game,compatibility=None):
     base=(mod/'native/ui_compat/base/discoveries_view.gui').read_bytes()
     outputs={}
     def apply(name,run,required=None):
+        from content import UISELECT169
+        omit=getattr(compatibility,'omit169',())
+        if UISELECT169.get(name) in omit or (name=='giga' and 122 in omit and 123 in omit):
+            info['warnings'].append(name+': disabled by user')
+            return
         if compatibility is not None and required and not compatibility.enabled(required):
             info['warnings'].append(name+': dependency unavailable'); return
         # A patch builds its whole result first. A failed patch publishes none
@@ -149,6 +280,12 @@ def plan(profile,mod,game,compatibility=None):
         tentative=copy.deepcopy(info)
         try:
             result=run(tentative)
+            if name=='giga' and (122 in omit or 123 in omit):
+                from .giga_optimization import ACTIONS,WRAPPERS
+                for path in result:
+                    if (122 if path in (ACTIONS,WRAPPERS) else 123) in omit:
+                        result[path]=None
+                        tentative.get('sources',{}).pop(path,None)
             if name=='population_cyber' and any(result.get(p) is None for p in CYBER_OUTPUTS):
                 # This patch protects persistent aggregate population during
                 # conversion. Its own legacy parser reports skips as warnings.
@@ -201,7 +338,7 @@ def plan(profile,mod,game,compatibility=None):
             from .temporary_acot142 import plan as make_overrides
         except (ImportError,SyntaxError) as error:
             raise ValueError('Optional ACOT/AOT generator unavailable') from error
-        return make_overrides(profile,game,rows,ours,i,compatibility.game_hash,validate)
+        return make_overrides(profile,game,rows,ours,i,compatibility.game_hash,validate,compatibility)
     if compatibility is not None and not inactive:
         apply('acot142',acot142,'temporary_acot142')
     if not inactive:
@@ -222,10 +359,10 @@ def legacy150(profile,mod,rows,ours,outputs,info,compatibility):
     stats=info.setdefault('optimization_compat',{}).setdefault('legacy150',{})
     stats['providers']=[dict(mod=r.get('id'),version=r.get('supported_version')) for r in rows if r!=ours]
     try:
-        if (compatibility.image_mode!='exact' or compatibility.game_hash!='acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38'
+        if (not compatibility.build178('acacab222b23eac42b350ce6f0eb951b036cde3c6f282625dee33b2b3e710f38')
                 or not compatibility.enabled('_core') or ours!=rows[-1]
-                or any(r['opaque'] or not r['path'] or not Path(r['path']).is_dir() for r in rows)
-                or len({r['path'].casefold() for r in rows})!=len(rows)):
+                or any(root183(r) is None or not root183(r).is_dir() for r in rows)
+                or len({root183(r) for r in rows})!=len(rows)):
             stats['skip']='Unverified providers, ordering or image'
             return
         for row in rows:
@@ -238,6 +375,9 @@ def legacy150(profile,mod,rows,ours,outputs,info,compatibility):
         return
     root=Path(__file__).resolve().parent
     for name in ('legacy_technology150','legacy_sbtg150','legacy_bpvr150','legacy_bts150','legacy_text150'):
+        if name in ('legacy_bpvr150','legacy_bts150') and any(r['opaque'] for r in rows):
+            stats[name]=dict(applied=False,reason='Requires physical Workshop folders')
+            continue
         if not compatibility.enabled(name):
             stats[name]=dict(applied=False,reason='preflight')
             continue

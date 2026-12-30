@@ -30,7 +30,7 @@ function preparationInstall(base){
  const module=Module.load(cfg.native.path);
  if(new NativeFunction(module.getExportByName('configure'),'uint',['pointer'])(base)!==1)throw Error('Preparation configure');
  const {page,patches}=preparationRelays(base,module);
- preparationCommit(patches);
+ if(!cfg.omit169.includes(106))preparationCommit(patches);
  return {module,page};
 }
 let preparationKeep;

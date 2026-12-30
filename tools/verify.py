@@ -7,11 +7,23 @@ import stat
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "165.3"
+VERSION = "183.0"
+WORKSHOP_COUNT = 539
+SOURCE_COUNT = 318
+MANIFEST_SHA256 = {
+    "source": "e78fb10871db0316893b6545961f07cad53450e07a006444e7e585cb14312251",
+    "workshop": "4c03b5f25be727080b013de64a4e629ab135e4ed53466e46c1893b03c050adb5",
+}
 
 
 def inventory(name):
-    data = (ROOT / "checksums" / f"{name}-{VERSION}.sha256").read_text(encoding="utf-8")
+    path = ROOT / "checksums" / f"{name}-{VERSION}.sha256"
+    if not ordinary(path, False):
+        raise ValueError("Expected an ordinary checksum file")
+    raw = path.read_bytes()
+    if name in MANIFEST_SHA256 and hashlib.sha256(raw).hexdigest() != MANIFEST_SHA256[name]:
+        raise ValueError("Checksum list differs from this release")
+    data = raw.decode("utf-8")
     files = {}
     seen = set()
     for line in data.splitlines():
@@ -20,12 +32,14 @@ def inventory(name):
             raise ValueError("Malformed checksum line")
         digest, rel = match.groups()
         if (rel.casefold() in seen or
-                any(not s or s in {".", ".."} or s.rstrip(". ") != s for s in rel.split("/"))):
+                any(not s or s.strip(". ") != s for s in rel.split("/"))):
             raise ValueError("Duplicate or unsafe path in inventory")
         seen.add(rel.casefold())
         files[rel] = digest
     if not files:
         raise ValueError("Empty inventory")
+    if list(files) != sorted(files):
+        raise ValueError("Inventory out of order")
     return files
 
 
@@ -82,7 +96,7 @@ def main():
     mode.add_argument("--workshop", type=Path, help="Workshop item directory ending in 3845476324")
     args = parser.parse_args()
     full, source = inventory("workshop"), inventory("source")
-    if len(full) != 464 or len(source) != 245 or not source.items() <= full.items():
+    if len(full) != WORKSHOP_COUNT or len(source) != SOURCE_COUNT or not source.items() <= full.items():
         raise ValueError("Unexpected or inconsistent inventories for this version")
     if args.source:
         return verify(ROOT / "workshop", source)

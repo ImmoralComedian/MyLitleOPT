@@ -114,10 +114,10 @@
   ],
   "native": {
     "path": {
-      "$dll": "deadlines1651_0272c676f9abca02.dll"
+      "$dll": "deadlines1651v168_af31c0a24b4cc195.dll"
     },
-    "dll_sha256": "376139ec94264850f2782be7cc89d4df4ed7d75251306fbf6e9311c9fe35bef9",
-    "source_sha256": "0272c676f9abca02c95725c4c7b78a861e57dff2279aba58d05dd85b690eb6aa",
+    "dll_sha256": "fa14f48a58f5c43bc3b164fbf8f5449b817a14d6b39eef901fe757471a88d343",
+    "source_sha256": "af31c0a24b4cc195d02bfd11737de38190e0ff2c1d097af626eb642b2186afa8",
     "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
     "flags": [
       "cc",
@@ -137,6 +137,10 @@
     "binary": {
       "exports": [
         "configure165",
+        "mlo168_bind",
+        "mlo168_publish",
+        "mlo168_status",
+        "mlo168_word",
         "proposals1651",
         "votes1651"
       ],
@@ -144,8 +148,8 @@
         "proposals1651",
         "votes1651"
       ],
-      "sections": 5,
-      "size": 24576,
+      "sections": 6,
+      "size": 28672,
       "imports": []
     }
   }

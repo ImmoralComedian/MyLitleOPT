@@ -1,0 +1,6 @@
+﻿l_german:
+ pop_cat_mlopt122_transition_buffer:0 "Gebündelte KI-Bevölkerung"
+ pop_cat_mlopt122_transition_buffer_desc:0 "Vereinfachte KI-Wirtschaft."
+ mlopt122_recovery_title:0 "MyLitleOPT · Bevölkerung wiederherstellen"
+ mlopt122_recovery_done:0 "Die KI-Bevölkerung ist wiederhergestellt. Die vereinfachte Wirtschaft ist für diese Partie aus. In einer NEUEN Datei speichern und Stellaris vor der Deinstallation schließen. Alte umgewandelte Spielstände benötigen weiter MyLitleOPT."
+ mlopt122_recovery_failed:0 "Wiederherstellung unvollständig. MyLitleOPT installiert lassen. Passende native Version prüfen und erneut versuchen."

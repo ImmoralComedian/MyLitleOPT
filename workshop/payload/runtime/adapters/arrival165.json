@@ -107,10 +107,10 @@
   ],
   "native": {
     "path": {
-      "$dll": "arrival165_934c45096b5f1a93.dll"
+      "$dll": "arrival165v168_61c5924272b4922b.dll"
     },
-    "dll_sha256": "349cc8a589f7860174a80c797fa79df1587ae631c68c24642c9479a7848e4946",
-    "source_sha256": "934c45096b5f1a9307adc5277bdcfcf66ba51094430b22112fc1fe007c6f0f74",
+    "dll_sha256": "7719459c386e91230eb8ff79224e31539982e43c07a258df158deb8118a42308",
+    "source_sha256": "61c5924272b4922b4363c4979de0988d303cb7714c4dee19d0d3f6e770cc382c",
     "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
     "flags": [
       "cc",
@@ -130,13 +130,17 @@
     "binary": {
       "exports": [
         "arrival165",
-        "configure165"
+        "configure165",
+        "mlo168_bind",
+        "mlo168_publish",
+        "mlo168_status",
+        "mlo168_word"
       ],
       "unwind": [
         "arrival165"
       ],
-      "sections": 5,
-      "size": 24576,
+      "sections": 6,
+      "size": 28672,
       "imports": []
     }
   }

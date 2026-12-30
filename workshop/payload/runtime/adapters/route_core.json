@@ -605,10 +605,10 @@
     ],
     "native": {
       "path": {
-        "$dll": "route_validationv159_cf1a136bfe7bedb3.dll"
+        "$dll": "route_validation182_0ee1a0336837e5e0.dll"
       },
-      "source_sha256": "cf1a136bfe7bedb3116d8f5e7cee77f46d09e4c67ff44bc3fee3aff8c39ff88f",
-      "dll_sha256": "61a1f93b7960732348874464a07ca4f9547c656031b0311c1c5e47ccccc06b06",
+      "source_sha256": "0ee1a0336837e5e0f914c8902b46d80a8fd86e98d4208a9b3acf381f5f93efc4",
+      "dll_sha256": "8169fcbf0d7b12abf9db56b08e299bb0e7405372ebe6e58ed23cc2447b0e472d",
       "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
       "flags": [
         "cc",
@@ -627,16 +627,16 @@
       ],
       "exports": {
         "configure": 4112,
-        "flight137_configure": 6096,
-        "flight137_diagnostics": 6368,
-        "flight137_mismatch_log": 14320,
-        "flight137_mode": 6208,
-        "flight137_move": 6512,
-        "flight137_phase": 6416,
-        "flight137_ship": 12960,
-        "flight137_stats": 14304,
-        "flight137_storage": 14336,
-        "movement_reset": 5888,
+        "flight137_configure": 6224,
+        "flight137_diagnostics": 6496,
+        "flight137_mismatch_log": 14448,
+        "flight137_mode": 6336,
+        "flight137_move": 6640,
+        "flight137_phase": 6544,
+        "flight137_ship": 13088,
+        "flight137_stats": 14432,
+        "flight137_storage": 14464,
+        "movement_reset": 6016,
         "validate_route": 4144
       },
       "telemetry": false,
@@ -646,20 +646,20 @@
         "remaining_owned_pids": []
       },
       "port454": true,
-      "source_revision": 159,
+      "source_revision": 182,
       "binary": {
         "exports": {
           "configure": 4112,
-          "flight137_configure": 6096,
-          "flight137_diagnostics": 6368,
-          "flight137_mismatch_log": 14320,
-          "flight137_mode": 6208,
-          "flight137_move": 6512,
-          "flight137_phase": 6416,
-          "flight137_ship": 12960,
-          "flight137_stats": 14304,
-          "flight137_storage": 14336,
-          "movement_reset": 5888,
+          "flight137_configure": 6224,
+          "flight137_diagnostics": 6496,
+          "flight137_mismatch_log": 14448,
+          "flight137_mode": 6336,
+          "flight137_move": 6640,
+          "flight137_phase": 6544,
+          "flight137_ship": 13088,
+          "flight137_stats": 14432,
+          "flight137_storage": 14464,
+          "movement_reset": 6016,
           "validate_route": 4144
         },
         "imports": [],
@@ -1325,7 +1325,7 @@
       }
     ],
     "reset_leaf": {
-      "rva": 5888,
+      "rva": 6016,
       "bytes": [
         199,
         1,

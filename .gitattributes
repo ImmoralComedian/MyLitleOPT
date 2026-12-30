@@ -1,3 +1,4 @@
 * text=auto eol=lf
-/workshop/** -text
+# Preserve byte-exact Steam line endings, including Windows CRLF.
+/workshop/** -text whitespace=cr-at-eol
 /checksums/*.sha256 text eol=lf

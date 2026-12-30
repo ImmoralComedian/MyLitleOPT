@@ -50,7 +50,7 @@ function combatRestore(applied,write){
 function combatCommit(prepared,write=Memory.patchCode){
  const applied=[];combatFailed.push(prepared);
  try{
-  for(const p of prepared.patches){
+  if(!cfg.omit169.includes(65))for(const p of prepared.patches){
    applied.push(p);write(p.at,5,m=>m.writeByteArray(p.after));combatCheck(p.at,p.after);
   }
  }catch(error){
@@ -66,6 +66,9 @@ function combatInstall(base,load=Module.load,write=Memory.patchCode){
  const prepared=combatPrepare(base,combatModules(base,load));
  try{
   const module=prepared.loaded.modules.combat_snapshot;
+ if(!Number.isInteger(cfg.mask169)||cfg.mask169<0||cfg.mask169>=8||
+    new NativeFunction(module.getExportByName('choices169'),'uint',['uint'])(cfg.mask169)!==1)
+    throw Error('Invalid startup policy');
   for(const entry of cfg.statistical125.entries){
    battle125Keep.attempted.push(entry.rva);
    battle125Keep.originals.push(Interceptor.replaceFast(base.add(entry.rva),module.getExportByName(entry.export)));

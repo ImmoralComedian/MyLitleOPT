@@ -1,0 +1,8 @@
+﻿l_spanish:
+ FRONT_START: "Jugar · Install.cmd"
+ mlopt_setup_title: "Instalar MyLitleOPT"
+ mlopt_setup_heading: "§HInstalar MyLitleOPT§!"
+ mlopt_setup_bulletin: "1. Cierra Stellaris. En el menú de MyLitleOPT del lanzador, elige §YMostrar en carpeta§!.\n\n2. Cierra el lanzador y ejecuta §YInstall.cmd§! una vez, también si actualizas desde 90.1. Las próximas actualizaciones se instalan al iniciar.\n\n3. Activa MyLitleOPT en el conjunto e inicia Stellaris desde Steam. Busca §G(+MLOPT)§! junto a la versión."
+ mlopt_setup_workshop_page: "§HAbrir en Workshop§!"
+ mlopt_setup_body: "$mlopt_setup_bulletin$"
+ mlopt_setup_ok: "Entendido"

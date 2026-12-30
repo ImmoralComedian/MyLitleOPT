@@ -18,6 +18,9 @@ for(const g of cfg.guards)uiCheck(uiBase.add(g.rva),g.bytes);
 for(const s of cfg.sites)uiCheck(uiBase.add(s.rva),s.before);
 for(const p of cfg.overlay120.pointers)if(!uiBase.add(p.rva).readPointer().equals(uiBase.add(p.target)))throw Error('Map120 vtable guard');
 const uiModule=Module.load(cfg.native.path),uiBindings=Memory.alloc(48);
+ if(!Number.isInteger(cfg.mask169)||cfg.mask169<0||cfg.mask169>=4||
+    new NativeFunction(uiModule.getExportByName('choices169'),'uint',['uint'])(cfg.mask169)!==1)
+    throw Error('Invalid startup policy');
 uiBindings.writeU32(1);uiBindings.add(4).writeU32(48);
 cfg.bindings.forEach((rva,i)=>uiBindings.add(8+i*8).writePointer(uiBase.add(rva)));
 if(new NativeFunction(uiModule.getExportByName('configure'),'uint',['pointer'])(uiBindings)!==1)
@@ -52,7 +55,8 @@ function uiRelative(code,opcode,target,rva){
     if(!from.add(delta).equals(target))throw Error('UI66 branch range');
     code.push(opcode,delta&255,(delta>>>8)&255,(delta>>>16)&255,(delta>>>24)&255);
 }
-const uiChanges=cfg.sites.map(s=>{
+const uiChanges=cfg.sites.filter(s=>!(s.kind==='entry'&&cfg.omit169.includes(91))&&
+            !(s.kind==='overlay120'&&(cfg.mask169&1))).map(s=>{
     let after;
     if(s.kind==='entry'){
         const scratch=Memory.alloc(14);scratch.writeByteArray([0xff,0x25,0,0,0,0]);

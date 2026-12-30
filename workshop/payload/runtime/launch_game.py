@@ -76,7 +76,7 @@ def _selection1653(path,build,*,planning=False):
     with path.open('rb') as f:raw=f.read(513)
     if len(raw)>512:raise ValueError('Oversized MyLitleOPT setting')
     obj=json.loads(raw.decode('utf-8-sig'),object_pairs_hook=unique)
-    if not isinstance(obj,dict) or set(obj)!={'build','enable'} or obj['build']!=build:
+    if not isinstance(obj,dict) or set(obj)!={'build','enable'} or obj['build'] not in (build,'e70ee57b67fe3373913da12f28e0bd6dfd994db873bb31b6bb727f4950f65bbc','68d7d259414a0823e09a863488fc020cd53678120bb0d4d22dc6c95e3aa879d8'):
         raise ValueError('Invalid or obsolete MyLitleOPT setting '+path.name)
     choice=obj['enable']
     if choice is False:raise ValueError('Disabled in '+path.name)
@@ -95,12 +95,12 @@ def _policy153(profile,rel,edition,plan):
     try:
         # Native handlers independently
         # validate the current world, player, country and multiplayer state.
-        if (plan.image_mode!='exact' or plan.game_hash!=edition['game_sha256'] or
-                plan.package_version!='165.3' or plan.package_build!=edition['build']):
+        if (not plan.build178(edition['game_sha256']) or
+                plan.package_version!='183.0' or plan.package_build!=edition['build']):
             raise ValueError('Planning requires the exact package and game')
-        if read(profile/'dlc_load.json')['enabled_mods']!=[rel]:
-            raise ValueError('Planning requires MyLitleOPT alone')
-        entry=enabled_package(profile)
+        if not getattr(plan,'profile166',False):
+            raise ValueError('Planning requires an admitted playset')
+        entry=getattr(plan,'entry166',None)
         if not entry or entry[0]!=rel or any(entry[1][k]!=edition[k] for k in
                 ('version','build','game_sha256','compatibility_schema','compatibility_sha256')):
             raise ValueError('Planning descriptor mismatch')
@@ -120,13 +120,13 @@ def _policy154(profile,rel,edition,plan):
     if not plan.enabled(FLEET154):
         return
     try:
-        if (plan.image_mode!='exact' or plan.game_hash!=edition['game_sha256'] or
-                plan.package_version!='165.3' or plan.package_build!=edition['build'] or
+        if (not plan.build178(edition['game_sha256']) or
+                plan.package_version!='183.0' or plan.package_build!=edition['build'] or
                 not plan.enabled('modifier_numeric')):
             raise ValueError('Fleet table requires the exact package, game and fleet handlers')
-        if read(profile/'dlc_load.json')['enabled_mods']!=[rel]:
-            raise ValueError('Fleet table requires MyLitleOPT alone')
-        entry=enabled_package(profile)
+        if not getattr(plan,'profile166',False):
+            raise ValueError('Fleet table requires an admitted playset')
+        entry=getattr(plan,'entry166',None)
         if not entry or entry[0]!=rel or any(entry[1][k]!=edition[k] for k in
                 ('version','build','game_sha256','compatibility_schema','compatibility_sha256')):
             raise ValueError('Fleet table descriptor mismatch')
@@ -143,12 +143,12 @@ def _policy156(profile,rel,edition,plan):
     if not plan.enabled(JOB156):
         return
     try:
-        if (plan.image_mode!='exact' or plan.game_hash!=edition['game_sha256'] or
-                plan.package_version!='165.3' or plan.package_build!=edition['build']):
+        if (not plan.build178(edition['game_sha256']) or
+                plan.package_version!='183.0' or plan.package_build!=edition['build']):
             raise ValueError('Job projection requires the exact package and game')
-        if read(profile/'dlc_load.json')['enabled_mods']!=[rel]:
-            raise ValueError('Job projection requires MyLitleOPT alone')
-        entry=enabled_package(profile)
+        if not getattr(plan,'profile166',False):
+            raise ValueError('Job projection requires an admitted playset')
+        entry=getattr(plan,'entry166',None)
         if not entry or entry[0]!=rel or any(entry[1][k]!=edition[k] for k in
                 ('version','build','game_sha256','compatibility_schema','compatibility_sha256')):
             raise ValueError('Job projection descriptor mismatch')
@@ -164,12 +164,12 @@ def _policy160(profile,rel,edition,plan):
     name='production160'
     if not plan.enabled(name):return
     try:
-        if (plan.image_mode!='exact' or plan.game_hash!=edition['game_sha256'] or
-            plan.package_version!='165.3' or plan.package_build!=edition['build'] or
+        if (not plan.build178(edition['game_sha256']) or
+            plan.package_version!='183.0' or plan.package_build!=edition['build'] or
             not plan.population_supported or not plan.enabled('population_core') or
-            read(profile/'dlc_load.json')['enabled_mods']!=[rel]):
-            raise ValueError('Annual AI production needs the exact single-mod profile and recovery')
-        entry=enabled_package(profile)
+            not getattr(plan,'profile166',False)):
+            raise ValueError('Annual AI production needs the exact admitted playset and recovery')
+        entry=getattr(plan,'entry166',None)
         if not entry or entry[0]!=rel or any(entry[1][k]!=edition[k] for k in
             ('version','build','game_sha256','compatibility_schema','compatibility_sha256')):
             raise ValueError('Annual AI production descriptor mismatch')
@@ -182,12 +182,12 @@ def _policy160(profile,rel,edition,plan):
 def _calendar1601(profile,rel,edition,plan,name):
     if not plan.enabled(name):return
     try:
-        if (plan.image_mode!='exact' or plan.game_hash!=edition['game_sha256'] or
-            plan.package_version!='165.3' or plan.package_build!=edition['build'] or
+        if (not plan.build178(edition['game_sha256']) or
+            plan.package_version!='183.0' or plan.package_build!=edition['build'] or
             not plan.population_supported or not plan.enabled('population_core') or
-            read(profile/'dlc_load.json')['enabled_mods']!=[rel]):
-            raise ValueError('AI calendar needs the exact single-mod profile and recovery')
-        entry=enabled_package(profile)
+            not getattr(plan,'profile166',False)):
+            raise ValueError('AI calendar needs the exact admitted playset and recovery')
+        entry=getattr(plan,'entry166',None)
         if not entry or entry[0]!=rel or any(entry[1][k]!=edition[k] for k in
             ('version','build','game_sha256','compatibility_schema','compatibility_sha256')):
             raise ValueError('AI calendar descriptor mismatch')
@@ -202,12 +202,12 @@ def _ministers162(profile,rel,edition,plan):
     plan.ministers162_admitted=None
     if not plan.enabled(name):return
     try:
-        if (plan.image_mode!='exact' or plan.game_hash!=edition['game_sha256'] or
-            plan.package_version!='165.3' or plan.package_build!=edition['build'] or
+        if (not plan.build178(edition['game_sha256']) or
+            plan.package_version!='183.0' or plan.package_build!=edition['build'] or
             not plan.population_supported or not plan.enabled('population_core') or
-            read(profile/'dlc_load.json')['enabled_mods']!=[rel]):
-            raise ValueError('AI ministers need the exact game, single-mod profile and recovery')
-        entry=enabled_package(profile)
+            not getattr(plan,'profile166',False)):
+            raise ValueError('AI ministers need the exact game, admitted playset and recovery')
+        entry=getattr(plan,'entry166',None)
         if not entry or entry[0]!=rel or any(entry[1][k]!=edition[k] for k in
             ('version','build','game_sha256','compatibility_schema','compatibility_sha256')):
             raise ValueError('AI minister descriptor mismatch')
@@ -222,12 +222,12 @@ def _station163(profile,rel,edition,plan):
     plan.station163_admitted=None
     if not plan.enabled(name):return
     try:
-        if (plan.image_mode!='exact' or plan.game_hash!=edition['game_sha256'] or
-            plan.package_version!='165.3' or plan.package_build!=edition['build'] or
+        if (not plan.build178(edition['game_sha256']) or
+            plan.package_version!='183.0' or plan.package_build!=edition['build'] or
             not plan.enabled('modifier_numeric') or not plan.population_supported or not plan.enabled('population_core') or
-            read(profile/'dlc_load.json')['enabled_mods']!=[rel]):
-            raise ValueError('AI stations need the exact game, single-mod profile and recovery')
-        entry=enabled_package(profile)
+            not getattr(plan,'profile166',False)):
+            raise ValueError('AI stations need the exact game, admitted playset and recovery')
+        entry=getattr(plan,'entry166',None)
         if not entry or entry[0]!=rel or any(entry[1][k]!=edition[k] for k in
             ('version','build','game_sha256','compatibility_schema','compatibility_sha256')):
             raise ValueError('AI station descriptor mismatch')
@@ -272,12 +272,12 @@ def _event1631(profile,rel,edition,plan):
     plan.event1631_admitted=None
     if not plan.enabled(name):return
     try:
-        if (plan.image_mode!='exact' or plan.game_hash!=edition['game_sha256'] or
-            plan.package_version!='165.3' or plan.package_build!=edition['build'] or
+        if (not plan.build178(edition['game_sha256']) or
+            plan.package_version!='183.0' or plan.package_build!=edition['build'] or
             not plan.population_supported or not plan.enabled('population_core') or
-            read(profile/'dlc_load.json')['enabled_mods']!=[rel]):
-            raise ValueError('Open events need the exact game, single-mod profile and recovery')
-        entry=enabled_package(profile)
+            not getattr(plan,'profile166',False)):
+            raise ValueError('Open events need the exact game, admitted playset and recovery')
+        entry=getattr(plan,'entry166',None)
         if not entry or entry[0]!=rel or any(entry[1][k]!=edition[k] for k in
             ('version','build','game_sha256','compatibility_schema','compatibility_sha256')):
             raise ValueError('Open event descriptor mismatch')
@@ -292,12 +292,12 @@ def _evade164(profile,rel,edition,plan):
     plan.evade164_admitted=None
     if not plan.enabled(name):return
     try:
-        if (plan.image_mode!='exact' or plan.game_hash!=edition['game_sha256'] or
-            plan.package_version!='165.3' or plan.package_build!=edition['build'] or
+        if (not plan.build178(edition['game_sha256']) or
+            plan.package_version!='183.0' or plan.package_build!=edition['build'] or
             not plan.population_supported or not plan.enabled('population_core') or
-            read(profile/'dlc_load.json')['enabled_mods']!=[rel]):
-            raise ValueError('AI evasion need the exact game, single-mod profile and recovery')
-        entry=enabled_package(profile)
+            not getattr(plan,'profile166',False)):
+            raise ValueError('AI evasion need the exact game, admitted playset and recovery')
+        entry=getattr(plan,'entry166',None)
         if not entry or entry[0]!=rel or any(entry[1][k]!=edition[k] for k in
             ('version','build','game_sha256','compatibility_schema','compatibility_sha256')):
             raise ValueError('AI evasion descriptor mismatch')
@@ -312,12 +312,12 @@ def _atlas164(profile,rel,edition,plan):
     plan.atlas164_admitted=None
     if not plan.enabled(name):return
     try:
-        if (plan.image_mode!='exact' or plan.game_hash!=edition['game_sha256'] or
-            plan.package_version!='165.3' or plan.package_build!=edition['build'] or
+        if (not plan.build178(edition['game_sha256']) or
+            plan.package_version!='183.0' or plan.package_build!=edition['build'] or
             not plan.enabled('station163') or not plan.population_supported or not plan.enabled('population_core') or
-            read(profile/'dlc_load.json')['enabled_mods']!=[rel]):
-            raise ValueError('System index need the exact game, single-mod profile and recovery')
-        entry=enabled_package(profile)
+            not getattr(plan,'profile166',False)):
+            raise ValueError('System index need the exact game, admitted playset and recovery')
+        entry=getattr(plan,'entry166',None)
         if not entry or entry[0]!=rel or any(entry[1][k]!=edition[k] for k in
             ('version','build','game_sha256','compatibility_schema','compatibility_sha256')):
             raise ValueError('System index descriptor mismatch')
@@ -363,13 +363,13 @@ def _fleet1642(profile,rel,edition,plan,name):
     setattr(plan,name+'_admitted',None)
     if not plan.enabled(name):return
     try:
-        if (plan.image_mode!='exact' or plan.game_hash!=edition['game_sha256'] or
-            plan.package_version!='165.3' or plan.package_build!=edition['build'] or
+        if (not plan.build178(edition['game_sha256']) or
+            plan.package_version!='183.0' or plan.package_build!=edition['build'] or
             (name=='access1642' and not plan.enabled('community_diplomacy')) or
             not plan.population_supported or not plan.enabled('population_core') or
-            read(profile/'dlc_load.json')['enabled_mods']!=[rel]):
-            raise ValueError('AI fleet schedules need the exact game, single-mod profile and recovery')
-        entry=enabled_package(profile)
+            not getattr(plan,'profile166',False)):
+            raise ValueError('AI fleet schedules need the exact game, admitted playset and recovery')
+        entry=getattr(plan,'entry166',None)
         if not entry or entry[0]!=rel or any(entry[1][k]!=edition[k] for k in
             ('version','build','game_sha256','compatibility_schema','compatibility_sha256')):
             raise ValueError('AI fleet schedules descriptor mismatch')
@@ -384,13 +384,13 @@ def _daily165(profile,rel,edition,plan,name):
     setattr(plan,name+'_admitted',None)
     if not plan.enabled(name):return
     try:
-        if (plan.image_mode!='exact' or plan.game_hash!=edition['game_sha256'] or
-            plan.package_version!='165.3' or plan.package_build!=edition['build'] or
+        if (not plan.build178(edition['game_sha256']) or
+            plan.package_version!='183.0' or plan.package_build!=edition['build'] or
             (name=='links165' and not plan.enabled('community_diplomacy')) or
             not plan.population_supported or not plan.enabled('population_core') or
-            read(profile/'dlc_load.json')['enabled_mods']!=[rel]):
-            raise ValueError('Daily optimization need the exact game, single-mod profile and recovery')
-        entry=enabled_package(profile)
+            not getattr(plan,'profile166',False)):
+            raise ValueError('Daily optimization need the exact game, admitted playset and recovery')
+        entry=getattr(plan,'entry166',None)
         if not entry or entry[0]!=rel or any(entry[1][k]!=edition[k] for k in
             ('version','build','game_sha256','compatibility_schema','compatibility_sha256')):
             raise ValueError('Daily optimization descriptor mismatch')
@@ -405,12 +405,12 @@ def _weekly1651(profile,rel,edition,plan,name):
     setattr(plan,name+'_admitted',None)
     if not plan.enabled(name):return
     try:
-        if (plan.image_mode!='exact' or plan.game_hash!=edition['game_sha256'] or
-            plan.package_version!='165.3' or plan.package_build!=edition['build'] or
+        if (not plan.build178(edition['game_sha256']) or
+            plan.package_version!='183.0' or plan.package_build!=edition['build'] or
             not plan.population_supported or not plan.enabled('population_core') or
-            read(profile/'dlc_load.json')['enabled_mods']!=[rel]):
-            raise ValueError('Weekly diplomacy needs the exact game, single-mod profile and recovery')
-        entry=enabled_package(profile)
+            not getattr(plan,'profile166',False)):
+            raise ValueError('Weekly diplomacy needs the exact game, admitted playset and recovery')
+        entry=getattr(plan,'entry166',None)
         if not entry or entry[0]!=rel or any(entry[1][k]!=edition[k] for k in
             ('version','build','game_sha256','compatibility_schema','compatibility_sha256')):
             raise ValueError('Weekly diplomacy descriptor mismatch')
@@ -425,13 +425,13 @@ def _regen1652(profile,rel,edition,plan,name):
     setattr(plan,name+'_admitted',None)
     if not plan.enabled(name):return
     try:
-        if (plan.image_mode!='exact' or plan.game_hash!=edition['game_sha256'] or
-            plan.package_version!='165.3' or plan.package_build!=edition['build'] or
+        if (not plan.build178(edition['game_sha256']) or
+            plan.package_version!='183.0' or plan.package_build!=edition['build'] or
             (name=='regen1652' and not plan.enabled('community_diplomacy')) or
             not plan.population_supported or not plan.enabled('population_core') or
-            read(profile/'dlc_load.json')['enabled_mods']!=[rel]):
-            raise ValueError('Ship regeneration needs the exact game, single-mod profile and recovery')
-        entry=enabled_package(profile)
+            not getattr(plan,'profile166',False)):
+            raise ValueError('Ship regeneration needs the exact game, admitted playset and recovery')
+        entry=getattr(plan,'entry166',None)
         if not entry or entry[0]!=rel or any(entry[1][k]!=edition[k] for k in
             ('version','build','game_sha256','compatibility_schema','compatibility_sha256')):
             raise ValueError('Ship regeneration descriptor mismatch')
@@ -470,10 +470,31 @@ def sources(runtime,edition,raw,compatibility=None):
         if name=='production160' and (compatibility is None or
             getattr(compatibility,'production160_admitted',None)!=edition['build']):continue
         if (name in PLANNING153 or name in (FLEET154,JOB156)) and compatibility is None:continue
+        if name in ('flagscan172','expiry172','shipload172') and compatibility is None:continue
+        if name.startswith('month173_'):
+            if compatibility is None:continue
+            if (not compatibility.build178(edition['game_sha256']) or
+                compatibility.package_version!=edition['version'] or compatibility.package_build!=edition['build'] or
+                not getattr(compatibility,'profile166',False)):
+                compatibility.disable(name,'Monthly forecasts need the exact build and a verified profile')
+                continue
         if compatibility is not None and not compatibility.enabled(name):continue
         folder=runtime/'adapters'
         try:
             cfg=restore_cfg(read(folder/(name+'.json')),raw,runtime)
+            if name.startswith('month173_'):
+                for offset,length,checksum in cfg.pop('footprints'):
+                    part=raw[offset:offset+length]
+                    if len(part)!=length or digest(part)!=checksum:raise ValueError('Changed monthly caller')
+                known={n for n,_ in result}
+                if not set(compatibility.policy['nodes'][name]['requires'])-{'_core'}<=known:
+                    raise ValueError('Missing lifecycle or provider')
+            if name=='community_diplomacy':cfg['sight169']='vision136' not in getattr(compatibility,'options166',{}).get('off169',())
+            from content import pick169
+            pick169(name,cfg,compatibility)
+            disabled169=getattr(compatibility,'options166',{}).get('off169',())
+            if name=='community_diplomacy' and 'economy138' in disabled169:cfg['economy138']['mode']=0
+            if name=='ui_common' and 'input135' in disabled169:cfg['input135']['mode']=0
             body=(folder/(name+'.js')).read_text(encoding='utf-8')
         except Exception as error:
             if compatibility is None:raise
@@ -484,8 +505,17 @@ def sources(runtime,edition,raw,compatibility=None):
         result=[(n,s) for n,s in result if compatibility.enabled(n)]
     return result
 
-def native(game,args,profile,scripts,info,runtime,compatibility=None):
+def confirmed_priority(childproc):
+    """Only show a star for a verified High job and main thread at +2."""
     from win_owned import k,HIGH_PRIORITY_CLASS,process_priority
+    if childproc.priority_policy!='job_high_main15_workers13':
+        return False
+    # priority_lock has already declared GetThreadPriority and checked the job.
+    return (process_priority(childproc.pi.process,None)==HIGH_PRIORITY_CLASS
+            and k.GetThreadPriority(childproc.pi.thread)==2)
+
+def native(game,args,profile,scripts,info,runtime,compatibility=None):
+    from win_owned import k,HIGH_PRIORITY_CLASS
     from worker_start460 import GatedChildJob
     from system_loader import install_agents,selected_systems
     from compatibility import SegmentFailure
@@ -502,7 +532,7 @@ def native(game,args,profile,scripts,info,runtime,compatibility=None):
         lifetime_info=lifetime.exports_sync.ready()
         if not lifetime_info['installed']: raise RuntimeError('CRT lifetime guard was rejected')
         installed=install_agents(childproc.session,scripts,childproc.tid,agents,records=read(runtime/'system_bindings460.json'))
-        boosted=process_priority(childproc.pi.process,None)==HIGH_PRIORITY_CLASS
+        boosted=confirmed_priority(childproc)
         annotation={'label':None}
         if compatibility is None or compatibility.enabled('_marker'):
             installing='_marker'
@@ -513,8 +543,18 @@ def native(game,args,profile,scripts,info,runtime,compatibility=None):
             agents.append(marker);marker.load()
             annotation=marker.exports_sync.ready()
             if not annotation['installed']: raise RuntimeError('Version marker was rejected')
+        if compatibility is not None and compatibility.enabled('settings167'):
+            installing='settings167'
+            import settings167
+            needed={k for k in read(runtime/'edition.json')['settings167']['order'] if compatibility.enabled(k)}
+            needed.update(n for n in ('community_diplomacy','ui_common') if compatibility.enabled(n))
+            if 'atlas164' in needed:needed.discard('station163')
+            if not needed<=set(installed):raise ValueError('Missing prepared component')
+            settings167.install(childproc.session,agents,runtime,profile,game,compatibility,info['settings167'],boosted=boosted)
+        installing='_core'
         data=dict(enabled=True,shutdown_lifetime=lifetime_info,components=installed,systems=selected_systems(installed),version_marker=annotation['label'],ui_compat=info,
-                  worker_count='engine_default',cpu_policy='os_default',priority_class=childproc.priority_class,priority_policy=childproc.priority_policy)
+                  worker_count='engine_default',cpu_policy='os_default',priority_class=childproc.priority_class,
+                  priority_policy=childproc.priority_policy,priority_confirmed=boosted)
         if compatibility is not None:
             data['compatibility']=compatibility.report()
         status(profile,'running',pid=childproc.pid,**data)
@@ -549,6 +589,8 @@ def _orbital_warning151(profile):
         'Experimental AI extraction was available in this profile. Station recovery is currently unavailable. '
         'Do not open a converted campaign. Recovery requires a compatible MyLitleOPT build. '
         'Continue for a new campaign or a save without active automatic extraction?')
+    from setup_notice import translation175
+    msg=translation175(game_language(profile)[2:]).get('mining',msg)
     return ctypes.windll.user32.MessageBoxW(None,msg,'MyLitleOPT 151',0x134)==6
 
 def _orbital_check151(profile,mode,build=None):
@@ -566,6 +608,41 @@ def compatible_launch(game,args,profile,rel,runtime,edition,raw):
     from compatibility import plan,run_attempts,check_launch_file
     from dlc_components import select_components
     result=plan(runtime,edition,raw,game.parent)
+    if (result.image_mode=='unsupported' and '_core' not in result.input_failures177 and
+            result.disabled.get('_core','').startswith(('PE layout/headers changed','Shared or unclassified image changed',
+                                                        'Reported variant failed the protected image checks'))):
+        # A Win64 executable with an incompatible layout or shared section
+        # may still accept ordinary data. Never grant a native capability.
+        from ai_population_notice import confirm_data177
+        try:
+            path=child(runtime,'portable177.py')
+            contract=result.policy.get('portable177',{})
+            if contract.get('schema')!=1 or digest(path.read_bytes())!=contract.get('module'):
+                raise ValueError('File-only compatibility module changed')
+            import portable177
+            preview=portable177.preview(profile,rel,game.parent,runtime,edition,result)
+        except (ValueError,OSError,ImportError,SyntaxError,KeyError,TypeError):
+            preview=None
+            result.portable177=dict(active=[],pending=[],outputs=[],skipped={'profile':'module_unavailable'})
+        if preview is not None:
+            result.save(profile)
+            if not confirm_data177(profile,result.portable177):
+                result.portable177.update(pending=[],consent='declined')
+                result.save(profile)
+                status(profile,'compatibility_declined',enabled=False,compatibility=result.report())
+                return 0
+            result.portable177['consent']='accepted'
+            try:
+                return portable177.publish(profile,rel,game,runtime,edition,result,preview,
+                    projection,_orbital_check151,status,lambda:subprocess.call([game,*args],cwd=game.parent))
+            except Exception:
+                result.portable177.update(active=[],pending=[],outputs=[],stopped=True)
+                result.save(profile)
+                status(profile,'data_launch_stopped',enabled=False,compatibility=result.report())
+                raise
+    from content import configure166,stable166,choose168
+    configure166(profile,rel,game.parent,result)
+    result.entry166=enabled_package(profile) if result.profile166 else None
     _policy153(profile,rel,edition,result)
     _policy154(profile,rel,edition,result)
     _policy156(profile,rel,edition,result)
@@ -583,9 +660,13 @@ def compatible_launch(game,args,profile,rel,runtime,edition,raw):
     _atlas164(profile,rel,edition,result)
     _ministers162(profile,rel,edition,result)
     for name in ('science1601','designation1601'):_calendar1601(profile,rel,edition,result,name)
-    population_confirmed=False
+    confirmed_fallback=None
     def attempt(current):
-        nonlocal population_confirmed
+        nonlocal confirmed_fallback
+        choose168(current)
+        stable166(profile,rel,game.parent,current)
+        if current.profile166 and enabled_package(profile)!=current.entry166:
+            raise ValueError('Package changed during admission')
         _policy153(profile,rel,edition,current)
         _policy154(profile,rel,edition,current)
         _policy156(profile,rel,edition,current)
@@ -681,13 +762,23 @@ def compatible_launch(game,args,profile,rel,runtime,edition,raw):
                 current.disable(name,'Missing ship update or changed installation order')
                 scripts=[(k,v) for k,v in scripts if current.enabled(k)]
         current.save(profile)
-        if not current.population_supported and not population_confirmed:
+        fallback='population' if current.enabled('_core') else 'core'
+        if not current.population_supported and confirmed_fallback!=fallback:
             from ai_population_notice import confirm_without_population_adapter
-            if not confirm_without_population_adapter(profile,compatibility=True):
-                status(profile,'population_recovery_required',enabled=False,compatibility=current.report())
+            if not confirm_without_population_adapter(profile,compatibility=True,disabled=current.disabled):
+                state='compatibility_declined' if fallback=='core' else 'population_recovery_required'
+                status(profile,state,enabled=False,compatibility=current.report())
                 return 0
-            population_confirmed=True
+            confirmed_fallback=fallback
+        choose168(current)
         with projection(profile,rel,runtime,game.parent,compatibility=current) as info:
+            # If the optional UI disappeared while projecting, a disabled
+            # handler must never be started in its default-on state. Rebuild
+            # the selection with only the physical allow list, before resume.
+            if not current.enabled('settings167') and getattr(current,'options166',{}).get('prepared_only'):
+                from compatibility import SegmentFailure
+                raise SegmentFailure('settings167','Unsupported settings view, reselect without dormant hooks')
+            choose168(current)
             current.save(profile)
             if not _orbital_check151(profile,info["mining151"]["mode"],current.package_build):
                 status(profile,'station_recovery_required',enabled=False,compatibility=current.report())
@@ -699,6 +790,11 @@ def compatible_launch(game,args,profile,rel,runtime,edition,raw):
                 code=subprocess.call([game,*args],cwd=game.parent)
                 status(profile,'closed',enabled=False,exit_code=code,compatibility=current.report())
                 return code
+            stable166(profile,rel,game.parent,current)
+            if any(not current.enabled(k) for k,_ in scripts):
+                from compatibility import SegmentFailure
+                raise SegmentFailure(next(k for k,_ in scripts if not current.enabled(k)),
+                                     'Selection changed while preparing content')
             check_launch_file(game,current)
             return native(game,args,profile,scripts,info,runtime,current)
     return run_attempts(result,attempt,lambda:result.save(profile))

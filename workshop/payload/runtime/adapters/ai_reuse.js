@@ -12,7 +12,7 @@ function preparationRelays(base,module){
   return {at,before:s.before,bytes:[0xe8,d&255,(d>>>8)&255,(d>>>16)&255,(d>>>24)&255]};
  });
  if(!Memory.protect(page,size,'r-x'))throw Error('Preparation relay protection');
- return {page,patches};
+ return {page,patches:patches.filter((_,i)=>!cfg.omit169.includes([0,55,55,55,0,56,56][i]))};
 }
 function preparationCommit(patches,write=Memory.patchCode){
  const applied=[];
@@ -32,6 +32,9 @@ function preparationInstall(base){
  for(const s of cfg.sites)preparationCheck(base.add(s.site),s.before);
  for(const e of [...cfg.unity123.entries,...cfg.campaign128.entries,...cfg.civilian129.entries])preparationCheck(base.add(e.rva),e.before);
  const module=Module.load(cfg.native.path),attempted=[],originals=[];
+ if(!Number.isInteger(cfg.mask169)||cfg.mask169<0||cfg.mask169>=16||
+    new NativeFunction(module.getExportByName('choices169'),'uint',['uint'])(cfg.mask169)!==1)
+    throw Error('Invalid startup policy');
  if(new NativeFunction(module.getExportByName('configure'),'uint',['pointer','pointer'])(base,Module.getGlobalExportByName('GetCurrentThreadId'))!==1)throw Error('Preparation configure');
  const {page,patches}=preparationRelays(base,module);
  let bindings;

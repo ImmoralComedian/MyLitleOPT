@@ -172,7 +172,7 @@ function calendarRestore(applied,write){
 function calendarCommit(prepared,write=Memory.patchCode){
  const applied=[];calendarFailed.push(prepared);
  try{
-  for(const gate of prepared.gates){
+  if(!cfg.omit169.includes(48))for(const gate of prepared.gates){
    applied.push(gate);write(gate.at,gate.before.length,p=>p.writeByteArray(gate.patch));calendarCheck(gate.at,gate.patch);
   }
  }catch(error){

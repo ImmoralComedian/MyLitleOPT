@@ -134,6 +134,7 @@ function routePrepare(base,module,register=routeRegister){
  for(const [part,target] of [[cfg.access,access.page],[cfg.edge,edge.page],[cfg.validation,relay]]){
   for(const s of part.sites){const at=base.add(s.site);patches.push({at,before:s.before,bytes:routeCall(at,target)});}
  }
+ const routeCount=patches.length;
  const resetRelay=page.add(0x520);resetRelay.writeByteArray([0xff,0x25,0,0,0,0]);resetRelay.add(6).writePointer(module.reset);
  if(cfg.movement.policy!=='ignore_route_danger')throw Error('Unknown movement policy');
  for(const s of cfg.movement.danger)patches.push({at:base.add(s.site),before:s.before,bytes:s.after});
@@ -142,6 +143,7 @@ function routePrepare(base,module,register=routeRegister){
   if(bytes.length>s.size)throw Error('Movement reset patch bound');while(bytes.length<s.size)bytes.push(0x90);
   patches.push({at,before:s.before,bytes});
  }
+ const dangerCount=cfg.movement.danger.length;
  let flightOffset=0x540;const flightRelays={};
  for(const s of cfg.flight137.sites){
   if(!flightRelays[s.export]){
@@ -153,7 +155,7 @@ function routePrepare(base,module,register=routeRegister){
  }
  if(!Memory.protect(page,Process.pageSize,'r-x'))throw Error('Route page protection');
  if(!register(edge.table,edge.page))throw Error('Route unwind registration failed');
- return {base,page,module,access,edge,relay,patches};
+ return {base,page,module,access,edge,relay,patches:patches.filter((_,i)=>!cfg.omit169.includes(i<routeCount?52:i<routeCount+dangerCount?53:54))};
 }
 function routeRestore(prepared,applied,write,unregister){
  const failures=[];

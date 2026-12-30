@@ -4,7 +4,7 @@ namespace = mlopt130
 # can_generate_ideology trigger uses ROOT in its communications check.
 event = {
  id = mlopt130.1 hide_window = yes is_triggered_only = yes
- trigger = { has_force_of_will_dlc = yes years_passed >= 10 }
+ trigger = { has_force_of_will_dlc = yes ideologies_enabled = yes years_passed >= 10 }
  immediate = {
   every_country = {
    limit = { is_ai = yes is_country_type = default }
@@ -23,7 +23,7 @@ event = {
 country_event = {
  id = mlopt130.2 hide_window = yes is_triggered_only = yes
  trigger = {
-  has_force_of_will_dlc = yes years_passed >= 10
+  has_force_of_will_dlc = yes ideologies_enabled = yes years_passed >= 10
   is_ai = yes is_country_type = default
  }
  immediate = {
@@ -47,7 +47,7 @@ country_event = {
 
 event = {
  id = mlopt130.3 hide_window = yes is_triggered_only = yes
- trigger = { has_force_of_will_dlc = yes years_passed >= 10 }
+ trigger = { has_force_of_will_dlc = yes ideologies_enabled = yes years_passed >= 10 }
  immediate = {
   random_country = {
    limit = { is_ai = yes is_country_type = default }
@@ -61,7 +61,7 @@ event = {
 country_event = {
  id = mlopt130.4 hide_window = yes is_triggered_only = yes
  trigger = {
-  has_force_of_will_dlc = yes years_passed >= 10
+  has_force_of_will_dlc = yes ideologies_enabled = yes years_passed >= 10
   is_ai = yes is_country_type = default
  }
  immediate = {

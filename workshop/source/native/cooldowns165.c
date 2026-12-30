@@ -1,3 +1,33 @@
+/* 168. Settings for already admitted code. The optional settings adapter binds
+ * one aligned word owned by a process-lifetime DLL before simulation starts.
+ * The word is published with one store. No worker calls JS, IO or the UI.
+ * Without that adapter the launcher's ordinary filtered selection still applies. */
+#include <stdint.h>
+#define MLO168_ALL 0xfffffu
+static _Alignas(8) uint64_t local168=UINT64_C(0x1000fffff);
+static uint64_t *word168=&local168;
+static unsigned limit168=MLO168_ALL;
+static unsigned bound168;
+static inline uint64_t read168(void){return __atomic_load_n(word168,__ATOMIC_ACQUIRE);}
+static inline unsigned on168(unsigned n){return (unsigned)(read168()>>n)&1u;}
+__declspec(dllexport) uint64_t *mlo168_word(void){return &local168;}
+__declspec(dllexport) unsigned mlo168_bind(uint64_t *addr,unsigned mask){
+    if(bound168||!addr||((uintptr_t)addr&7u)||mask>MLO168_ALL)return 0;
+    word168=addr;limit168=mask;bound168=1;
+    return 168;
+}
+__declspec(dllexport) unsigned mlo168_publish(unsigned mask){
+    if(!bound168||word168!=&local168||(mask&~limit168)||
+       ((mask&(1u<<12))&&!(mask&(1u<<9))))return 0;
+    uint64_t v=read168();
+    if((unsigned)v!=mask){
+        if((v>>32)==UINT32_MAX)return 0;
+        __atomic_store_n(word168,((v>>32)+1)*UINT64_C(0x100000000)+mask,__ATOMIC_RELEASE);
+    }
+    return 168;
+}
+__declspec(dllexport) unsigned mlo168_status(void){return (unsigned)read168();}
+
 /* 165.0. Read only the current registry, including full ID generation. */
 #include <stdint.h>
 #include <stdatomic.h>
@@ -63,7 +93,7 @@ static inline uint32_t nativeDate165(B *d){
 }
 EXP void cooldowns165(B *dates,B *capturedWorld){
     B *base=base165,*ship=dates-0x1050,*world=daily165(base);
-    if(!world||world!=capturedWorld){
+    if(!on168(16)||!world||world!=capturedWorld){
         /* Reproduce the first inline comparison with its original calendar
            helpers. The second comparison is its unmodified native function. */
         B *w=capturedWorld;

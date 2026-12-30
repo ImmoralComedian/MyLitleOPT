@@ -78,24 +78,27 @@ static int open_owner(U8 *country,U8 *owner,int category){
     }
     return no_expulsion(country,owner);
 }
-/* Full generational IDs, only in a single callback-free part of one route.
-   The occupancy mask avoids clearing 16 pointers after each native query.
-   A collision costs one lookup and never authorizes a different owner. */
-typedef struct {U32 used,ids[16];} RouteOwners;
+/* M052. Complete owner IDs, including their generation, for this pure
+   prefix only. The caller clears the mask after every native permission
+   check, even when that check allowed access. No pointers leave this call. */
+typedef struct {U32 used,ids[32];} RouteOwners;
 static int preauthorized(U8 *country,U8 *system,int category,RouteOwners *owners){
     if(PTR(PTR(system,0),8)!=game+0x1c9600)return 0;
     U32 index=U32AT(system,8)&0xffffff;
-    /* The original comparison is signed, unlike the country DB index. */
     if((I32)index<I32AT(country,0x20c)&&
        (PTR(country,0x200)[(U64)index*2]&16))return 1;
-    /* 7ef7c0 accepts the same country after its pure validity method. */
-    U32 id=U32AT(system,0x1598),slot=(id^(id>>4)^(id>>16))&15;
+    U32 id=U32AT(system,0x1598),slot=(id^(id>>5)^(id>>16))&31;
     U32 bit=1u<<slot;
-    if((owners->used&bit) && owners->ids[slot]==id)return 1;
+    if((owners->used&bit)&&owners->ids[slot]==id)return 1;
     U8 *owner=resolve(0x335a1e8,0x3358118,id,0x20);
-    if(owner==country || constant_false(PTR(PTR(owner,0x18),8)))return 1;
-    if(!open_owner(country,owner,category))return 0;
-    if(U32AT(owner,0x20)==id){owners->ids[slot]=id;owners->used|=bit;}
+    /* Both earlier pure exits (own territory and constant-false sentinel)
+       are independent of the current system after the two checks above.
+       A fallback for a mismatched generation never authorizes other IDs. */
+    if(owner!=country&&!constant_false(PTR(PTR(owner,0x18),8))){
+        if(!open_owner(country,owner,category))return 0;
+        if(U32AT(owner,0x20)!=id)return 1;
+    }
+    owners->ids[slot]=id;owners->used|=bit;
     return 1;
 }
 
@@ -117,7 +120,16 @@ __declspec(dllexport) U8 validate_route(U8 *route,U8 *fleet){
             previous=system;
             /* A proven pure step cannot replace the vector. Consume only
                consecutive identical full IDs inside the live element count. */
-            while(i+1<count && U32AT(points,(U64)(i+1)*0x30+0x20)==system_id)++i;
+            if(i+1<count&&U32AT(points,(U64)(i+1)*0x30+0x20)==system_id){
+                ++i;
+                while(count-i>4){
+                    const U8 *p=points+(U64)(i+1)*0x30+0x20;
+                    if(U32AT(p,0)!=system_id||U32AT(p,0x30)!=system_id||
+                       U32AT(p,0x60)!=system_id||U32AT(p,0x90)!=system_id)break;
+                    i+=4;
+                }
+                while(i+1<count&&U32AT(points,(U64)(i+1)*0x30+0x20)==system_id)++i;
+            }
             continue;
         }
         /* Never restart a prefix: retain the original order and denial point.

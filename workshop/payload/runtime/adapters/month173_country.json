@@ -1,0 +1,13 @@
+{
+  "world": 53844888,
+  "channel": 152,
+  "module": "modifiers174_d31cd4f6ed3cbea9.dll",
+  "clock": "community_diplomacy181_bea50f8a67f427cd.dll",
+  "epoch": 101120,
+  "required": {
+    "month173_bind": 4128,
+    "month173_stats": 4096
+  },
+  "sites": [],
+  "footprints": []
+}

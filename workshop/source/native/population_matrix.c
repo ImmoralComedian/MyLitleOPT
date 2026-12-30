@@ -1,3 +1,53 @@
+#define M_CHANNEL 154
+/* 173.0. Shared by nine independent DLLs. Initialization only before game
+   start. No game address from a previous call is ever dereferenced.
+   The worker owns a static record, never calls the engine or reads its clock.
+   Only the foreground admission code below touches live objects. */
+#include <stdint.h>
+typedef unsigned char MByte;
+typedef uint32_t MU;
+typedef uint64_t MQ;
+#define MX __declspec(dllexport)
+#define MP(x,i) (*(MByte**)((MByte*)(x)+(i)))
+#define MD(x,i) (*(MU*)((MByte*)(x)+(i)))
+#define MLOAD(x) __atomic_load_n(&(x),__ATOMIC_ACQUIRE)
+#define MSTORE(x,y) __atomic_store_n(&(x),(y),__ATOMIC_RELEASE)
+typedef void (*MTask)(void *,void *);
+typedef int (*MSubmit)(MTask,void *,void *);
+typedef struct {MQ epoch,world;MU day,month;} MNow;
+static MQ *m_epoch;
+static MByte *m_base;
+static MSubmit m_submit;
+static _Alignas(64) MQ m_count[12];
+static inline void m_inc(MU i){__atomic_fetch_add(m_count+i,1,__ATOMIC_RELAXED);}
+MX MQ month173_stats(MU i){return i<12?MLOAD(m_count[i]):0;}
+MX MU month173_bind(MByte *base_,MQ *epoch_,MSubmit queue_,MU channel){
+    if(m_base||!base_||!epoch_||((uintptr_t)epoch_&7)||!queue_||channel!=M_CHANNEL)return 0;
+    m_epoch=epoch_;m_submit=queue_;m_base=base_;return 173;
+}
+static inline MU m_hash(MQ a){a^=a>>29;a*=UINT64_C(0x9e3779b97f4a7c15);return (MU)(a^(a>>32));}
+static inline int m_now(MNow *n){
+    MByte *b=m_base;
+    if(!b)return 0;
+    MByte *w=MP(b,0x3359b98),*app=MP(b,0x335a3d8);
+    if(!w||!app||app[0x180]||w[0xa0]!=1||MD(w,8)>=10||b[0x339b42b]||b[0x33502e0]||
+       b[0x2a43207]||b[0x2a431f3]||b[0x2a43205]||!b[0x2a431f2])return 0;
+    MU hour=MD(w,0xc0);
+    if(hour<43800000u||hour>INT32_MAX)return 0;
+    n->world=(uintptr_t)w;n->epoch=MLOAD(*m_epoch);
+    n->day=(hour-43800000u)/24;n->month=n->day/30;
+    return n->epoch!=0;
+}
+static inline MByte *m_resolve(MU db,MU id,MU off){
+    MByte *reg=MP(m_base,db);MU slot=id&0xffffff;
+    if(!reg||id==UINT32_MAX||!MP(reg,24)||MD(reg,32)>0x1000000||slot>=MD(reg,32))return 0;
+    MByte *v=MP(MP(reg,24),16ull*slot+8);return v&&MD(v,off)==id?v:0;
+}
+static inline MByte *m_ai(MU id){
+    MByte *c=m_resolve(0x335a1e8,id,0x20);
+    return c&&c!=MP(m_base,0x3358118)&&!MD(c,0x361c)&&MP(c,0)==m_base+0x258c188?c:0;
+}
+
 /* Exact incremental stable ordering of freshly evaluated job matrix rows.
  * Own implementation; no worker, clock, telemetry, or saved-game changes. */
 #include <stdint.h>
@@ -165,6 +215,180 @@ static __attribute__((noinline)) int repair148(Scratch148 *l,const Key *keys,uin
     merge(keys,l->retained,kept,sorted,rest,order);
     return 1;
 }
+/* Sort the tail of a large, disjoint job workspace while the caller owns
+   the front. Keys and a stable permutation only. No worker reads a Row,
+   a live pointer, a cache lane or a parent stack. No wait on completion. */
+/* Branchless prefix check when the previous order is reusable.
+   Negative ranks still have the single canonical all-zero key. */
+static inline uint64_t m_diff(const Row *r,const Key *k){
+    uint32_t word;
+    __builtin_memcpy(&word,(const Byte *)r+20,4);
+    uint64_t use=(uint64_t)((word>>15)&1u)-1u;
+    return (((uint64_t)r->weight&use)^(uint64_t)k->weight)|
+           (((uint32_t)r->count&(uint32_t)use)^(uint32_t)k->count)|
+           ((((word&0x27fffu)+1u)&(uint32_t)use)^k->priority);
+}
+
+static inline MU m_prefix(const Row *rows,const Key *keys,MU n){
+    MU i=0;
+    for(;i+4<=n;i+=4){
+        uint64_t diff=m_diff(rows+i,keys+i)|m_diff(rows+i+1,keys+i+1)|
+            m_diff(rows+i+2,keys+i+2)|m_diff(rows+i+3,keys+i+3);
+        if(diff)break;
+    }
+    return i;
+}
+enum { MJobs=8, MWidth=4, MMinimum=768 };
+typedef struct {
+    _Alignas(64) MU state,n,second;
+    Key keys[MAX_ROWS];
+    uint16_t left[MAX_ROWS],right[MAX_ROWS];
+    Row result[MAX_ROWS];
+} MJob;
+typedef struct { MJob *job;MU index; } MLease;
+/* 181. Stable projection of already ascending dirty indices. All ranks
+   outside the compact domain keep the ordinary comparison sort. Splitting
+   by exact priority preserves every secondary comparison and input tie.
+   Scratch is owned by the lane, or is a worker's private pair of arrays. */
+static inline unsigned bucket181(uint32_t p){
+    if(!p)return 64;
+    p--;
+    return (p&~0x2001fu)?65u:31u-(p&31u)+(p&0x20000u?0u:32u);
+}
+static __attribute__((noinline)) uint16_t *priority181(Scratch148 *l,const Key *keys,unsigned n,const MU *state){
+    if(n<128)return sort_dirty(l,keys,n);
+    /* A homogeneous priority cannot benefit from the histogram. This
+       prediction only chooses the algorithm, never an ordering. */
+    uint32_t first=keys[l->dirty[0]].priority;
+    if(first){
+        unsigned i=1;
+        while(i<8&&keys[l->dirty[i]].priority==first)i++;
+        if(i==8)return sort_dirty(l,keys,n);
+    }
+    uint16_t ends[65];
+    for(unsigned b=0;b<65;b++)ends[b]=0;
+    for(unsigned i=0;i<n;i++){
+        unsigned b=bucket181(keys[l->dirty[i]].priority);
+        if(b>=65)return sort_dirty(l,keys,n);
+        ends[b]++;
+    }
+    if(ends[64]==n)return l->dirty;
+    unsigned sum=0;
+    for(unsigned b=0;b<65;b++){
+        unsigned size=ends[b];
+        if(size==n)return sort_dirty(l,keys,n);
+        ends[b]=(uint16_t)sum;
+        sum+=size;
+    }
+    if(state&&MLOAD(*state)==3)return 0;
+    uint16_t *out=l->temporary;
+    for(unsigned i=0;i<n;i++){
+        uint16_t at=l->dirty[i];
+        out[ends[bucket181(keys[at].priority)]++]=at;
+    }
+    unsigned start=0;
+    for(unsigned b=0;b<64;b++){
+        unsigned size=ends[b]-start;
+        if(size>1){
+            if(state&&MLOAD(*state)==3)return 0;
+            Scratch148 part={0,0,0,out+start,l->dirty+start,0};
+            uint16_t *sorted=sort_dirty(&part,keys,size);
+            if(sorted!=out+start)for(unsigned j=0;j<size;j++)out[start+j]=sorted[j];
+        }
+        start=ends[b];
+    }
+    return out; /* Canonical negative ranks already have their final input order. */
+}
+
+static MJob m_jobs[MJobs];
+static MQ m_hints[256];
+static void m_sort(void *unused,void *arg){
+    (void)unused;MJob *job=arg;
+    if(MLOAD(job->state)==3){MSTORE(job->state,0);return;}
+    for(MU i=0;i<job->n;i++)job->left[i]=(uint16_t)i;
+    Scratch148 tmp={0,0,0,job->left,job->right,0};
+    uint16_t *result=priority181(&tmp,job->keys,job->n,&job->state);
+    if(!result){MSTORE(job->state,0);return;}
+    job->second=result==job->right;
+    m_inc(1);
+    MU state=1;
+    if(!__atomic_compare_exchange_n(&job->state,&state,2,0,__ATOMIC_RELEASE,__ATOMIC_RELAXED))
+        MSTORE(job->state,0);
+}
+static MJob *m_dispatch(Row *rows,MU n,MU id){
+    /* Warm incremental sorts are usually cheaper than copying. This
+       sample can only opt out of scheduling, never authorize reuse. */
+    MU slot=m_hash(id)&255;
+    MQ hint=((MQ)id<<32)|n;
+    for(MU i=0;i<6;i++){
+        Key k=key(rows+(i*(n-1))/5);
+        hint=(hint^k.weight^k.priority^((MQ)(MU)k.count<<32))*UINT64_C(0x9e3779b97f4a7c15);
+    }
+    if(__atomic_load_n(m_hints+slot,__ATOMIC_RELAXED)==hint ||
+       __atomic_exchange_n(m_hints+slot,hint,__ATOMIC_RELAXED)==hint)return 0;
+    /* Samples can only decline a speculative submission. A nondecreasing
+       prefix needs no worker. The caller still evaluates every current key. */
+    unsigned prefix=1;
+    Key prev=key(rows);
+    for(;prefix<32;prefix++){
+        Key pair[2]={prev,key(rows+prefix)};
+        if(before(pair,1,0))break;
+        prev=pair[1];
+    }
+    if(prefix==32)return 0;
+    for(MU i=0;i<MJobs;i++){
+        MJob *job=&m_jobs[(slot+i)%MJobs];
+        MU zero=0;
+        if(!__atomic_compare_exchange_n(&job->state,&zero,4,0,__ATOMIC_ACQUIRE,__ATOMIC_RELAXED))continue;
+        job->n=n;
+        for(MU j=0;j<n;j++)job->keys[j]=key(rows+j);
+        m_inc(0);m_inc(4);
+        MSTORE(job->state,1);
+        if(m_submit(m_sort,job,0))return job;
+        m_inc(5);MSTORE(job->state,0);return 0;
+    }
+    return 0;
+}
+__attribute__((noinline)) static MU m_start_jobs(MLease *pending,Range *ranges,Row *rows,int count,MNow *stamp){
+    if(count<3||count>512||!m_now(stamp))return 0;
+    int end=0;
+    MQ total=0;
+    for(int i=0;i<count;i++){
+        if(ranges[i].begin<end)return 0;
+        end=ranges[i].begin+ranges[i].count;
+        if(ranges[i].count>32&&ranges[i].count<=MAX_ROWS)total+=ranges[i].count;
+    }
+    if(total<3*MMinimum)return 0;
+    MU scheduled=0;
+    MQ left=total;
+    for(int i=count-1;i>0&&scheduled<MWidth;i--){
+        Range r=ranges[i];
+        if(r.count<=32||r.count>MAX_ROWS)continue;
+        left-=r.count;
+        if(3*left<total)break;
+        if(r.count<MMinimum)continue;
+        MJob *j=m_dispatch(rows+r.begin,r.count,r.id);
+        if(j)pending[scheduled++]=(MLease){j,(MU)i};
+    }
+    return scheduled;
+}
+static int m_collect(MJob *job,Row *rows,const MNow *stamp){
+    MU expected=1;
+    if(__atomic_compare_exchange_n(&job->state,&expected,3,0,__ATOMIC_ACQ_REL,__ATOMIC_ACQUIRE)){
+        /* Late task owns cleanup. Its slot cannot be reused until then. */
+        m_inc(2);return 0;
+    }
+    MNow current;
+    int ok=expected==2&&m_now(&current)&&current.world==stamp->world&&current.day==stamp->day&&current.epoch==stamp->epoch;
+    if(ok){
+        const uint16_t *idx=job->second?job->right:job->left;
+        for(MU j=0;j<job->n;j++)job->result[j]=rows[idx[j]];
+        for(MU j=0;j<job->n;j++)rows[j]=job->result[j];
+        m_inc(3);
+    }else m_inc(2);
+    MSTORE(job->state,0);return ok;
+}
+
 static int update(Row *rows,unsigned n,uint32_t id){
     /* Keep all original low bits to preserve lane and distinct-slot
      * guarantees even across unrelated id domains. */
@@ -188,7 +412,7 @@ static int update(Row *rows,unsigned n,uint32_t id){
         nd=n;
     }else{
         /* No stores on an unchanged prefix until the first difference. */
-        unsigned first=0;
+        unsigned first=m_base&&n>=MMinimum?m_prefix(rows,keys,n):0;
         while(first<n && equal(key(rows+first),keys[first]))first++;
         if(first<n){
             for(unsigned j=0;j<first;j++)l->changed[j]=0;
@@ -226,7 +450,7 @@ static int update(Row *rows,unsigned n,uint32_t id){
             if(reusable && nd<n){
                 for(unsigned i=0;i<n;i++)if(!l->changed[order[i]])l->retained[nr++]=order[i];
             }
-            uint16_t *sorted=nd>1?sort_dirty(l,keys,nd):l->dirty;
+            uint16_t *sorted=nd>1?priority181(l,keys,nd,0):l->dirty;
             if(!nr)for(unsigned i=0;i<nd;i++)order[i]=sorted[i];
             else merge(keys,l->retained,nr,sorted,nd,order);
         }
@@ -267,7 +491,11 @@ EXPORT void matrix_sort(Byte *workspace) {
     if(I32(workspace,0x5c)<=32){original(workspace);return;}
     if(!valid(workspace)){original(workspace);return;}
     Range *ranges=(Range *)PTR(workspace,8);Row *rows=(Row *)PTR(workspace,0x50);
+    MLease pending[MWidth];MNow stamp;
+    MU remain=m_base?m_start_jobs(pending,ranges,rows,I32(workspace,0x14),&stamp):0;
     for(int i=0;i<I32(workspace,0x14);i++) {
+        if(remain&&pending[remain-1].index==(MU)i&&
+           m_collect(pending[--remain].job,rows+ranges[i].begin,&stamp))continue;
         Range r=ranges[i];
         if(r.count<=1)continue;
         if(r.count<=32 || r.count>MAX_ROWS)single_original(rows+r.begin,r);

@@ -196,6 +196,7 @@ function modifierPrepare(base,modules,gate=prepareBatchGate){
   fleetPatches.push({at,before:site.before,bytes});
  }
 
+ const shipBegin=fleetPatches.length;
  for(const site of cfg.ship.sites){
   const relay=page.add(site.offset),at=base.add(site.site);
   relay.writeByteArray([0xff,0x25,0,0,0,0]);relay.add(6).writePointer(modules.hangar.getExportByName(site.export));
@@ -206,6 +207,7 @@ function modifierPrepare(base,modules,gate=prepareBatchGate){
   fleetPatches.push({at,before:site.before,bytes});
  }
 
+ const shipEnd=fleetPatches.length;
  for(const site of cfg.summary.sites){
   const at=base.add(site.site),relay=page.add(site.offset);
   relay.writeByteArray([0xff,0x25,0,0,0,0]);relay.add(6).writePointer(modules.hangar.getExportByName(site.export));
@@ -226,16 +228,24 @@ function modifierPrepare(base,modules,gate=prepareBatchGate){
  const hook=gate(base,base.add(b.site),base.add(b.resume),base.add(b.description),
                  modules.batch.getExportByName('try_batch'),b.primary,b.saved,b.frame,true,page);
  patches.push({at:base.add(b.site),before:b.saved,bytes:hook.patch});
+ const numericEnd=patches.length;
  for(const site of cfg.layout.sites){
   const at=base.add(site.site),bytes=batchJump(at,leaf);bytes[0]=0xe8;
   patches.push({at,before:site.before,bytes});
  } 
+ const layoutEnd=patches.length;
  const at=base.add(cfg.consumer.site),bytes=batchJump(at,consumer);bytes[0]=0xe8;
  patches.push({at,before:cfg.consumer.before,bytes});
  const hangarSite=base.add(cfg.hangar.site),hangarCall=batchJump(hangarSite,hangar);hangarCall[0]=0xe8;
  patches.push({at:hangarSite,before:cfg.hangar.before,bytes:hangarCall});
- patches.push(...fleetPatches,...economicPatches);
- return {base,page,modules,targets,patches,hook};
+ const hangarIndex=patches.length-1;
+ const chosen=patches.filter((_,i)=>!cfg.omit169.includes(i<numericEnd?116:i<layoutEnd?115:i===hangarIndex?118:117));
+ fleetPatches.forEach((p,i)=>{
+    const service=i>=shipBegin&&i<shipEnd&&cfg.ship.sites[i-shipBegin].export==='ship97_service';
+    if(!cfg.omit169.includes(service?119:118))chosen.push(p);
+ });
+ if(!cfg.omit169.includes(117))chosen.push(...economicPatches);
+ return {base,page,modules,targets,patches:chosen,hook};
 }
 function modifierUnregister(table){
  return !!new NativeFunction(Module.getGlobalExportByName('RtlDeleteFunctionTable'),'uint8',['pointer'])(table);
@@ -256,7 +266,7 @@ function modifierCommit(prepared,write=Memory.patchCode,unregister=modifierUnreg
  modifierFailed.push(prepared);
  try{
   for(let i=0;i<prepared.patches.length;i++){
-   if(i===2&&!batchNumericLoopReady(prepared.base,cfg.batch.numeric_sites,prepared.targets))
+   if(!cfg.omit169.includes(116)&&i===2&&!batchNumericLoopReady(prepared.base,cfg.batch.numeric_sites,prepared.targets))
     throw Error('Modifier numeric dependency');
    const p=prepared.patches[i];applied.push(p);
    write(p.at,p.bytes.length,m=>m.writeByteArray(p.bytes));batchCheck(p.at,p.bytes);

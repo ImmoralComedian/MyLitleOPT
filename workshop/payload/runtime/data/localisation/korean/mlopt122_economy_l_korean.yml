@@ -1,0 +1,6 @@
+﻿l_korean:
+ pop_cat_mlopt122_transition_buffer:0 "통합된 AI 인구"
+ pop_cat_mlopt122_transition_buffer_desc:0 "간소화된 AI 경제입니다."
+ mlopt122_recovery_title:0 "MyLitleOPT · 인구 복구"
+ mlopt122_recovery_done:0 "AI 인구 구성을 복구했습니다. 이 게임에서 경제 간소화를 껐습니다. 새 파일로 저장하고 Stellaris를 종료한 뒤 제거하세요. 이전에 변환된 저장에는 계속 MyLitleOPT가 필요합니다."
+ mlopt122_recovery_failed:0 "복구가 끝나지 않았습니다. MyLitleOPT를 그대로 두고 호환되는 네이티브 버전이 로드됐는지 확인한 뒤 다시 시도하세요."

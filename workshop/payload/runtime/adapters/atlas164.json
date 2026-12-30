@@ -213,10 +213,10 @@
   ],
   "native": {
     "path": {
-      "$dll": "atlas164_f630c324984a828f.dll"
+      "$dll": "atlas164v168_d1a154bed0d697af.dll"
     },
-    "dll_sha256": "d9a45783e693abfc0edfb76c131c3de2ee4b79bc64a0db9fdca1b6dadfaaac98",
-    "source_sha256": "f630c324984a828f960f25c000162a4cff54060c803ec41389d8a912a5729077",
+    "dll_sha256": "094954607f02a624667576d9a8e3fef01c26521eb83f316d218c2f26bde5badd",
+    "source_sha256": "d1a154bed0d697af4b7df5755f4ff92c4d9265c76fcc35c129fecd47133a6a9a",
     "compiler_sha256": "d408dd38eed3e5204af841bcebf70502a4dbbb8399a3a3262be55059370bc018",
     "flags": [
       "cc",
@@ -237,14 +237,18 @@
       "exports": [
         "configure1641",
         "dispatch164",
+        "mlo168_bind",
+        "mlo168_publish",
+        "mlo168_status",
+        "mlo168_word",
         "prepare163"
       ],
       "unwind": [
         "dispatch164",
         "prepare163"
       ],
-      "sections": 5,
-      "size": 1171456,
+      "sections": 6,
+      "size": 1175552,
       "imports": []
     }
   },

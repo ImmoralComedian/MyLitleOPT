@@ -29,7 +29,9 @@ form a dependency graph. A segment is not independent just because it has a DLL.
    ABI compatibility.
 6. Publish an explicit local report of admitted/disabled segments and reasons.
    Re-evaluate each launch; do not make a temporary quarantine permanent across
-   package or game updates. Partial native mode has a :partial menu suffix.
+   package or game updates. As of 178.2, report unavailable components in diagnostics
+   and in the settings controls. Show (+MLOPT*) only for verified High process
+   priority and a main thread at +2 at startup. Otherwise show (+MLOPT).
 7. Release checks must include local and shared code changes, missing/corrupt
    files, dependency closure, incomplete script patches, failure after a partial
    write, clean retry, normal exit, installer/Repair/uninstall and persistent-save
